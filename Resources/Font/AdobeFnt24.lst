@@ -1,0 +1,283 @@
+%!Adobe-FontList 1.24
+%Locale:0x412
+
+%BeginFont
+Handler:DirectoryHandler
+FontType:CID
+FontName:Pretendard-Black
+FamilyName:Pretendard
+StyleName:Black
+FullName:Pretendard Black
+MenuName:Pretendard Black
+StyleBits:0
+FamilyNameNative:Pretendard
+StyleNameNative:Black
+FullNameNative:Pretendard Black
+WritingScript:Korean
+OutlineFileName:D:\NewProject\Roguelike\Roguelike\Resources\Font\Pretendard-Black.otf
+DataFormat:sfntData
+isCFF:yes
+hasSVG:no
+hasCOLR:no
+VariableFontType:NonVariableFont
+FileLength:1559552
+FileModTime:1753598992
+WeightClass:900
+WidthClass:5
+AngleClass:0
+NameArray:0,Win,1,Pretendard Black
+NameArray:0,Win,16,Pretendard
+%EndFont
+
+%BeginFont
+Handler:DirectoryHandler
+FontType:CID
+FontName:Pretendard-Bold
+FamilyName:Pretendard
+StyleName:Bold
+FullName:Pretendard Bold
+MenuName:Pretendard
+StyleBits:2
+FamilyNameNative:Pretendard
+StyleNameNative:Bold
+FullNameNative:Pretendard Bold
+WritingScript:Korean
+OutlineFileName:D:\NewProject\Roguelike\Roguelike\Resources\Font\Pretendard-Bold.otf
+DataFormat:sfntData
+isCFF:yes
+hasSVG:no
+hasCOLR:no
+VariableFontType:NonVariableFont
+FileLength:1576660
+FileModTime:1753598992
+WeightClass:700
+WidthClass:5
+AngleClass:0
+NameArray:0,Win,1,Pretendard
+NameArray:0,Win,16,Pretendard
+%EndFont
+
+%BeginFont
+Handler:DirectoryHandler
+FontType:CID
+FontName:Pretendard-ExtraBold
+FamilyName:Pretendard
+StyleName:ExtraBold
+FullName:Pretendard ExtraBold
+MenuName:Pretendard ExtraBold
+StyleBits:0
+FamilyNameNative:Pretendard
+StyleNameNative:ExtraBold
+FullNameNative:Pretendard ExtraBold
+WritingScript:Korean
+OutlineFileName:D:\NewProject\Roguelike\Roguelike\Resources\Font\Pretendard-ExtraBold.otf
+DataFormat:sfntData
+isCFF:yes
+hasSVG:no
+hasCOLR:no
+VariableFontType:NonVariableFont
+FileLength:1568512
+FileModTime:1753598992
+WeightClass:800
+WidthClass:5
+AngleClass:0
+NameArray:0,Win,1,Pretendard ExtraBold
+NameArray:0,Win,16,Pretendard
+%EndFont
+
+%BeginFont
+Handler:DirectoryHandler
+FontType:CID
+FontName:Pretendard-ExtraLight
+FamilyName:Pretendard
+StyleName:ExtraLight
+FullName:Pretendard ExtraLight
+MenuName:Pretendard ExtraLight
+StyleBits:0
+FamilyNameNative:Pretendard
+StyleNameNative:ExtraLight
+FullNameNative:Pretendard ExtraLight
+WritingScript:Korean
+OutlineFileName:D:\NewProject\Roguelike\Roguelike\Resources\Font\Pretendard-ExtraLight.otf
+DataFormat:sfntData
+isCFF:yes
+hasSVG:no
+hasCOLR:no
+VariableFontType:NonVariableFont
+FileLength:1544180
+FileModTime:1753598992
+WeightClass:200
+WidthClass:5
+AngleClass:0
+NameArray:0,Win,1,Pretendard ExtraLight
+NameArray:0,Win,16,Pretendard
+%EndFont
+
+%BeginFont
+Handler:DirectoryHandler
+FontType:CID
+FontName:Pretendard-Light
+FamilyName:Pretendard
+StyleName:Light
+FullName:Pretendard Light
+MenuName:Pretendard Light
+StyleBits:0
+FamilyNameNative:Pretendard
+StyleNameNative:Light
+FullNameNative:Pretendard Light
+WritingScript:Korean
+OutlineFileName:D:\NewProject\Roguelike\Roguelike\Resources\Font\Pretendard-Light.otf
+DataFormat:sfntData
+isCFF:yes
+hasSVG:no
+hasCOLR:no
+VariableFontType:NonVariableFont
+FileLength:1599968
+FileModTime:1753598992
+WeightClass:300
+WidthClass:5
+AngleClass:0
+NameArray:0,Win,1,Pretendard Light
+NameArray:0,Win,16,Pretendard
+%EndFont
+
+%BeginFont
+Handler:DirectoryHandler
+FontType:CID
+FontName:Pretendard-Medium
+FamilyName:Pretendard
+StyleName:Medium
+FullName:Pretendard Medium
+MenuName:Pretendard Medium
+StyleBits:0
+FamilyNameNative:Pretendard
+StyleNameNative:Medium
+FullNameNative:Pretendard Medium
+WritingScript:Korean
+OutlineFileName:D:\NewProject\Roguelike\Roguelike\Resources\Font\Pretendard-Medium.otf
+DataFormat:sfntData
+isCFF:yes
+hasSVG:no
+hasCOLR:no
+VariableFontType:NonVariableFont
+FileLength:1584068
+FileModTime:1753598992
+WeightClass:500
+WidthClass:5
+AngleClass:0
+NameArray:0,Win,1,Pretendard Medium
+NameArray:0,Win,16,Pretendard
+%EndFont
+
+%BeginFont
+Handler:DirectoryHandler
+FontType:CID
+FontName:Pretendard-Regular
+FamilyName:Pretendard
+StyleName:Regular
+FullName:Pretendard
+MenuName:Pretendard
+StyleBits:0
+FamilyNameNative:Pretendard
+StyleNameNative:Regular
+FullNameNative:Pretendard Regular
+WritingScript:Korean
+OutlineFileName:D:\NewProject\Roguelike\Roguelike\Resources\Font\Pretendard-Regular.otf
+DataFormat:sfntData
+isCFF:yes
+hasSVG:no
+hasCOLR:no
+VariableFontType:NonVariableFont
+FileLength:1574352
+FileModTime:1753598992
+WeightClass:400
+WidthClass:5
+AngleClass:0
+NameArray:0,Win,1,Pretendard
+NameArray:0,Win,16,Pretendard
+%EndFont
+
+%BeginFont
+Handler:DirectoryHandler
+FontType:CID
+FontName:Pretendard-SemiBold
+FamilyName:Pretendard
+StyleName:SemiBold
+FullName:Pretendard SemiBold
+MenuName:Pretendard SemiBold
+StyleBits:0
+FamilyNameNative:Pretendard
+StyleNameNative:SemiBold
+FullNameNative:Pretendard SemiBold
+WritingScript:Korean
+OutlineFileName:D:\NewProject\Roguelike\Roguelike\Resources\Font\Pretendard-SemiBold.otf
+DataFormat:sfntData
+isCFF:yes
+hasSVG:no
+hasCOLR:no
+VariableFontType:NonVariableFont
+FileLength:1583704
+FileModTime:1753598992
+WeightClass:600
+WidthClass:5
+AngleClass:0
+NameArray:0,Win,1,Pretendard SemiBold
+NameArray:0,Win,16,Pretendard
+%EndFont
+
+%BeginFont
+Handler:DirectoryHandler
+FontType:CID
+FontName:Pretendard-Thin
+FamilyName:Pretendard
+StyleName:Thin
+FullName:Pretendard Thin
+MenuName:Pretendard Thin
+StyleBits:0
+FamilyNameNative:Pretendard
+StyleNameNative:Thin
+FullNameNative:Pretendard Thin
+WritingScript:Korean
+OutlineFileName:D:\NewProject\Roguelike\Roguelike\Resources\Font\Pretendard-Thin.otf
+DataFormat:sfntData
+isCFF:yes
+hasSVG:no
+hasCOLR:no
+VariableFontType:NonVariableFont
+FileLength:1487484
+FileModTime:1753598992
+WeightClass:100
+WidthClass:5
+AngleClass:0
+NameArray:0,Win,1,Pretendard Thin
+NameArray:0,Win,16,Pretendard
+%EndFont
+
+%BeginFont
+Handler:DirectoryHandler
+FontType:TrueType
+FontName:PretendardVariable-Regular
+FamilyName:Pretendard Variable
+StyleName:Regular
+FullName:Pretendard Variable
+MenuName:Pretendard Variable
+FamilyPrefix:PretendardVariable
+StyleBits:0
+FamilyNameNative:Pretendard Variable
+StyleNameNative:Regular
+FullNameNative:Pretendard Variable Regular
+WritingScript:Korean
+OutlineFileName:D:\NewProject\Roguelike\Roguelike\Resources\Font\PretendardVariable.ttf
+DataFormat:sfntData
+hasSVG:no
+hasCOLR:no
+VariableFontType:TrueTypeVariableFont
+FileLength:6739336
+FileModTime:1753598992
+WeightClass:400
+WidthClass:5
+AngleClass:0
+NameArray:0,Win,1,Pretendard Variable
+NameArray:0,Win,16,Pretendard Variable
+%EndFont
+
