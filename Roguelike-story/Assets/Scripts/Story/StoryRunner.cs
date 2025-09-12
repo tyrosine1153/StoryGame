@@ -54,20 +54,94 @@ public class StoryRunner
 
         OnNodeEnter?.Invoke(_current);
     }
-    
+
     // 문자열 치환/이미지 표현식 해석 예시
     private string ResolveText(string text) => _eval.Interpolate(text, _state);
 
     private bool AllTrue(List<Condition> conditions) => conditions.All(c => _eval.Evaluate(c, _state));
 
     private bool IsEnabled(MultipleChoiceNode.Choice c) => c.conditions == null || c.conditions.Count == 0 || AllTrue(c.conditions);
+    
+    // Todo : Save/Load Current State
+    // StoryRunner.cs에 보강
+    public void Next()
+    {
+        // 대사/세트/분기/엔드 등 "선택지 없이" 진행될 때 사용
+        switch (_current)
+        {
+            case DialogueNode d:
+                MoveTo(d.NextId);
+                break;
+            case SetVariableNode s:
+                ApplySetVariable(s);
+                MoveTo(s.NextId);
+                break;
+            case IfNode ifn:
+                var goTrue = AllTrue(ifn.conditions);
+                var next = goTrue ? ifn.trueNextId : ifn.falseNextId;
+                MoveTo(next);
+                break;
+            case EndNode:
+                OnEnd?.Invoke();
+                break;
+            default:
+                // MultipleChoiceNode는 Next가 아닌 Choose로 진행
+                break;
+        }
+    }
 
     private void ApplySetVariable(SetVariableNode node)
     {
-        // target 스코프 파싱, Value 해석, 타입 변환, 연산(op) 적용
-        // 안전성 위해 int/float/bool/string 별도 처리
+        // op: "set","add","toggle" 정도로 가정
+        // varName 예: "session.affinity.alice" / "perm.flags.has_key"
+        var cur = _state.Get(node.varName);
+        // 우선 문자열 value를 타입으로 변환
+        var parsed = ParseLike(cur, node.value);
+
+        switch (node.op?.ToLowerInvariant())
+        {
+            case "set":
+                _state.Set(node.varName, parsed);
+                break;
+            case "add":
+                if (cur.HasValue)
+                {
+                    var c = cur.Value;
+                    if (c.Type == VarType.Int)
+                        _state.Set(node.varName, VarValue.From(c.IntValue + parsed.IntValue));
+                    else if (c.Type == VarType.Float)
+                        _state.Set(node.varName, VarValue.From(c.FloatValue + parsed.FloatValue));
+                }
+
+                break;
+            case "toggle":
+                if (cur.HasValue && cur.Value.Type == VarType.Bool)
+                    _state.Set(node.varName, VarValue.From(!cur.Value.BoolValue));
+                break;
+            default:
+                _state.Set(node.varName, parsed);
+                break;
+        }
     }
-    
-    // Todo : Save/Load Current State
-    
+
+    private VarValue ParseLike(VarValue? cur, string raw)
+    {
+        if (cur.HasValue)
+        {
+            return cur.Value.Type switch
+            {
+                VarType.Int => VarValue.From(int.Parse(raw)),
+                VarType.Float => VarValue.From(float.Parse(raw, System.Globalization.CultureInfo.InvariantCulture)),
+                VarType.Bool => VarValue.From(bool.Parse(raw)),
+                _ => VarValue.From(raw)
+            };
+        }
+
+        // 변수 최초 생성도 허용하고 싶다면 숫자/불리언/문자열 추정 파싱
+        if (int.TryParse(raw, out var i)) return VarValue.From(i);
+        if (float.TryParse(raw, System.Globalization.NumberStyles.Float,
+                System.Globalization.CultureInfo.InvariantCulture, out var f)) return VarValue.From(f);
+        if (bool.TryParse(raw, out var b)) return VarValue.From(b);
+        return VarValue.From(raw);
+    }
 }
