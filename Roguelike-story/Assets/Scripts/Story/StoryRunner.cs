@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 
 public class StoryRunner
@@ -23,78 +24,50 @@ public class StoryRunner
     public void StartChapter(string chapterId)
     {
         _graph = _repo.LoadChapter(chapterId);
-        _current = _graph.Nodes[_graph.EntryNodeId];
-        StepIntoSkippable(); // ShowIf 조건 충족 안 되면 스킵
-    }
 
-    public void NextAuto()
-    {
-        if (_current.Type == NodeType.Choice) return; // 선택 대기
-        ApplyEffects(_current.Effects);
-        MoveTo(_current.Next);
+        MoveTo(_graph.EntryNodeId);
     }
 
     public void Choose(int index)
     {
-        var choice = _current.Choices[index];
+        if (_current is not MultipleChoiceNode choiceNode)
+        {
+            // 잘못된 호출. todo : Exception 처리
+            return;
+        }
+
+        var choice = choiceNode.choices[index];
         if (!IsEnabled(choice)) return;
-        ApplyEffects(choice.OnChoose);
-        MoveTo(choice.Next);
+        MoveTo(choice.nextId);
     }
 
-    private void MoveTo(string nextId)
+    private void MoveTo(int nodeId)
     {
-        if (string.IsNullOrEmpty(nextId) || !_graph.Nodes.TryGetValue(nextId, out _current))
+        if (!_graph.Nodes.TryGetValue(nodeId, out _current))
         {
+            // 잘못된 노드 ID. todo : Exception 처리
             OnEnd?.Invoke();
             return;
         }
 
-        StepIntoSkippable();
-    }
+        // Todo : 노드 별 동작
 
-    private void StepIntoSkippable()
-    {
-        // 노드 ShowIf 조건을 만족할 때까지 진행 (Jump/Command에도 사용 가능)
-        while (_current.ShowIf != null && _current.ShowIf.Length > 0 && !AllTrue(_current.ShowIf))
-        {
-            ApplyEffects(_current.Effects); // 스킵에도 부작용 허용 여부는 정책으로
-            if (string.IsNullOrEmpty(_current.Next))
-            {
-                OnEnd?.Invoke();
-                return;
-            }
-
-            if (!_graph.Nodes.TryGetValue(_current.Next, out _current))
-            {
-                OnEnd?.Invoke();
-                return;
-            }
-        }
-
-        // 문자열 치환/이미지 표현식 해석
-        _current.Text = _eval.Interpolate(_current.Text, _state);
-        _current.Image = _eval.Interpolate(_current.Image, _state);
-        _current.Speaker = _eval.Interpolate(_current.Speaker, _state);
         OnNodeEnter?.Invoke(_current);
-        if (_current.Type != NodeType.Choice && string.IsNullOrEmpty(_current.Next))
-            OnEnd?.Invoke();
     }
+    
+    // 문자열 치환/이미지 표현식 해석 예시
+    private string ResolveText(string text) => _eval.Interpolate(text, _state);
 
-    private bool AllTrue(Condition[] conds) => conds.All(c => _eval.Evaluate(c, _state));
+    private bool AllTrue(List<Condition> conditions) => conditions.All(c => _eval.Evaluate(c, _state));
 
-    private bool IsEnabled(ChoiceItem c) =>
-        c.EnableIf == null || c.EnableIf.Length == 0 || AllTrue(c.EnableIf);
+    private bool IsEnabled(MultipleChoiceNode.Choice c) => c.conditions == null || c.conditions.Count == 0 || AllTrue(c.conditions);
 
-    private void ApplyEffects(Effect[] effects)
-    {
-        if (effects == null) return;
-        foreach (var e in effects) Apply(e);
-    }
-
-    private void Apply(Effect e)
+    private void ApplySetVariable(SetVariableNode node)
     {
         // target 스코프 파싱, Value 해석, 타입 변환, 연산(op) 적용
         // 안전성 위해 int/float/bool/string 별도 처리
     }
+    
+    // Todo : Save/Load Current State
+    
 }

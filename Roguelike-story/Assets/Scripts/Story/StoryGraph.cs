@@ -11,7 +11,7 @@ public class StoryGraph
 {
     public string ChapterId;
     public string DefaultTitle;
-    public string EntryNodeId;
-    public Dictionary<string, StoryNode> Nodes = new();
+    public int EntryNodeId;
+    public Dictionary<int, StoryNode> Nodes = new();
 }
 
