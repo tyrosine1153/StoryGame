@@ -1,0 +1,137 @@
+{ "skeleton": { "images": "C:/Users/user/Desktop/portfolio/UI/게임을 다시 만들어봅시다_스토리게임/images/" },
+"PhotoshopToSpine": { "scale": 1, "padding": 0, "trim": true },
+"bones": [
+	{ "name": "root" }
+],
+"slots": [
+	{ "name": "bg1", "bone": "root", "attachment": "bg1" },
+	{ "name": "bg2", "bone": "root", "attachment": "bg2" },
+	{ "name": "bg3", "bone": "root", "attachment": "bg3" },
+	{ "name": "GUI_icon_likability", "bone": "root", "attachment": "GUI_icon_likability" },
+	{ "name": "GUI_icon_note", "bone": "root", "attachment": "GUI_icon_note" },
+	{ "name": "GUI_icon_talk", "bone": "root", "attachment": "GUI_icon_talk" },
+	{ "name": "GUI_icon_inventory", "bone": "root", "attachment": "GUI_icon_inventory" },
+	{ "name": "GUI_icon_Info", "bone": "root", "attachment": "GUI_icon_Info" },
+	{ "name": "GUI_icon_back", "bone": "root", "attachment": "GUI_icon_back" },
+	{ "name": "GUI_icon_set", "bone": "root", "attachment": "GUI_icon_set" },
+	{ "name": "status_rec_30", "bone": "root", "attachment": "status_rec_30" },
+	{ "name": "100", "bone": "root", "attachment": "100" },
+	{ "name": "status_rec_30 copy", "bone": "root", "attachment": "status_rec_30 copy" },
+	{ "name": "100 copy", "bone": "root", "attachment": "100 copy" },
+	{ "name": "GUI_icon_hunger", "bone": "root", "attachment": "GUI_icon_hunger" },
+	{ "name": "GUI_icon_hunger2", "bone": "root", "attachment": "GUI_icon_hunger2" },
+	{ "name": "GUI_icon_san", "bone": "root", "attachment": "GUI_icon_san" },
+	{ "name": "choice_1", "bone": "root", "attachment": "choice_1" },
+	{ "name": "choice_text", "bone": "root", "attachment": "choice_text" },
+	{ "name": "choice_1 copy", "bone": "root", "attachment": "choice_1 copy" },
+	{ "name": "choice_text2", "bone": "root", "attachment": "choice_text2" },
+	{ "name": "text", "bone": "root", "attachment": "text" },
+	{ "name": "text_img", "bone": "root", "attachment": "text_img" },
+	{ "name": "speech_bubble_1", "bone": "root", "attachment": "speech_bubble_1" },
+	{ "name": "speech_bubble_3", "bone": "root", "attachment": "speech_bubble_3" },
+	{ "name": "speech_bubble_2", "bone": "root", "attachment": "speech_bubble_2" },
+	{ "name": "speech_bubble_4", "bone": "root", "attachment": "speech_bubble_4" },
+	{ "name": "profile_npc_1", "bone": "root", "attachment": "profile_npc_1" },
+	{ "name": "profile_npc_text", "bone": "root", "attachment": "profile_npc_text" },
+	{ "name": "title_rec_45", "bone": "root", "attachment": "title_rec_45" },
+	{ "name": "title_text", "bone": "root", "attachment": "title_text" }
+],
+"skins": {
+	"default": {
+		"bg1": {
+			"bg1": { "x": 540, "y": -960, "width": 1080, "height": 1920 }
+		},
+		"bg2": {
+			"bg2": { "x": 540, "y": -80, "width": 1080, "height": 160 }
+		},
+		"bg3": {
+			"bg3": { "x": 540, "y": -1840, "width": 1080, "height": 160 }
+		},
+		"GUI_icon_likability": {
+			"GUI_icon_likability": { "x": 95, "y": -1839, "width": 90, "height": 94 }
+		},
+		"GUI_icon_note": {
+			"GUI_icon_note": { "x": 317, "y": -1839, "width": 92, "height": 90 }
+		},
+		"GUI_icon_talk": {
+			"GUI_icon_talk": { "x": 539, "y": -1839, "width": 96, "height": 84 }
+		},
+		"GUI_icon_inventory": {
+			"GUI_icon_inventory": { "x": 755, "y": -1839, "width": 92, "height": 90 }
+		},
+		"GUI_icon_Info": {
+			"GUI_icon_Info": { "x": 982, "y": -1839, "width": 92, "height": 92 }
+		},
+		"GUI_icon_back": {
+			"GUI_icon_back": { "x": 75, "y": -79, "width": 54, "height": 92 }
+		},
+		"GUI_icon_set": {
+			"GUI_icon_set": { "x": 991, "y": -79, "width": 84, "height": 92 }
+		},
+		"status_rec_30": {
+			"status_rec_30": { "x": 255, "y": -43, "width": 168, "height": 60 }
+		},
+		"100": {
+			"100": { "x": 282, "y": -43, "width": 80, "height": 36 }
+		},
+		"status_rec_30 copy": {
+			"status_rec_30 copy": { "x": 255, "y": -117, "width": 168, "height": 60 }
+		},
+		"100 copy": {
+			"100 copy": { "x": 282, "y": -117, "width": 80, "height": 36 }
+		},
+		"GUI_icon_hunger": {
+			"GUI_icon_hunger": { "x": 172, "y": -116, "width": 54, "height": 50 }
+		},
+		"GUI_icon_hunger2": {
+			"GUI_icon_hunger2": { "x": 177, "y": -118, "width": 56, "height": 56 }
+		},
+		"GUI_icon_san": {
+			"GUI_icon_san": { "x": 174, "y": -43, "width": 50, "height": 58 }
+		},
+		"choice_1": {
+			"choice_1": { "x": 540, "y": -1470, "width": 900, "height": 140 }
+		},
+		"choice_text": {
+			"choice_text": { "x": 199.5, "y": -1469, "width": 139, "height": 42 }
+		},
+		"choice_1 copy": {
+			"choice_1 copy": { "x": 540, "y": -1640, "width": 900, "height": 140 }
+		},
+		"choice_text2": {
+			"choice_text2": { "x": 204.5, "y": -1641, "width": 149, "height": 42 }
+		},
+		"text": {
+			"text": { "x": 517, "y": -467.5, "width": 868, "height": 219 }
+		},
+		"text_img": {
+			"text_img": { "x": 540, "y": -842, "width": 700, "height": 478 }
+		},
+		"speech_bubble_1": {
+			"speech_bubble_1": { "x": 660.5, "y": -684, "width": 731, "height": 140 }
+		},
+		"speech_bubble_3": {
+			"speech_bubble_3": { "x": 645, "y": -854, "width": 700, "height": 140 }
+		},
+		"speech_bubble_2": {
+			"speech_bubble_2": { "x": 573.5, "y": -1120, "width": 731, "height": 140 }
+		},
+		"speech_bubble_4": {
+			"speech_bubble_4": { "x": 589, "y": -1290, "width": 700, "height": 140 }
+		},
+		"profile_npc_1": {
+			"profile_npc_1": { "x": 102, "y": -1050, "width": 160, "height": 160 }
+		},
+		"profile_npc_text": {
+			"profile_npc_text": { "x": 350.5, "y": -1002.5, "width": 217, "height": 43 }
+		},
+		"title_rec_45": {
+			"title_rec_45": { "x": 541, "y": -254, "width": 260, "height": 90 }
+		},
+		"title_text": {
+			"title_text": { "x": 542, "y": -254.5, "width": 192, "height": 43 }
+		}
+	}
+},
+"animations": { "animation": {} }
+}
