@@ -1,0 +1,109 @@
+{ "skeleton": { "images": "C:/Users/user/Desktop/portfolio/UI/게임을 다시 만들어봅시다_스토리게임/images/" },
+"PhotoshopToSpine": { "scale": 1, "padding": 0, "trim": true },
+"bones": [
+	{ "name": "root" }
+],
+"slots": [
+	{ "name": "bg_sample", "bone": "root", "attachment": "bg_sample" },
+	{ "name": "GUI_toggle_1", "bone": "root", "attachment": "GUI_toggle_1" },
+	{ "name": "GUI_toggle_on_1", "bone": "root", "attachment": "GUI_toggle_on_1" },
+	{ "name": "GUI_toggle_coin_1", "bone": "root", "attachment": "GUI_toggle_coin_1" },
+	{ "name": "GUI_icon_sound", "bone": "root", "attachment": "GUI_icon_sound" },
+	{ "name": "GUI_toggle_1 copy", "bone": "root", "attachment": "GUI_toggle_1 copy" },
+	{ "name": "GUI_toggle_coin_1 copy", "bone": "root", "attachment": "GUI_toggle_coin_1 copy" },
+	{ "name": "GUI_icon_bgm", "bone": "root", "attachment": "GUI_icon_bgm" },
+	{ "name": "GUI_button_1", "bone": "root", "attachment": "GUI_button_1" },
+	{ "name": "GUI_icon_game", "bone": "root", "attachment": "GUI_icon_game" },
+	{ "name": "Play_Games_text", "bone": "root", "attachment": "Play_Games_text" },
+	{ "name": "GUI_icon_reset", "bone": "root", "attachment": "GUI_icon_reset" },
+	{ "name": "reset_text_1", "bone": "root", "attachment": "reset_text_1" },
+	{ "name": "set_text", "bone": "root", "attachment": "set_text" },
+	{ "name": "UID_text", "bone": "root", "attachment": "UID_text" },
+	{ "name": "Version_text", "bone": "root", "attachment": "Version_text" },
+	{ "name": "Privacy_policy_text", "bone": "root", "attachment": "Privacy_policy_text" },
+	{ "name": "GUI_popup_1", "bone": "root", "attachment": "GUI_popup_1" },
+	{ "name": "GUI_button_2", "bone": "root", "attachment": "GUI_button_2" },
+	{ "name": "GUI_button_2 copy", "bone": "root", "attachment": "GUI_button_2 copy" },
+	{ "name": "reset_text_2", "bone": "root", "attachment": "reset_text_2" },
+	{ "name": "reset_text_3", "bone": "root", "attachment": "reset_text_3" },
+	{ "name": "reset_text_4", "bone": "root", "attachment": "reset_text_4" },
+	{ "name": "reset_text_5", "bone": "root", "attachment": "reset_text_5" }
+],
+"skins": {
+	"default": {
+		"bg_sample": {
+			"bg_sample": { "x": 540, "y": -960, "width": 1080, "height": 1920 }
+		},
+		"GUI_toggle_1": {
+			"GUI_toggle_1": { "x": 413, "y": -367, "width": 160, "height": 80 }
+		},
+		"GUI_toggle_on_1": {
+			"GUI_toggle_on_1": { "x": 413, "y": -367, "width": 140, "height": 60 }
+		},
+		"GUI_toggle_coin_1": {
+			"GUI_toggle_coin_1": { "x": 453, "y": -367, "width": 96, "height": 96 }
+		},
+		"GUI_icon_sound": {
+			"GUI_icon_sound": { "x": 246.5, "y": -367.5, "width": 93, "height": 95 }
+		},
+		"GUI_toggle_1 copy": {
+			"GUI_toggle_1 copy": { "x": 795, "y": -367, "width": 160, "height": 80 }
+		},
+		"GUI_toggle_coin_1 copy": {
+			"GUI_toggle_coin_1 copy": { "x": 755, "y": -367, "width": 96, "height": 96 }
+		},
+		"GUI_icon_bgm": {
+			"GUI_icon_bgm": { "x": 632.5, "y": -368, "width": 85, "height": 94 }
+		},
+		"GUI_button_1": {
+			"GUI_button_1": { "x": 542, "y": -1349, "width": 600, "height": 160 }
+		},
+		"GUI_icon_game": {
+			"GUI_icon_game": { "x": 338, "y": -1348.5, "width": 120, "height": 79 }
+		},
+		"Play_Games_text": {
+			"Play_Games_text": { "x": 604, "y": -1354, "width": 310, "height": 56 }
+		},
+		"GUI_icon_reset": {
+			"GUI_icon_reset": { "x": 642, "y": -737, "width": 140, "height": 140 }
+		},
+		"reset_text_1": {
+			"reset_text_1": { "x": 435, "y": -740, "width": 220, "height": 70 }
+		},
+		"set_text": {
+			"set_text": { "x": 539, "y": -81.5, "width": 266, "height": 71 }
+		},
+		"UID_text": {
+			"UID_text": { "x": 544, "y": -962.5, "width": 472, "height": 45 }
+		},
+		"Version_text": {
+			"Version_text": { "x": 546, "y": -1062, "width": 368, "height": 46 }
+		},
+		"Privacy_policy_text": {
+			"Privacy_policy_text": { "x": 543, "y": -1669, "width": 446, "height": 72 }
+		},
+		"GUI_popup_1": {
+			"GUI_popup_1": { "x": 542, "y": -893, "width": 800, "height": 500 }
+		},
+		"GUI_button_2": {
+			"GUI_button_2": { "x": 372, "y": -1051, "width": 260, "height": 120 }
+		},
+		"GUI_button_2 copy": {
+			"GUI_button_2 copy": { "x": 708, "y": -1051, "width": 260, "height": 120 }
+		},
+		"reset_text_2": {
+			"reset_text_2": { "x": 539, "y": -709, "width": 430, "height": 70 }
+		},
+		"reset_text_3": {
+			"reset_text_3": { "x": 367.5, "y": -1052.5, "width": 53, "height": 63 }
+		},
+		"reset_text_4": {
+			"reset_text_4": { "x": 707.5, "y": -1052.5, "width": 181, "height": 63 }
+		},
+		"reset_text_5": {
+			"reset_text_5": { "x": 539, "y": -879.5, "width": 342, "height": 103 }
+		}
+	}
+},
+"animations": { "animation": {} }
+}
