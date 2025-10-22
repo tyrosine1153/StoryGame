@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEditor;
 using TMPro;
+using System.Linq;
 
 /// <summary>
 /// InGameTest 씬을 자동으로 설정하는 에디터 스크립트

@@ -16,6 +16,7 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
     [SerializeField] private Button nextButton; // "다음" 버튼(전체 화면 터치와 동일 동작)
 
     private StoryRunner _runner;
+    private GameState _state;
     private DialogueNode _currentDialogue;
     private int _lineIndex = -1; // 현재 DialogueNode 내 출력한 마지막 인덱스
 
@@ -24,17 +25,46 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
 
     void Start()
     {
-        var state = new GameState();
-        var repo = new JsonStoryRepository();        // 아래 예시 제공
-        var eval = new SimpleExpressionEvaluator();  // 아래 예시 제공
+        Initialize();
+        _runner.StartChapter("CH1");
+    }
 
-        _runner = new StoryRunner(state, repo, eval);
+    /// <summary>
+    /// StoryUI를 초기화합니다 (외부에서 호출 가능).
+    /// </summary>
+    private void Initialize()
+    {
+        if (_runner != null) return; // 이미 초기화됨
+
+        _state = new GameState();
+        var repo = new JsonStoryRepository();
+        var eval = new SimpleExpressionEvaluator();
+
+        _runner = new StoryRunner(_state, repo, eval);
         _runner.OnNodeEnter += HandleNode;
         _runner.OnEnd += HandleEnd;
 
         if (nextButton) nextButton.onClick.AddListener(OnNextRequested);
+    }
 
-        _runner.StartChapter("CH1");
+    /// <summary>
+    /// 지정된 챕터를 시작합니다 (테스트용 public 메서드).
+    /// </summary>
+    /// <param name="chapterId">시작할 챕터 ID</param>
+    public void StartChapter(string chapterId)
+    {
+        Initialize();
+        _runner.StartChapter(chapterId);
+    }
+
+    /// <summary>
+    /// 저장된 데이터로부터 스토리를 복원합니다 (테스트용 public 메서드).
+    /// </summary>
+    /// <param name="saveData">복원할 저장 데이터</param>
+    public void LoadFromSaveData(SaveData saveData)
+    {
+        Initialize();
+        _runner.LoadFromSaveData(saveData);
     }
 
     public void OnPointerClick(PointerEventData eventData)
