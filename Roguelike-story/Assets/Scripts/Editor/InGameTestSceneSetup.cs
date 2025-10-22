@@ -13,6 +13,9 @@ public class InGameTestSceneSetup : Editor
     [MenuItem("Tools/Story/Setup InGameTest Scene")]
     public static void SetupScene()
     {
+        // 0. 기존 오브젝트 정리 (여러 번 실행해도 안전)
+        CleanupExistingObjects();
+
         // 1. Canvas 설정
         var canvas = FindOrCreateCanvas();
         ConfigureCanvas(canvas);
@@ -36,14 +39,43 @@ public class InGameTestSceneSetup : Editor
         ConnectTestController(testController, testPanel, storyUI);
 
         Debug.Log("InGameTest Scene setup complete!");
-        EditorUtility.DisplayDialog("Setup Complete", 
+        EditorUtility.DisplayDialog("Setup Complete",
             "InGameTest scene has been set up successfully!\n\n" +
             "You can now:\n" +
             "1. Press Play\n" +
             "2. Enter 'CH1' as Chapter ID\n" +
             "3. Click 'Start Chapter'\n" +
-            "4. Test the story system!", 
+            "4. Test the story system!",
             "OK");
+    }
+
+    /// <summary>
+    /// 기존에 생성된 테스트 오브젝트들을 정리합니다.
+    /// </summary>
+    private static void CleanupExistingObjects()
+    {
+        // 기존 TestController 삭제
+        var existingController = GameObject.Find("TestController");
+        if (existingController != null)
+            DestroyImmediate(existingController);
+
+        // 기존 StoryUI 삭제 (씬에 잘못 생성된 경우)
+        var existingStoryUI = FindObjectOfType<StoryUI>();
+        if (existingStoryUI != null)
+            DestroyImmediate(existingStoryUI.gameObject);
+
+        // Canvas 하위의 기존 패널들 삭제
+        var canvas = GameObject.Find("Canvas");
+        if (canvas != null)
+        {
+            var testPanel = canvas.transform.Find("TestControlPanel");
+            if (testPanel != null)
+                DestroyImmediate(testPanel.gameObject);
+
+            var storyPanel = canvas.transform.Find("StoryDisplayPanel");
+            if (storyPanel != null)
+                DestroyImmediate(storyPanel.gameObject);
+        }
     }
 
     private static Canvas FindOrCreateCanvas()
@@ -82,10 +114,11 @@ public class InGameTestSceneSetup : Editor
 
     private static GameObject CreateTestControlPanel(Canvas canvas)
     {
-        var panel = new GameObject("TestControlPanel");
+        // UI GameObject는 RectTransform을 가져야 함
+        var panel = new GameObject("TestControlPanel", typeof(RectTransform));
         panel.transform.SetParent(canvas.transform, false);
 
-        var rect = panel.AddComponent<RectTransform>();
+        var rect = panel.GetComponent<RectTransform>();
         rect.anchorMin = new Vector2(0, 0);
         rect.anchorMax = new Vector2(0, 1);
         rect.pivot = new Vector2(0, 0.5f);
@@ -107,10 +140,10 @@ public class InGameTestSceneSetup : Editor
 
     private static void CreateTitle(GameObject parent)
     {
-        var title = new GameObject("TitleText");
+        var title = new GameObject("TitleText", typeof(RectTransform));
         title.transform.SetParent(parent.transform, false);
 
-        var rect = title.AddComponent<RectTransform>();
+        var rect = title.GetComponent<RectTransform>();
         rect.anchorMin = new Vector2(0, 1);
         rect.anchorMax = new Vector2(1, 1);
         rect.pivot = new Vector2(0.5f, 1);
@@ -190,10 +223,11 @@ public class InGameTestSceneSetup : Editor
 
     private static GameObject CreateStoryDisplayPanel(Canvas canvas)
     {
-        var panel = new GameObject("StoryDisplayPanel");
+        // UI GameObject는 RectTransform을 가져야 함
+        var panel = new GameObject("StoryDisplayPanel", typeof(RectTransform));
         panel.transform.SetParent(canvas.transform, false);
 
-        var rect = panel.AddComponent<RectTransform>();
+        var rect = panel.GetComponent<RectTransform>();
         rect.anchorMin = new Vector2(0.26f, 0);
         rect.anchorMax = new Vector2(1, 1);
         rect.offsetMin = Vector2.zero;
@@ -217,7 +251,7 @@ public class InGameTestSceneSetup : Editor
     private static StoryUI FindOrCreateStoryUI(GameObject parent)
     {
         // 먼저 씬에서 찾기
-        var existing = GameObject.FindObjectOfType<StoryUI>();
+        var existing = FindObjectOfType<StoryUI>();
         if (existing != null)
         {
             existing.transform.SetParent(parent.transform, false);
@@ -232,12 +266,12 @@ public class InGameTestSceneSetup : Editor
             return existing;
         }
 
-        // 없으면 새로 생성
-        var go = new GameObject("StoryUI");
+        // 없으면 새로 생성 (UI GameObject이므로 RectTransform 필요)
+        var go = new GameObject("StoryUI", typeof(RectTransform));
         go.transform.SetParent(parent.transform, false);
-        
+
         var storyUI = go.AddComponent<StoryUI>();
-        
+
         var rect2 = go.GetComponent<RectTransform>();
         rect2.anchorMin = Vector2.zero;
         rect2.anchorMax = Vector2.one;
@@ -245,7 +279,7 @@ public class InGameTestSceneSetup : Editor
         rect2.offsetMax = Vector2.zero;
 
         Debug.LogWarning("StoryUI created but needs manual configuration in Inspector!");
-        
+
         return storyUI;
     }
 
@@ -288,10 +322,10 @@ public class InGameTestSceneSetup : Editor
 
     private static GameObject CreateUIGroup(GameObject parent, string name, float y, float height)
     {
-        var group = new GameObject(name);
+        var group = new GameObject(name, typeof(RectTransform));
         group.transform.SetParent(parent.transform, false);
 
-        var rect = group.AddComponent<RectTransform>();
+        var rect = group.GetComponent<RectTransform>();
         rect.anchorMin = new Vector2(0, 1);
         rect.anchorMax = new Vector2(1, 1);
         rect.pivot = new Vector2(0.5f, 1);
@@ -303,10 +337,10 @@ public class InGameTestSceneSetup : Editor
 
     private static TextMeshProUGUI CreateLabel(GameObject parent, string text, float y = 0)
     {
-        var go = new GameObject(text.Replace(" ", "").Replace(":", "Label"));
+        var go = new GameObject(text.Replace(" ", "").Replace(":", "Label"), typeof(RectTransform));
         go.transform.SetParent(parent.transform, false);
 
-        var rect = go.AddComponent<RectTransform>();
+        var rect = go.GetComponent<RectTransform>();
         rect.anchorMin = new Vector2(0, 1);
         rect.anchorMax = new Vector2(1, 1);
         rect.pivot = new Vector2(0, 1);
@@ -324,10 +358,10 @@ public class InGameTestSceneSetup : Editor
 
     private static TextMeshProUGUI CreateText(GameObject parent, string name, float y, float height)
     {
-        var go = new GameObject(name);
+        var go = new GameObject(name, typeof(RectTransform));
         go.transform.SetParent(parent.transform, false);
 
-        var rect = go.AddComponent<RectTransform>();
+        var rect = go.GetComponent<RectTransform>();
         rect.anchorMin = new Vector2(0, 1);
         rect.anchorMax = new Vector2(1, 1);
         rect.pivot = new Vector2(0, 1);
@@ -343,10 +377,10 @@ public class InGameTestSceneSetup : Editor
 
     private static void CreateInputField(GameObject parent, string name, string placeholder, string defaultValue, float y)
     {
-        var go = new GameObject(name);
+        var go = new GameObject(name, typeof(RectTransform));
         go.transform.SetParent(parent.transform, false);
 
-        var rect = go.AddComponent<RectTransform>();
+        var rect = go.GetComponent<RectTransform>();
         rect.anchorMin = new Vector2(0, 1);
         rect.anchorMax = new Vector2(1, 1);
         rect.pivot = new Vector2(0.5f, 1);
@@ -360,18 +394,18 @@ public class InGameTestSceneSetup : Editor
         inputField.text = defaultValue;
 
         // Text area
-        var textArea = new GameObject("TextArea");
+        var textArea = new GameObject("TextArea", typeof(RectTransform));
         textArea.transform.SetParent(go.transform, false);
-        var taRect = textArea.AddComponent<RectTransform>();
+        var taRect = textArea.GetComponent<RectTransform>();
         taRect.anchorMin = Vector2.zero;
         taRect.anchorMax = Vector2.one;
         taRect.offsetMin = new Vector2(10, 5);
         taRect.offsetMax = new Vector2(-10, -5);
 
         // Placeholder
-        var ph = new GameObject("Placeholder");
+        var ph = new GameObject("Placeholder", typeof(RectTransform));
         ph.transform.SetParent(textArea.transform, false);
-        var phRect = ph.AddComponent<RectTransform>();
+        var phRect = ph.GetComponent<RectTransform>();
         phRect.anchorMin = Vector2.zero;
         phRect.anchorMax = Vector2.one;
         phRect.offsetMin = Vector2.zero;
@@ -382,9 +416,9 @@ public class InGameTestSceneSetup : Editor
         phText.color = new Color(1, 1, 1, 0.5f);
 
         // Text
-        var txt = new GameObject("Text");
+        var txt = new GameObject("Text", typeof(RectTransform));
         txt.transform.SetParent(textArea.transform, false);
-        var txtRect = txt.AddComponent<RectTransform>();
+        var txtRect = txt.GetComponent<RectTransform>();
         txtRect.anchorMin = Vector2.zero;
         txtRect.anchorMax = Vector2.one;
         txtRect.offsetMin = Vector2.zero;
@@ -400,10 +434,10 @@ public class InGameTestSceneSetup : Editor
 
     private static void CreateButton(GameObject parent, string name, string text, float y)
     {
-        var go = new GameObject(name);
+        var go = new GameObject(name, typeof(RectTransform));
         go.transform.SetParent(parent.transform, false);
 
-        var rect = go.AddComponent<RectTransform>();
+        var rect = go.GetComponent<RectTransform>();
         rect.anchorMin = new Vector2(0, 1);
         rect.anchorMax = new Vector2(1, 1);
         rect.pivot = new Vector2(0.5f, 1);
@@ -416,9 +450,9 @@ public class InGameTestSceneSetup : Editor
         var button = go.AddComponent<Button>();
 
         // Button text
-        var txtGo = new GameObject("Text");
+        var txtGo = new GameObject("Text", typeof(RectTransform));
         txtGo.transform.SetParent(go.transform, false);
-        var txtRect = txtGo.AddComponent<RectTransform>();
+        var txtRect = txtGo.GetComponent<RectTransform>();
         txtRect.anchorMin = Vector2.zero;
         txtRect.anchorMax = Vector2.one;
         txtRect.offsetMin = Vector2.zero;
@@ -433,10 +467,10 @@ public class InGameTestSceneSetup : Editor
 
     private static void CreateToggle(GameObject parent, string name, string label, float y)
     {
-        var go = new GameObject(name);
+        var go = new GameObject(name, typeof(RectTransform));
         go.transform.SetParent(parent.transform, false);
 
-        var rect = go.AddComponent<RectTransform>();
+        var rect = go.GetComponent<RectTransform>();
         rect.anchorMin = new Vector2(0, 1);
         rect.anchorMax = new Vector2(1, 1);
         rect.pivot = new Vector2(0, 1);
@@ -446,9 +480,9 @@ public class InGameTestSceneSetup : Editor
         var toggle = go.AddComponent<Toggle>();
 
         // Background
-        var bg = new GameObject("Background");
+        var bg = new GameObject("Background", typeof(RectTransform));
         bg.transform.SetParent(go.transform, false);
-        var bgRect = bg.AddComponent<RectTransform>();
+        var bgRect = bg.GetComponent<RectTransform>();
         bgRect.anchorMin = new Vector2(0, 0.5f);
         bgRect.anchorMax = new Vector2(0, 0.5f);
         bgRect.pivot = new Vector2(0, 0.5f);
@@ -458,9 +492,9 @@ public class InGameTestSceneSetup : Editor
         bgImg.color = new Color(0.1f, 0.1f, 0.1f, 1f);
 
         // Checkmark
-        var check = new GameObject("Checkmark");
+        var check = new GameObject("Checkmark", typeof(RectTransform));
         check.transform.SetParent(bg.transform, false);
-        var checkRect = check.AddComponent<RectTransform>();
+        var checkRect = check.GetComponent<RectTransform>();
         checkRect.anchorMin = Vector2.zero;
         checkRect.anchorMax = Vector2.one;
         checkRect.offsetMin = new Vector2(2, 2);
@@ -472,9 +506,9 @@ public class InGameTestSceneSetup : Editor
         toggle.graphic = checkImg;
 
         // Label
-        var lblGo = new GameObject("Label");
+        var lblGo = new GameObject("Label", typeof(RectTransform));
         lblGo.transform.SetParent(go.transform, false);
-        var lblRect = lblGo.AddComponent<RectTransform>();
+        var lblRect = lblGo.GetComponent<RectTransform>();
         lblRect.anchorMin = new Vector2(0, 0);
         lblRect.anchorMax = new Vector2(1, 1);
         lblRect.offsetMin = new Vector2(30, 0);
