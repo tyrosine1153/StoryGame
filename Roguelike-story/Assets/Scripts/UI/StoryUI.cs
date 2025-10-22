@@ -19,6 +19,9 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
     private DialogueNode _currentDialogue;
     private int _lineIndex = -1; // 현재 DialogueNode 내 출력한 마지막 인덱스
 
+    // 리소스 캐싱 (반복 로드 방지)
+    private readonly Dictionary<string, Sprite> _backgroundCache = new();
+
     void Start()
     {
         var state = new GameState();
@@ -81,11 +84,29 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
                     q.Set(null, m.questionText);
                 }
 
+                // 선택지 생성 (조건부 활성화 포함)
                 for (int i = 0; i < m.choices.Count; i++)
                 {
                     var choice = m.choices[i];
                     var btn = Instantiate(choiceButtonPrefab, choicesRoot);
-                    btn.GetComponentInChildren<TMP_Text>().text = choice.text;
+                    var btnText = btn.GetComponentInChildren<TMP_Text>();
+
+                    if (btnText != null)
+                    {
+                        btnText.text = choice.text;
+                    }
+
+                    // 조건 체크하여 버튼 활성화/비활성화
+                    bool isEnabled = IsChoiceEnabled(choice);
+                    btn.interactable = isEnabled;
+
+                    // 비활성화된 선택지는 시각적으로 회색 처리
+                    if (!isEnabled)
+                    {
+                        var colors = btn.colors;
+                        colors.disabledColor = new Color(0.5f, 0.5f, 0.5f, 0.5f);
+                        btn.colors = colors;
+                    }
 
                     int index = i;
                     btn.onClick.AddListener(() => _runner.Choose(index));
@@ -117,16 +138,76 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
         return true;
     }
 
+    /// <summary>
+    /// 선택지가 조건을 만족하는지 확인합니다.
+    /// </summary>
+    /// <param name="choice">확인할 선택지</param>
+    /// <returns>조건을 만족하면 true, 아니면 false</returns>
+    private bool IsChoiceEnabled(MultipleChoiceNode.Choice choice)
+    {
+        if (choice.conditions == null || choice.conditions.Count == 0)
+        {
+            return true; // 조건이 없으면 항상 활성화
+        }
+
+        // 모든 조건이 참이어야 함 (AND 연산)
+        var eval = new SimpleExpressionEvaluator();
+        foreach (var condition in choice.conditions)
+        {
+            if (!eval.Evaluate(condition, _runner.State))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    /// 배경 이미지를 적용합니다 (캐싱 포함).
+    /// </summary>
+    /// <param name="key">배경 이미지 키</param>
     private void ApplyBackground(string key)
     {
         if (string.IsNullOrEmpty(key)) return;
-        var sprite = Resources.Load<Sprite>($"Backgrounds/{key}");
-        if (sprite != null) background.sprite = sprite;
+
+        // 캐시 확인
+        if (!_backgroundCache.TryGetValue(key, out var sprite))
+        {
+            // 캐시 미스 - 리소스 로드
+            sprite = Resources.Load<Sprite>($"Backgrounds/{key}");
+
+            if (sprite != null)
+            {
+                _backgroundCache[key] = sprite;
+            }
+            else
+            {
+                Debug.LogWarning($"Background sprite not found: Backgrounds/{key}");
+                return;
+            }
+        }
+
+        background.sprite = sprite;
     }
 
     private void HandleEnd()
     {
         Debug.Log("스토리 종료");
         // 엔딩 화면, 메인으로 등
+    }
+
+    /// <summary>
+    /// 컴포넌트 파괴 시 이벤트 구독 해제 (메모리 누수 방지)
+    /// </summary>
+    private void OnDestroy()
+    {
+        if (_runner != null)
+        {
+            _runner.OnNodeEnter -= HandleNode;
+            _runner.OnEnd -= HandleEnd;
+        }
+
+        if (nextButton) nextButton.onClick.RemoveListener(OnNextRequested);
     }
 }
