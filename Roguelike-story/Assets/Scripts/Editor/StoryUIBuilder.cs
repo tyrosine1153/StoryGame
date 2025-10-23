@@ -11,6 +11,47 @@ namespace RoguelikeStory.Editor
     /// </summary>
     public static class StoryUIBuilder
     {
+        [MenuItem("Tools/Story/Setup Complete UI")]
+        public static void CompleteStoryUISetup()
+        {
+            Debug.Log("=== Starting Complete StoryUI Setup ===");
+
+            // 1. StoryUI GameObject 찾기
+            var storyUIObj = GameObject.Find("StoryUI");
+            if (storyUIObj == null)
+            {
+                Debug.LogError("StoryUI GameObject not found in scene!");
+                return;
+            }
+
+            // 2. 기존 하위 오브젝트 모두 정리
+            Debug.Log("Step 1/5: Cleaning up existing children...");
+            while (storyUIObj.transform.childCount > 0)
+            {
+                Object.DestroyImmediate(storyUIObj.transform.GetChild(0).gameObject);
+            }
+
+            // 3. UI 구조 생성
+            Debug.Log("Step 2/5: Building UI structure...");
+            BuildCompleteStoryUI();
+
+            // 4. 프리팹 생성 및 저장
+            Debug.Log("Step 3/5: Creating prefabs...");
+            CreateAndSavePrefabs(storyUIObj);
+
+            // 5. StoryUI 참조 설정
+            Debug.Log("Step 4/5: Assigning references...");
+            AssignStoryUIReferences(storyUIObj);
+
+            // 6. 씬 저장
+            Debug.Log("Step 5/5: Saving scene...");
+            UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(
+                UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene());
+            UnityEditor.SceneManagement.EditorSceneManager.SaveOpenScenes();
+
+            Debug.Log("=== StoryUI Setup Complete! Ready to play! ===");
+        }
+
         [MenuItem("Tools/Story/Build StoryUI")]
         public static void BuildCompleteStoryUI()
         {
@@ -27,13 +68,6 @@ namespace RoguelikeStory.Editor
             if (storyUI == null)
             {
                 storyUI = storyUIObj.AddComponent<StoryUI>();
-            }
-
-            // 3. 기존 하위 오브젝트 정리 (자동)
-            Debug.Log("Clearing existing children of StoryUI...");
-            while (storyUIObj.transform.childCount > 0)
-            {
-                Object.DestroyImmediate(storyUIObj.transform.GetChild(0).gameObject);
             }
 
             // 4. RectTransform 설정 (전체 화면)
@@ -60,26 +94,20 @@ namespace RoguelikeStory.Editor
             // 9. ChapterTitle 생성 (선택적)
             var chapterTitle = CreateChapterTitle(rect);
 
-            // 10. StoryUI 컴포넌트에 참조 설정
-            var so = new SerializedObject(storyUI);
-            so.FindProperty("background").objectReferenceValue = background.GetComponent<Image>();
-            so.FindProperty("dialogueRoot").objectReferenceValue = dialogueRoot.transform;
-            so.FindProperty("choicesRoot").objectReferenceValue = choicesRoot.transform;
-            so.FindProperty("nextButton").objectReferenceValue = nextButton.GetComponent<Button>();
-            so.FindProperty("chapterTitle").objectReferenceValue = chapterTitle.GetComponent<TextMeshProUGUI>();
+            // 10. 프리팹 생성 및 저장
+            Debug.Log("Creating and saving prefabs...");
+            CreateAndSavePrefabs(storyUIObj);
 
-            // DialogueLineWidget 프리팹 참조는 수동으로 설정 필요
-            so.FindProperty("linePrefab").objectReferenceValue = null;
-            so.FindProperty("choiceButtonPrefab").objectReferenceValue = null;
+            // 11. StoryUI 컴포넌트에 참조 설정
+            Debug.Log("Assigning references to StoryUI...");
+            AssignStoryUIReferences(storyUIObj);
 
-            so.ApplyModifiedProperties();
-
-            // 11. 씬 저장
+            // 12. 씬 저장
             UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(
                 UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene());
+            UnityEditor.SceneManagement.EditorSceneManager.SaveOpenScenes();
 
-            Debug.Log("StoryUI structure built successfully! " +
-                      "Please assign linePrefab and choiceButtonPrefab manually in the Inspector.");
+            Debug.Log("=== StoryUI Setup Complete! All references assigned. Ready to play! ===");
         }
 
         private static GameObject CreateBackground(RectTransform parent)
@@ -387,6 +415,235 @@ namespace RoguelikeStory.Editor
             byte[] bytes = tex.EncodeToPNG();
             System.IO.File.WriteAllBytes(path, bytes);
             Object.DestroyImmediate(tex);
+        }
+
+        /// <summary>
+        /// 씬의 DialogueLineWidget와 ChoiceButton을 찾아서 프리팹으로 저장
+        /// </summary>
+        private static void CreateAndSavePrefabs(GameObject storyUIObj)
+        {
+            // Prefabs 폴더 생성
+            string prefabsFolder = "Assets/Prefabs";
+            if (!AssetDatabase.IsValidFolder(prefabsFolder))
+            {
+                AssetDatabase.CreateFolder("Assets", "Prefabs");
+            }
+
+            // 1. DialogueLineWidget 프리팹 생성
+            var dialogueWidget = CreateDialogueWidgetInScene();
+            if (dialogueWidget != null)
+            {
+                string dialoguePath = $"{prefabsFolder}/DialogueLineWidget.prefab";
+
+                // 기존 프리팹이 있으면 삭제
+                if (AssetDatabase.LoadAssetAtPath<GameObject>(dialoguePath) != null)
+                {
+                    AssetDatabase.DeleteAsset(dialoguePath);
+                }
+
+                PrefabUtility.SaveAsPrefabAsset(dialogueWidget, dialoguePath);
+                Object.DestroyImmediate(dialogueWidget);
+                Debug.Log($"DialogueLineWidget prefab created: {dialoguePath}");
+            }
+
+            // 2. ChoiceButton 프리팹 생성
+            var choiceButton = CreateChoiceButtonInScene();
+            if (choiceButton != null)
+            {
+                string choicePath = $"{prefabsFolder}/ChoiceButton.prefab";
+
+                // 기존 프리팹이 있으면 삭제
+                if (AssetDatabase.LoadAssetAtPath<GameObject>(choicePath) != null)
+                {
+                    AssetDatabase.DeleteAsset(choicePath);
+                }
+
+                PrefabUtility.SaveAsPrefabAsset(choiceButton, choicePath);
+                Object.DestroyImmediate(choiceButton);
+                Debug.Log($"ChoiceButton prefab created: {choicePath}");
+            }
+
+            AssetDatabase.Refresh();
+        }
+
+        /// <summary>
+        /// DialogueLineWidget GameObject를 씬에 생성
+        /// </summary>
+        private static GameObject CreateDialogueWidgetInScene()
+        {
+            var widget = new GameObject("DialogueLineWidget");
+            var rect = widget.AddComponent<RectTransform>();
+            rect.sizeDelta = new Vector2(800, 100);
+
+            // HorizontalLayoutGroup
+            var layout = widget.AddComponent<HorizontalLayoutGroup>();
+            layout.spacing = 15;
+            layout.childAlignment = TextAnchor.MiddleLeft;
+            layout.childControlWidth = false;
+            layout.childControlHeight = false;
+            layout.padding = new RectOffset(10, 10, 10, 10);
+
+            // Background
+            var bg = widget.AddComponent<Image>();
+            bg.color = new Color(0.2f, 0.2f, 0.2f, 0.8f);
+
+            // Portrait
+            var portraitObj = new GameObject("Portrait");
+            var portraitRect = portraitObj.AddComponent<RectTransform>();
+            portraitObj.transform.SetParent(widget.transform, false);
+            portraitRect.sizeDelta = new Vector2(80, 80);
+            var portraitImage = portraitObj.AddComponent<Image>();
+            portraitImage.preserveAspect = true;
+
+            // Text
+            var textObj = new GameObject("Text");
+            var textRect = textObj.AddComponent<RectTransform>();
+            textObj.transform.SetParent(widget.transform, false);
+            textRect.sizeDelta = new Vector2(680, 80);
+            var text = textObj.AddComponent<TextMeshProUGUI>();
+            text.fontSize = 24;
+            text.alignment = TextAlignmentOptions.Left;
+            text.color = Color.white;
+
+            // DialogueLineWidget 컴포넌트
+            var widgetComponent = widget.AddComponent<DialogueLineWidget>();
+
+            // Reflection으로 private 필드 설정
+            var widgetType = typeof(DialogueLineWidget);
+            var portraitField = widgetType.GetField("portraitImage", BindingFlags.NonPublic | BindingFlags.Instance);
+            var textField = widgetType.GetField("textLabel", BindingFlags.NonPublic | BindingFlags.Instance);
+
+            if (portraitField != null) portraitField.SetValue(widgetComponent, portraitImage);
+            if (textField != null) textField.SetValue(widgetComponent, text);
+
+            // ContentSizeFitter
+            var fitter = widget.AddComponent<ContentSizeFitter>();
+            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            return widget;
+        }
+
+        /// <summary>
+        /// ChoiceButton GameObject를 씬에 생성
+        /// </summary>
+        private static GameObject CreateChoiceButtonInScene()
+        {
+            var button = new GameObject("ChoiceButton");
+            var rect = button.AddComponent<RectTransform>();
+            rect.sizeDelta = new Vector2(600, 50);
+
+            var btnComponent = button.AddComponent<Button>();
+            var image = button.AddComponent<Image>();
+            image.color = new Color(0.3f, 0.3f, 0.8f, 1f);
+
+            // ColorBlock
+            var colors = btnComponent.colors;
+            colors.normalColor = new Color(0.3f, 0.3f, 0.8f, 1f);
+            colors.highlightedColor = new Color(0.4f, 0.4f, 0.9f, 1f);
+            colors.pressedColor = new Color(0.2f, 0.2f, 0.6f, 1f);
+            colors.disabledColor = new Color(0.5f, 0.5f, 0.5f, 0.5f);
+            btnComponent.colors = colors;
+
+            // Text
+            var textObj = new GameObject("Text");
+            var textRect = textObj.AddComponent<RectTransform>();
+            textObj.transform.SetParent(button.transform, false);
+            textRect.anchorMin = Vector2.zero;
+            textRect.anchorMax = Vector2.one;
+            textRect.offsetMin = new Vector2(20, 0);
+            textRect.offsetMax = new Vector2(-20, 0);
+
+            var text = textObj.AddComponent<TextMeshProUGUI>();
+            text.fontSize = 20;
+            text.alignment = TextAlignmentOptions.Center;
+            text.color = Color.white;
+
+            return button;
+        }
+
+        /// <summary>
+        /// StoryUI 컴포넌트에 모든 참조를 자동으로 할당
+        /// </summary>
+        private static void AssignStoryUIReferences(GameObject storyUIObj)
+        {
+            var storyUI = storyUIObj.GetComponent<StoryUI>();
+            if (storyUI == null)
+            {
+                Debug.LogError("StoryUI component not found!");
+                return;
+            }
+
+            var so = new SerializedObject(storyUI);
+
+            // Background 찾기
+            var background = storyUIObj.transform.Find("Background");
+            if (background != null)
+            {
+                so.FindProperty("background").objectReferenceValue = background.GetComponent<Image>();
+                Debug.Log("✓ Background assigned");
+            }
+
+            // DialogueRoot 찾기
+            var dialoguePanel = storyUIObj.transform.Find("DialoguePanel");
+            if (dialoguePanel != null)
+            {
+                var dialogueRoot = dialoguePanel.Find("DialogueRoot");
+                if (dialogueRoot != null)
+                {
+                    so.FindProperty("dialogueRoot").objectReferenceValue = dialogueRoot;
+                    Debug.Log("✓ DialogueRoot assigned");
+                }
+            }
+
+            // ChoicesRoot 찾기
+            var choicesPanel = storyUIObj.transform.Find("ChoicesPanel");
+            if (choicesPanel != null)
+            {
+                var choicesRoot = choicesPanel.Find("ChoicesRoot");
+                if (choicesRoot != null)
+                {
+                    so.FindProperty("choicesRoot").objectReferenceValue = choicesRoot;
+                    Debug.Log("✓ ChoicesRoot assigned");
+                }
+            }
+
+            // NextButton 찾기
+            var nextButton = storyUIObj.transform.Find("NextButton");
+            if (nextButton != null)
+            {
+                so.FindProperty("nextButton").objectReferenceValue = nextButton.GetComponent<Button>();
+                Debug.Log("✓ NextButton assigned");
+            }
+
+            // ChapterTitle 찾기
+            var chapterTitle = storyUIObj.transform.Find("ChapterTitle");
+            if (chapterTitle != null)
+            {
+                so.FindProperty("chapterTitle").objectReferenceValue = chapterTitle.GetComponent<TextMeshProUGUI>();
+                Debug.Log("✓ ChapterTitle assigned");
+            }
+
+            // 프리팹 참조 할당
+            string prefabsFolder = "Assets/Prefabs";
+
+            var dialoguePrefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{prefabsFolder}/DialogueLineWidget.prefab");
+            if (dialoguePrefab != null)
+            {
+                var widgetComponent = dialoguePrefab.GetComponent<DialogueLineWidget>();
+                so.FindProperty("linePrefab").objectReferenceValue = widgetComponent;
+                Debug.Log("✓ DialogueLineWidget prefab assigned");
+            }
+
+            var choicePrefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{prefabsFolder}/ChoiceButton.prefab");
+            if (choicePrefab != null)
+            {
+                var buttonComponent = choicePrefab.GetComponent<Button>();
+                so.FindProperty("choiceButtonPrefab").objectReferenceValue = buttonComponent;
+                Debug.Log("✓ ChoiceButton prefab assigned");
+            }
+
+            so.ApplyModifiedProperties();
+            EditorUtility.SetDirty(storyUI);
         }
     }
 }
