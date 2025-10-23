@@ -15,10 +15,20 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
     [SerializeField] private Button choiceButtonPrefab;
     [SerializeField] private Button nextButton; // "다음" 버튼(전체 화면 터치와 동일 동작)
 
+    [Header("Debug UI Refs")]
+    [SerializeField] private GameObject debugPanel;
+    [SerializeField] private TMP_Text sessionVarsText;
+    [SerializeField] private TMP_Text persistentVarsText;
+    [SerializeField] private Button saveButton;
+    [SerializeField] private Button loadButton;
+    [SerializeField] private TMP_Dropdown slotDropdown;
+    [SerializeField] private TMP_Text slotInfoText;
+
     private StoryRunner _runner;
     private GameState _state;
     private DialogueNode _currentDialogue;
     private int _lineIndex = -1; // 현재 DialogueNode 내 출력한 마지막 인덱스
+    private int _currentSaveSlot = 0; // 현재 선택된 세이브 슬롯
 
     // 리소스 캐싱 (반복 로드 방지)
     private readonly Dictionary<string, Sprite> _backgroundCache = new();
@@ -26,7 +36,17 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
     void Start()
     {
         Initialize();
+        InitializeDebugUI();
         _runner.StartChapter("CH1");
+    }
+
+    void Update()
+    {
+        // 디버그 패널이 활성화되어 있으면 변수 표시 갱신
+        if (debugPanel != null && debugPanel.activeSelf)
+        {
+            UpdateVariablesDisplay();
+        }
     }
 
     /// <summary>
@@ -45,6 +65,30 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
         _runner.OnEnd += HandleEnd;
 
         if (nextButton) nextButton.onClick.AddListener(OnNextRequested);
+    }
+
+    /// <summary>
+    /// 디버그 UI를 초기화합니다.
+    /// </summary>
+    private void InitializeDebugUI()
+    {
+        if (saveButton) saveButton.onClick.AddListener(OnSaveClicked);
+        if (loadButton) loadButton.onClick.AddListener(OnLoadClicked);
+        if (slotDropdown)
+        {
+            slotDropdown.onValueChanged.AddListener(OnSlotChanged);
+            // 드롭다운 옵션 초기화 (Slot 0 ~ 9)
+            slotDropdown.ClearOptions();
+            var options = new List<string>();
+            for (int i = 0; i < 10; i++)
+            {
+                options.Add($"Slot {i}");
+            }
+            slotDropdown.AddOptions(options);
+        }
+
+        UpdateSlotInfo();
+        UpdateVariablesDisplay();
     }
 
     /// <summary>
@@ -239,5 +283,147 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
         }
 
         if (nextButton) nextButton.onClick.RemoveListener(OnNextRequested);
+        if (saveButton) saveButton.onClick.RemoveListener(OnSaveClicked);
+        if (loadButton) loadButton.onClick.RemoveListener(OnLoadClicked);
+        if (slotDropdown) slotDropdown.onValueChanged.RemoveListener(OnSlotChanged);
     }
+
+    #region Debug UI Methods
+
+    /// <summary>
+    /// 변수 표시를 갱신합니다.
+    /// </summary>
+    private void UpdateVariablesDisplay()
+    {
+        if (_runner == null || _state == null) return;
+
+        // 세션 변수 표시
+        if (sessionVarsText != null)
+        {
+            var sessionVars = _state.SessionVars.Snapshot();
+            var sessionText = "=== Session Variables ===\n";
+            if (sessionVars.Count == 0)
+            {
+                sessionText += "(Empty)\n";
+            }
+            else
+            {
+                foreach (var kvp in sessionVars)
+                {
+                    sessionText += $"{kvp.Key}: {FormatVarValue(kvp.Value)}\n";
+                }
+            }
+            sessionVarsText.text = sessionText;
+        }
+
+        // 영구 변수 표시
+        if (persistentVarsText != null)
+        {
+            var persistentVars = _state.PersistentVars.Snapshot();
+            var persistentText = "=== Persistent Variables ===\n";
+            if (persistentVars.Count == 0)
+            {
+                persistentText += "(Empty)\n";
+            }
+            else
+            {
+                foreach (var kvp in persistentVars)
+                {
+                    persistentText += $"{kvp.Key}: {FormatVarValue(kvp.Value)}\n";
+                }
+            }
+            persistentVarsText.text = persistentText;
+        }
+    }
+
+    /// <summary>
+    /// VarValue를 읽기 쉬운 문자열로 포맷합니다.
+    /// </summary>
+    private string FormatVarValue(VarValue value)
+    {
+        return value.Type switch
+        {
+            VarType.Int => value.IntValue.ToString(),
+            VarType.Float => value.FloatValue.ToString("F2"),
+            VarType.Bool => value.BoolValue.ToString(),
+            VarType.String => $"\"{value.StringValue}\"",
+            _ => "Unknown"
+        };
+    }
+
+    /// <summary>
+    /// 슬롯 정보를 갱신합니다.
+    /// </summary>
+    private void UpdateSlotInfo()
+    {
+        if (slotInfoText == null) return;
+
+        try
+        {
+            var slotInfo = SaveManager.GetAllSaveSlots()[_currentSaveSlot];
+
+            if (slotInfo.isEmpty)
+            {
+                slotInfoText.text = $"Slot {_currentSaveSlot}: Empty";
+            }
+            else
+            {
+                slotInfoText.text = $"Slot {_currentSaveSlot}:\n{slotInfo.chapterId}\n{slotInfo.timestamp}";
+            }
+        }
+        catch (System.Exception ex)
+        {
+            slotInfoText.text = $"Error: {ex.Message}";
+        }
+    }
+
+    /// <summary>
+    /// Save 버튼 클릭 핸들러
+    /// </summary>
+    private void OnSaveClicked()
+    {
+        if (_runner == null) return;
+
+        try
+        {
+            var saveData = _runner.CreateSaveData();
+            SaveManager.SaveToSlot(_currentSaveSlot, saveData);
+            UpdateSlotInfo();
+            Debug.Log($"Game saved to slot {_currentSaveSlot}");
+        }
+        catch (System.Exception ex)
+        {
+            Debug.LogError($"Failed to save: {ex.Message}");
+        }
+    }
+
+    /// <summary>
+    /// Load 버튼 클릭 핸들러
+    /// </summary>
+    private void OnLoadClicked()
+    {
+        if (_runner == null) return;
+
+        try
+        {
+            var saveData = SaveManager.LoadFromSlot(_currentSaveSlot);
+            LoadFromSaveData(saveData);
+            Debug.Log($"Game loaded from slot {_currentSaveSlot}");
+        }
+        catch (System.Exception ex)
+        {
+            Debug.LogError($"Failed to load: {ex.Message}");
+        }
+    }
+
+    /// <summary>
+    /// 슬롯 드롭다운 변경 핸들러
+    /// </summary>
+    private void OnSlotChanged(int slotIndex)
+    {
+        _currentSaveSlot = slotIndex;
+        UpdateSlotInfo();
+    }
+
+    #endregion
 }

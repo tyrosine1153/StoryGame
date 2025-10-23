@@ -94,15 +94,18 @@ namespace RoguelikeStory.Editor
             // 9. ChapterTitle 생성 (선택적)
             var chapterTitle = CreateChapterTitle(rect);
 
-            // 10. 프리팹 생성 및 저장
+            // 10. DebugPanel 생성
+            var debugPanel = CreateDebugPanel(rect);
+
+            // 11. 프리팹 생성 및 저장
             Debug.Log("Creating and saving prefabs...");
             CreateAndSavePrefabs(storyUIObj);
 
-            // 11. StoryUI 컴포넌트에 참조 설정
+            // 12. StoryUI 컴포넌트에 참조 설정
             Debug.Log("Assigning references to StoryUI...");
             AssignStoryUIReferences(storyUIObj);
 
-            // 12. 씬 저장
+            // 13. 씬 저장
             UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(
                 UnityEditor.SceneManagement.EditorSceneManager.GetActiveScene());
             UnityEditor.SceneManagement.EditorSceneManager.SaveOpenScenes();
@@ -642,8 +645,423 @@ namespace RoguelikeStory.Editor
                 Debug.Log("✓ ChoiceButton prefab assigned");
             }
 
+            // Debug UI 참조 할당
+            var debugPanel = storyUIObj.transform.Find("DebugPanel");
+            if (debugPanel != null)
+            {
+                so.FindProperty("debugPanel").objectReferenceValue = debugPanel.gameObject;
+                Debug.Log("✓ DebugPanel assigned");
+
+                // Variables Text
+                var variablesScrollView = debugPanel.Find("VariablesScrollView");
+                if (variablesScrollView != null)
+                {
+                    var variablesContent = variablesScrollView.Find("Viewport/VariablesContent");
+                    if (variablesContent != null)
+                    {
+                        var sessionVarsText = variablesContent.Find("SessionVarsText");
+                        if (sessionVarsText != null)
+                        {
+                            so.FindProperty("sessionVarsText").objectReferenceValue = sessionVarsText.GetComponent<TextMeshProUGUI>();
+                            Debug.Log("✓ SessionVarsText assigned");
+                        }
+
+                        var persistentVarsText = variablesContent.Find("PersistentVarsText");
+                        if (persistentVarsText != null)
+                        {
+                            so.FindProperty("persistentVarsText").objectReferenceValue = persistentVarsText.GetComponent<TextMeshProUGUI>();
+                            Debug.Log("✓ PersistentVarsText assigned");
+                        }
+                    }
+                }
+
+                // Save/Load Controls
+                var saveLoadPanel = debugPanel.Find("SaveLoadPanel");
+                if (saveLoadPanel != null)
+                {
+                    var saveButton = saveLoadPanel.Find("SaveButton");
+                    if (saveButton != null)
+                    {
+                        so.FindProperty("saveButton").objectReferenceValue = saveButton.GetComponent<Button>();
+                        Debug.Log("✓ SaveButton assigned");
+                    }
+
+                    var loadButton = saveLoadPanel.Find("LoadButton");
+                    if (loadButton != null)
+                    {
+                        so.FindProperty("loadButton").objectReferenceValue = loadButton.GetComponent<Button>();
+                        Debug.Log("✓ LoadButton assigned");
+                    }
+
+                    var slotDropdown = saveLoadPanel.Find("SlotDropdown");
+                    if (slotDropdown != null)
+                    {
+                        so.FindProperty("slotDropdown").objectReferenceValue = slotDropdown.GetComponent<TMP_Dropdown>();
+                        Debug.Log("✓ SlotDropdown assigned");
+                    }
+
+                    var slotInfoText = saveLoadPanel.Find("SlotInfoText");
+                    if (slotInfoText != null)
+                    {
+                        so.FindProperty("slotInfoText").objectReferenceValue = slotInfoText.GetComponent<TextMeshProUGUI>();
+                        Debug.Log("✓ SlotInfoText assigned");
+                    }
+                }
+            }
+
             so.ApplyModifiedProperties();
             EditorUtility.SetDirty(storyUI);
         }
+
+        #region Debug Panel Creation
+
+        private static GameObject CreateDebugPanel(RectTransform parent)
+        {
+            var debugPanel = new GameObject("DebugPanel");
+            var rect = debugPanel.AddComponent<RectTransform>();
+            debugPanel.transform.SetParent(parent, false);
+
+            // 우측 상단에 배치
+            rect.anchorMin = new Vector2(1f, 1f);
+            rect.anchorMax = new Vector2(1f, 1f);
+            rect.pivot = new Vector2(1f, 1f);
+            rect.anchoredPosition = new Vector2(-10, -10);
+            rect.sizeDelta = new Vector2(400, 600);
+
+            // 반투명 배경
+            var bg = debugPanel.AddComponent<Image>();
+            bg.color = new Color(0f, 0f, 0f, 0.8f);
+
+            // VerticalLayoutGroup 추가
+            var layout = debugPanel.AddComponent<VerticalLayoutGroup>();
+            layout.spacing = 10;
+            layout.padding = new RectOffset(10, 10, 10, 10);
+            layout.childAlignment = TextAnchor.UpperCenter;
+            layout.childControlWidth = true;
+            layout.childControlHeight = false;
+            layout.childForceExpandWidth = true;
+            layout.childForceExpandHeight = false;
+
+            // Variables ScrollView 생성
+            CreateVariablesScrollView(rect);
+
+            // Save/Load Panel 생성
+            CreateSaveLoadPanel(rect);
+
+            return debugPanel;
+        }
+
+        private static GameObject CreateVariablesScrollView(RectTransform parent)
+        {
+            // ScrollView 생성
+            var scrollView = new GameObject("VariablesScrollView");
+            var scrollRect = scrollView.AddComponent<RectTransform>();
+            scrollView.transform.SetParent(parent, false);
+
+            scrollRect.sizeDelta = new Vector2(0, 350);
+
+            // ScrollRect 컴포넌트
+            var scroll = scrollView.AddComponent<ScrollRect>();
+            scroll.horizontal = false;
+            scroll.vertical = true;
+            scroll.scrollSensitivity = 30;
+
+            // Viewport 생성
+            var viewport = new GameObject("Viewport");
+            var viewportRect = viewport.AddComponent<RectTransform>();
+            viewport.transform.SetParent(scrollView.transform, false);
+            viewportRect.anchorMin = Vector2.zero;
+            viewportRect.anchorMax = Vector2.one;
+            viewportRect.offsetMin = Vector2.zero;
+            viewportRect.offsetMax = Vector2.zero;
+
+            var viewportMask = viewport.AddComponent<Mask>();
+            viewportMask.showMaskGraphic = false;
+            var viewportImage = viewport.AddComponent<Image>();
+            viewportImage.color = new Color(0.1f, 0.1f, 0.1f, 0.5f);
+
+            scroll.viewport = viewportRect;
+
+            // Content 생성
+            var content = new GameObject("VariablesContent");
+            var contentRect = content.AddComponent<RectTransform>();
+            content.transform.SetParent(viewport.transform, false);
+            contentRect.anchorMin = new Vector2(0, 1);
+            contentRect.anchorMax = new Vector2(1, 1);
+            contentRect.pivot = new Vector2(0.5f, 1);
+            contentRect.anchoredPosition = Vector2.zero;
+            contentRect.sizeDelta = new Vector2(0, 400);
+
+            scroll.content = contentRect;
+
+            // ContentSizeFitter
+            var fitter = content.AddComponent<ContentSizeFitter>();
+            fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            // VerticalLayoutGroup
+            var contentLayout = content.AddComponent<VerticalLayoutGroup>();
+            contentLayout.spacing = 5;
+            contentLayout.padding = new RectOffset(5, 5, 5, 5);
+            contentLayout.childAlignment = TextAnchor.UpperLeft;
+            contentLayout.childControlWidth = true;
+            contentLayout.childControlHeight = true;
+            contentLayout.childForceExpandWidth = true;
+            contentLayout.childForceExpandHeight = false;
+
+            // SessionVarsText 생성
+            CreateVariableText(contentRect, "SessionVarsText", "=== Session Variables ===\n(Empty)");
+
+            // PersistentVarsText 생성
+            CreateVariableText(contentRect, "PersistentVarsText", "=== Persistent Variables ===\n(Empty)");
+
+            return scrollView;
+        }
+
+        private static GameObject CreateVariableText(RectTransform parent, string name, string initialText)
+        {
+            var textObj = new GameObject(name);
+            var textRect = textObj.AddComponent<RectTransform>();
+            textObj.transform.SetParent(parent, false);
+
+            textRect.sizeDelta = new Vector2(0, 150);
+
+            var text = textObj.AddComponent<TextMeshProUGUI>();
+            text.text = initialText;
+            text.fontSize = 14;
+            text.color = Color.white;
+            text.alignment = TextAlignmentOptions.TopLeft;
+            text.textWrappingMode = TextWrappingModes.Normal;
+
+            // LayoutElement for proper sizing
+            var layoutElement = textObj.AddComponent<LayoutElement>();
+            layoutElement.preferredHeight = 150;
+            layoutElement.flexibleHeight = 1;
+
+            return textObj;
+        }
+
+        private static GameObject CreateSaveLoadPanel(RectTransform parent)
+        {
+            var panel = new GameObject("SaveLoadPanel");
+            var panelRect = panel.AddComponent<RectTransform>();
+            panel.transform.SetParent(parent, false);
+
+            panelRect.sizeDelta = new Vector2(0, 200);
+
+            // VerticalLayoutGroup
+            var layout = panel.AddComponent<VerticalLayoutGroup>();
+            layout.spacing = 5;
+            layout.padding = new RectOffset(5, 5, 5, 5);
+            layout.childAlignment = TextAnchor.UpperCenter;
+            layout.childControlWidth = true;
+            layout.childControlHeight = false;
+            layout.childForceExpandWidth = true;
+            layout.childForceExpandHeight = false;
+
+            // SlotDropdown 생성
+            CreateSlotDropdown(panelRect);
+
+            // SlotInfoText 생성
+            CreateSlotInfoText(panelRect);
+
+            // Buttons Panel (Save & Load)
+            var buttonsPanel = new GameObject("ButtonsPanel");
+            var buttonsPanelRect = buttonsPanel.AddComponent<RectTransform>();
+            buttonsPanel.transform.SetParent(panel.transform, false);
+            buttonsPanelRect.sizeDelta = new Vector2(0, 40);
+
+            var buttonsLayout = buttonsPanel.AddComponent<HorizontalLayoutGroup>();
+            buttonsLayout.spacing = 10;
+            buttonsLayout.childAlignment = TextAnchor.MiddleCenter;
+            buttonsLayout.childControlWidth = true;
+            buttonsLayout.childControlHeight = true;
+            buttonsLayout.childForceExpandWidth = true;
+            buttonsLayout.childForceExpandHeight = true;
+
+            // SaveButton
+            CreateSaveLoadButton(buttonsPanelRect, "SaveButton", "Save");
+
+            // LoadButton
+            CreateSaveLoadButton(buttonsPanelRect, "LoadButton", "Load");
+
+            return panel;
+        }
+
+        private static GameObject CreateSlotDropdown(RectTransform parent)
+        {
+            var dropdown = new GameObject("SlotDropdown");
+            var dropdownRect = dropdown.AddComponent<RectTransform>();
+            dropdown.transform.SetParent(parent, false);
+
+            dropdownRect.sizeDelta = new Vector2(0, 30);
+
+            // Image (background)
+            var image = dropdown.AddComponent<Image>();
+            image.color = new Color(0.2f, 0.2f, 0.2f, 1f);
+
+            // TMP_Dropdown
+            var tmpDropdown = dropdown.AddComponent<TMP_Dropdown>();
+
+            // Label
+            var label = new GameObject("Label");
+            var labelRect = label.AddComponent<RectTransform>();
+            label.transform.SetParent(dropdown.transform, false);
+            labelRect.anchorMin = Vector2.zero;
+            labelRect.anchorMax = Vector2.one;
+            labelRect.offsetMin = new Vector2(10, 0);
+            labelRect.offsetMax = new Vector2(-30, 0);
+
+            var labelText = label.AddComponent<TextMeshProUGUI>();
+            labelText.text = "Slot 0";
+            labelText.fontSize = 16;
+            labelText.color = Color.white;
+            labelText.alignment = TextAlignmentOptions.Left;
+
+            tmpDropdown.captionText = labelText;
+
+            // Arrow
+            var arrow = new GameObject("Arrow");
+            var arrowRect = arrow.AddComponent<RectTransform>();
+            arrow.transform.SetParent(dropdown.transform, false);
+            arrowRect.anchorMin = new Vector2(1, 0);
+            arrowRect.anchorMax = new Vector2(1, 1);
+            arrowRect.pivot = new Vector2(1, 0.5f);
+            arrowRect.sizeDelta = new Vector2(20, 0);
+            arrowRect.anchoredPosition = new Vector2(-5, 0);
+
+            var arrowImage = arrow.AddComponent<Image>();
+            arrowImage.color = Color.white;
+
+            // Template (간단하게 설정)
+            var template = new GameObject("Template");
+            var templateRect = template.AddComponent<RectTransform>();
+            template.transform.SetParent(dropdown.transform, false);
+            templateRect.anchorMin = new Vector2(0, 0);
+            templateRect.anchorMax = new Vector2(1, 0);
+            templateRect.pivot = new Vector2(0.5f, 1);
+            templateRect.anchoredPosition = new Vector2(0, 0);
+            templateRect.sizeDelta = new Vector2(0, 150);
+
+            template.AddComponent<Image>().color = new Color(0.15f, 0.15f, 0.15f, 1f);
+            var templateScroll = template.AddComponent<ScrollRect>();
+
+            // Template Viewport
+            var templateViewport = new GameObject("Viewport");
+            var templateViewportRect = templateViewport.AddComponent<RectTransform>();
+            templateViewport.transform.SetParent(template.transform, false);
+            templateViewportRect.anchorMin = Vector2.zero;
+            templateViewportRect.anchorMax = Vector2.one;
+            templateViewportRect.offsetMin = Vector2.zero;
+            templateViewportRect.offsetMax = Vector2.zero;
+
+            templateViewport.AddComponent<Image>();
+            templateViewport.AddComponent<Mask>();
+
+            // Template Content
+            var templateContent = new GameObject("Content");
+            var templateContentRect = templateContent.AddComponent<RectTransform>();
+            templateContent.transform.SetParent(templateViewport.transform, false);
+            templateContentRect.anchorMin = new Vector2(0, 1);
+            templateContentRect.anchorMax = new Vector2(1, 1);
+            templateContentRect.pivot = new Vector2(0.5f, 1);
+            templateContentRect.anchoredPosition = Vector2.zero;
+            templateContentRect.sizeDelta = new Vector2(0, 28);
+
+            templateScroll.content = templateContentRect;
+            templateScroll.viewport = templateViewportRect;
+
+            // Template Item
+            var item = new GameObject("Item");
+            var itemRect = item.AddComponent<RectTransform>();
+            item.transform.SetParent(templateContent.transform, false);
+            itemRect.sizeDelta = new Vector2(0, 20);
+
+            var itemToggle = item.AddComponent<Toggle>();
+            item.AddComponent<Image>().color = new Color(0.2f, 0.2f, 0.2f, 1f);
+
+            // Item Label
+            var itemLabel = new GameObject("Item Label");
+            var itemLabelRect = itemLabel.AddComponent<RectTransform>();
+            itemLabel.transform.SetParent(item.transform, false);
+            itemLabelRect.anchorMin = Vector2.zero;
+            itemLabelRect.anchorMax = Vector2.one;
+            itemLabelRect.offsetMin = new Vector2(10, 0);
+            itemLabelRect.offsetMax = new Vector2(-10, 0);
+
+            var itemLabelText = itemLabel.AddComponent<TextMeshProUGUI>();
+            itemLabelText.text = "Option A";
+            itemLabelText.fontSize = 14;
+            itemLabelText.color = Color.white;
+
+            itemToggle.targetGraphic = item.GetComponent<Image>();
+            tmpDropdown.itemText = itemLabelText;
+
+            tmpDropdown.template = templateRect;
+            template.SetActive(false);
+
+            return dropdown;
+        }
+
+        private static GameObject CreateSlotInfoText(RectTransform parent)
+        {
+            var textObj = new GameObject("SlotInfoText");
+            var textRect = textObj.AddComponent<RectTransform>();
+            textObj.transform.SetParent(parent, false);
+
+            textRect.sizeDelta = new Vector2(0, 60);
+
+            var text = textObj.AddComponent<TextMeshProUGUI>();
+            text.text = "Slot 0: Empty";
+            text.fontSize = 14;
+            text.color = Color.yellow;
+            text.alignment = TextAlignmentOptions.TopLeft;
+            text.textWrappingMode = TextWrappingModes.Normal;
+
+            var layoutElement = textObj.AddComponent<LayoutElement>();
+            layoutElement.preferredHeight = 60;
+
+            return textObj;
+        }
+
+        private static GameObject CreateSaveLoadButton(RectTransform parent, string name, string text)
+        {
+            var button = new GameObject(name);
+            var buttonRect = button.AddComponent<RectTransform>();
+            button.transform.SetParent(parent, false);
+
+            buttonRect.sizeDelta = new Vector2(160, 40);
+
+            var buttonImage = button.AddComponent<Image>();
+            buttonImage.color = new Color(0.2f, 0.6f, 1f, 1f);
+
+            var btn = button.AddComponent<Button>();
+            btn.targetGraphic = buttonImage;
+
+            // Button colors
+            var colors = btn.colors;
+            colors.normalColor = new Color(0.2f, 0.6f, 1f, 1f);
+            colors.highlightedColor = new Color(0.3f, 0.7f, 1f, 1f);
+            colors.pressedColor = new Color(0.1f, 0.5f, 0.9f, 1f);
+            btn.colors = colors;
+
+            // Button Text
+            var textObj = new GameObject("Text");
+            var textRect = textObj.AddComponent<RectTransform>();
+            textObj.transform.SetParent(button.transform, false);
+            textRect.anchorMin = Vector2.zero;
+            textRect.anchorMax = Vector2.one;
+            textRect.offsetMin = Vector2.zero;
+            textRect.offsetMax = Vector2.zero;
+
+            var buttonText = textObj.AddComponent<TextMeshProUGUI>();
+            buttonText.text = text;
+            buttonText.fontSize = 18;
+            buttonText.color = Color.white;
+            buttonText.alignment = TextAlignmentOptions.Center;
+
+            return button;
+        }
+
+        #endregion
     }
 }
