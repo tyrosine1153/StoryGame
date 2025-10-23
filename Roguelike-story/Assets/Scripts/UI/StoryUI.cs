@@ -26,6 +26,7 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
 
     private StoryRunner _runner;
     private GameState _state;
+    private IExpressionEvaluator _evaluator;
     private DialogueNode _currentDialogue;
     private int _lineIndex = -1; // 현재 DialogueNode 내 출력한 마지막 인덱스
     private int _currentSaveSlot = 0; // 현재 선택된 세이브 슬롯
@@ -58,9 +59,9 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
 
         _state = new GameState();
         var repo = new JsonStoryRepository();
-        var eval = new SimpleExpressionEvaluator();
+        _evaluator = new SimpleExpressionEvaluator();
 
-        _runner = new StoryRunner(_state, repo, eval);
+        _runner = new StoryRunner(_state, repo, _evaluator);
         _runner.OnNodeEnter += HandleNode;
         _runner.OnEnd += HandleEnd;
 
@@ -151,14 +152,15 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
                 break;
 
             case MultipleChoiceNode m:
-                // 질문문도 하나의 말풍선처럼
+                // 질문문도 하나의 말풍선처럼 (변수 치환 적용)
                 if (!string.IsNullOrEmpty(m.questionText))
                 {
+                    var interpolatedQuestion = _evaluator.Interpolate(m.questionText, _state);
                     var q = Instantiate(linePrefab, dialogueRoot);
-                    q.Set(null, m.questionText);
+                    q.Set(null, interpolatedQuestion);
                 }
 
-                // 선택지 생성 (조건부 활성화 포함)
+                // 선택지 생성 (조건부 활성화 포함, 변수 치환 적용)
                 for (int i = 0; i < m.choices.Count; i++)
                 {
                     var choice = m.choices[i];
@@ -167,7 +169,9 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
 
                     if (btnText != null)
                     {
-                        btnText.text = choice.text;
+                        // 선택지 텍스트에도 변수 치환 적용
+                        var interpolatedChoiceText = _evaluator.Interpolate(choice.text, _state);
+                        btnText.text = interpolatedChoiceText;
                     }
 
                     // 조건 체크하여 버튼 활성화/비활성화
@@ -207,8 +211,11 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
         _lineIndex++;
         var t = d.texts[_lineIndex];
 
+        // 변수 치환 적용
+        var interpolatedText = _evaluator.Interpolate(t.text, _state);
+
         var w = Instantiate(linePrefab, dialogueRoot);
-        w.Set(t.portrait, t.text);
+        w.Set(t.portrait, interpolatedText);
         return true;
     }
 
@@ -225,10 +232,9 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
         }
 
         // 모든 조건이 참이어야 함 (AND 연산)
-        var eval = new SimpleExpressionEvaluator();
         foreach (var condition in choice.conditions)
         {
-            if (!eval.Evaluate(condition, _runner.State))
+            if (!_evaluator.Evaluate(condition, _runner.State))
             {
                 return false;
             }
