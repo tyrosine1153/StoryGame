@@ -21,10 +21,44 @@ public class StoryGraphValidator
             return errors;
         }
 
+        // 검증 규칙: EntryNodeId가 존재하는 노드를 가리키는지 확인
+        ValidateEntryNodeId(graph, errors);
+
+        // 검증 규칙: 노드 ID 일관성 (Dictionary key와 node.id 일치)
+        ValidateNodeIdConsistency(graph, errors);
+
         // 검증 규칙 3: 모든 nextId는 유효한 노드 ID여야 함
         ValidateNextIdReferences(graph, errors);
 
         return errors;
+    }
+
+    /// <summary>
+    /// EntryNodeId 검증 - 존재하는 노드를 가리키는지 확인
+    /// </summary>
+    private void ValidateEntryNodeId(StoryGraph graph, List<string> errors)
+    {
+        if (!graph.Nodes.ContainsKey(graph.EntryNodeId))
+        {
+            errors.Add($"Entry node ID {graph.EntryNodeId} does not exist in the graph");
+        }
+    }
+
+    /// <summary>
+    /// 노드 ID 일관성 검증 - Dictionary key와 node.id가 일치하는지 확인
+    /// </summary>
+    private void ValidateNodeIdConsistency(StoryGraph graph, List<string> errors)
+    {
+        foreach (var kvp in graph.Nodes)
+        {
+            var dictionaryKey = kvp.Key;
+            var node = kvp.Value;
+
+            if (node != null && node.id != dictionaryKey)
+            {
+                errors.Add($"Node ID mismatch: Dictionary key is {dictionaryKey} but node.id is {node.id}");
+            }
+        }
     }
 
     /// <summary>

@@ -265,4 +265,60 @@ public class StoryGraphValidatorTests
         Assert.IsTrue(errors[0].Contains("444"), "Error message should mention the invalid node ID");
         Assert.IsTrue(errors[0].Contains("2"), "Error message should mention the source node ID");
     }
+
+    // 테스트 8: 노드 ID 일관성 검증 - Dictionary Key와 Node.id 불일치
+    [Test]
+    public void Validate_WithInconsistentNodeId_ShouldReturnError()
+    {
+        // Arrange - Node.id가 Dictionary key와 다름
+        var graph = new StoryGraph
+        {
+            ChapterId = "TEST",
+            DefaultTitle = "Test Chapter",
+            EntryNodeId = 1,
+            Nodes = new Dictionary<int, StoryNode>
+            {
+                { 1, new EndNode { id = 999 } }  // Key is 1, but node.id is 999
+            }
+        };
+
+        var validator = new StoryGraphValidator();
+
+        // Act
+        var errors = validator.Validate(graph);
+
+        // Assert
+        Assert.IsNotNull(errors, "Errors list should not be null");
+        Assert.AreEqual(1, errors.Count, "Should have exactly 1 error");
+        Assert.IsTrue(errors[0].Contains("1"), "Error message should mention the dictionary key");
+        Assert.IsTrue(errors[0].Contains("999"), "Error message should mention the node.id value");
+    }
+
+    // 테스트 9: EntryNodeId 검증 - 존재하지 않는 노드
+    [Test]
+    public void Validate_WithInvalidEntryNodeId_ShouldReturnError()
+    {
+        // Arrange - EntryNodeId가 존재하지 않는 노드를 가리킴
+        var graph = new StoryGraph
+        {
+            ChapterId = "TEST",
+            DefaultTitle = "Test Chapter",
+            EntryNodeId = 999,  // 존재하지 않는 노드
+            Nodes = new Dictionary<int, StoryNode>
+            {
+                { 1, new EndNode { id = 1 } }
+            }
+        };
+
+        var validator = new StoryGraphValidator();
+
+        // Act
+        var errors = validator.Validate(graph);
+
+        // Assert
+        Assert.IsNotNull(errors, "Errors list should not be null");
+        Assert.AreEqual(1, errors.Count, "Should have exactly 1 error");
+        Assert.IsTrue(errors[0].Contains("999"), "Error message should mention the EntryNodeId");
+        Assert.IsTrue(errors[0].ToLower().Contains("entry"), "Error message should mention entry node");
+    }
 }
