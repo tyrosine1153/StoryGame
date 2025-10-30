@@ -58,12 +58,12 @@
 ### Week 1: 테스트 및 검증 (우선순위: 높음)
 
 #### 1.1 Save/Load 시스템 통합 테스트
-- [ ] SaveManager 단위 테스트 작성
-  - [ ] SaveToSlot 기능 검증
-  - [ ] LoadFromSlot 기능 검증
-  - [ ] DeleteSlot 기능 검증
-  - [ ] GetAllSaveSlots 기능 검증
-  - [ ] 파일 손상 시나리오 테스트
+- [x] SaveManager 단위 테스트 작성 (22개 테스트 완료)
+  - [x] SaveToSlot 기능 검증 (테스트 1-4)
+  - [x] LoadFromSlot 기능 검증 (테스트 5-9)
+  - [x] DeleteSlot 기능 검증 (테스트 10-13)
+  - [x] GetAllSaveSlots 기능 검증 (테스트 14-17)
+  - [x] 파일 손상 시나리오 테스트 (테스트 18-22)
 
 - [x] StoryRunner Save/Load 통합 테스트 (수동 테스트 완료)
   - [x] CreateSaveData() 검증 (모든 상태 캡처 확인)
@@ -599,7 +599,7 @@ After: Pool에서 재사용 → GC 거의 없음
 각 주차가 끝날 때 다음 항목을 확인하세요:
 
 ### Week 1 체크리스트
-- [ ] 모든 단위 테스트 통과
+- [x] 모든 단위 테스트 통과 (SaveManager 22개 테스트 ✅)
 - [ ] 메모리 누수 없음 (Profiler 확인)
 - [ ] 에러 시나리오 모두 처리
 - [x] Save/Load 기능 완벽 동작 ✅
