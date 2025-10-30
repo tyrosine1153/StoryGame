@@ -238,12 +238,13 @@
 ### Week 3: Editor 도구 및 개발 생산성 향상 (우선순위: 중간)
 
 #### 3.1 Story Graph 검증 도구
-- [ ] StoryGraphValidator.cs 구현
+- [x] StoryGraphValidator.cs 구현 (진행 중 - 9개 테스트 완료)
+  - [x] 잘못된 nextId 참조 검출 (모든 노드 타입 지원)
+  - [x] 중복 노드 ID 검출 (ID 일관성 검증)
+  - [x] EntryNodeId 검증
   - [ ] 도달 불가능한 노드 검출
   - [ ] 순환 참조 검출 (무한 루프 방지)
-  - [ ] 중복 노드 ID 검출
   - [ ] 미사용 변수 리포트
-  - [ ] 잘못된 nextId 참조 검출
 
 **검증 규칙:**
 ```csharp
@@ -627,9 +628,9 @@ After: Pool에서 재사용 → GC 거의 없음
 ## 🎯 우선순위 작업 (Next Steps)
 
 ### 즉시 진행 가능 (High Priority)
-1. **SaveManager 단위 테스트 작성** - TDD 접근법으로 완성도 높이기
-2. **CH2.json 작성** - 더 복잡한 스토리 시나리오 테스트
-3. **StoryGraphValidator 구현** - 노드 참조 검증, 순환 참조 검출
+1. ✅ **SaveManager 단위 테스트 작성** - 22개 테스트 완료
+2. 🚧 **StoryGraphValidator 구현** - 진행 중 (9개 테스트 완료, nextId/ID 검증 완료)
+3. **CH2.json 작성** - 더 복잡한 스토리 시나리오 테스트
 4. **추가 포트레이트/배경 에셋** - alice, bob 캐릭터 및 씬별 배경
 
 ### 중기 목표 (Medium Priority)
