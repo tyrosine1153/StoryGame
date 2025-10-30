@@ -50,9 +50,9 @@ public class StoryGraphValidatorTests
                 { 1, new DialogueNode
                     {
                         id = 1,
-                        texts = new System.Collections.Generic.List<TextWithPortrait>
+                        texts = new System.Collections.Generic.List<DialogueNode.TextWithPortrait>
                         {
-                            new TextWithPortrait { portrait = "narrator", text = "Test" }
+                            new DialogueNode.TextWithPortrait { portrait = "narrator", text = "Test" }
                         },
                         nextId = 999  // Invalid reference
                     }
@@ -186,40 +186,7 @@ public class StoryGraphValidatorTests
         Assert.IsTrue(errors[0].Contains("2"), "Error message should mention the source node ID");
     }
 
-    // 테스트 6: 잘못된 nextId 참조 검출 - JumpNode
-    [Test]
-    public void Validate_WithInvalidNextIdInJumpNode_ShouldReturnError()
-    {
-        // Arrange - JumpNode pointing to non-existent node
-        var graph = new StoryGraph
-        {
-            ChapterId = "TEST",
-            DefaultTitle = "Test Chapter",
-            EntryNodeId = 1,
-            Nodes = new Dictionary<int, StoryNode>
-            {
-                { 1, new JumpNode
-                    {
-                        id = 1,
-                        nextId = 555  // Invalid reference
-                    }
-                }
-            }
-        };
-
-        var validator = new StoryGraphValidator();
-
-        // Act
-        var errors = validator.Validate(graph);
-
-        // Assert
-        Assert.IsNotNull(errors, "Errors list should not be null");
-        Assert.AreEqual(1, errors.Count, "Should have exactly 1 error");
-        Assert.IsTrue(errors[0].Contains("555"), "Error message should mention the invalid node ID");
-        Assert.IsTrue(errors[0].Contains("1"), "Error message should mention the source node ID");
-    }
-
-    // 테스트 7: 잘못된 nextId 참조 검출 - MultipleChoiceNode
+    // 테스트 6: 잘못된 nextId 참조 검출 - MultipleChoiceNode
     [Test]
     public void Validate_WithInvalidNextIdInChoices_ShouldReturnError()
     {
@@ -236,14 +203,14 @@ public class StoryGraphValidatorTests
                     {
                         id = 2,
                         questionText = "Choose:",
-                        choices = new System.Collections.Generic.List<Choice>
+                        choices = new System.Collections.Generic.List<MultipleChoiceNode.Choice>
                         {
-                            new Choice
+                            new MultipleChoiceNode.Choice
                             {
                                 text = "Choice 1",
                                 nextId = 1  // Valid
                             },
-                            new Choice
+                            new MultipleChoiceNode.Choice
                             {
                                 text = "Choice 2",
                                 nextId = 444  // Invalid reference
@@ -266,7 +233,7 @@ public class StoryGraphValidatorTests
         Assert.IsTrue(errors[0].Contains("2"), "Error message should mention the source node ID");
     }
 
-    // 테스트 8: 노드 ID 일관성 검증 - Dictionary Key와 Node.id 불일치
+    // 테스트 7: 노드 ID 일관성 검증 - Dictionary Key와 Node.id 불일치
     [Test]
     public void Validate_WithInconsistentNodeId_ShouldReturnError()
     {
@@ -294,7 +261,7 @@ public class StoryGraphValidatorTests
         Assert.IsTrue(errors[0].Contains("999"), "Error message should mention the node.id value");
     }
 
-    // 테스트 9: EntryNodeId 검증 - 존재하지 않는 노드
+    // 테스트 8: EntryNodeId 검증 - 존재하지 않는 노드
     [Test]
     public void Validate_WithInvalidEntryNodeId_ShouldReturnError()
     {

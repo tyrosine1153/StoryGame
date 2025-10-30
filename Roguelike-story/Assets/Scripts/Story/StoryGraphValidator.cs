@@ -74,37 +74,29 @@ public class StoryGraphValidator
             // DialogueNode는 nextId를 가질 수 있음
             if (node is DialogueNode dialogueNode)
             {
-                if (dialogueNode.nextId.HasValue && !graph.Nodes.ContainsKey(dialogueNode.nextId.Value))
+                if (dialogueNode.nextId > 0 && !graph.Nodes.ContainsKey(dialogueNode.nextId))
                 {
-                    errors.Add($"Node {nodeId} (DialogueNode) references non-existent node {dialogueNode.nextId.Value}");
+                    errors.Add($"Node {nodeId} (DialogueNode) references non-existent node {dialogueNode.nextId}");
                 }
             }
             // SetVariableNode도 nextId를 가질 수 있음
             else if (node is SetVariableNode setVarNode)
             {
-                if (setVarNode.nextId.HasValue && !graph.Nodes.ContainsKey(setVarNode.nextId.Value))
+                if (setVarNode.nextId > 0 && !graph.Nodes.ContainsKey(setVarNode.nextId))
                 {
-                    errors.Add($"Node {nodeId} (SetVariableNode) references non-existent node {setVarNode.nextId.Value}");
+                    errors.Add($"Node {nodeId} (SetVariableNode) references non-existent node {setVarNode.nextId}");
                 }
             }
             // IfNode는 trueNextId와 falseNextId를 가짐
             else if (node is IfNode ifNode)
             {
-                if (ifNode.trueNextId.HasValue && !graph.Nodes.ContainsKey(ifNode.trueNextId.Value))
+                if (ifNode.trueNextId > 0 && !graph.Nodes.ContainsKey(ifNode.trueNextId))
                 {
-                    errors.Add($"Node {nodeId} (IfNode) trueNextId references non-existent node {ifNode.trueNextId.Value}");
+                    errors.Add($"Node {nodeId} (IfNode) trueNextId references non-existent node {ifNode.trueNextId}");
                 }
-                if (ifNode.falseNextId.HasValue && !graph.Nodes.ContainsKey(ifNode.falseNextId.Value))
+                if (ifNode.falseNextId > 0 && !graph.Nodes.ContainsKey(ifNode.falseNextId))
                 {
-                    errors.Add($"Node {nodeId} (IfNode) falseNextId references non-existent node {ifNode.falseNextId.Value}");
-                }
-            }
-            // JumpNode는 nextId를 가짐
-            else if (node is JumpNode jumpNode)
-            {
-                if (jumpNode.nextId.HasValue && !graph.Nodes.ContainsKey(jumpNode.nextId.Value))
-                {
-                    errors.Add($"Node {nodeId} (JumpNode) references non-existent node {jumpNode.nextId.Value}");
+                    errors.Add($"Node {nodeId} (IfNode) falseNextId references non-existent node {ifNode.falseNextId}");
                 }
             }
             // MultipleChoiceNode는 choices 리스트에 각각 nextId를 가짐
@@ -115,9 +107,9 @@ public class StoryGraphValidator
                     for (int i = 0; i < choiceNode.choices.Count; i++)
                     {
                         var choice = choiceNode.choices[i];
-                        if (choice.nextId.HasValue && !graph.Nodes.ContainsKey(choice.nextId.Value))
+                        if (choice.nextId > 0 && !graph.Nodes.ContainsKey(choice.nextId))
                         {
-                            errors.Add($"Node {nodeId} (MultipleChoiceNode) choice {i} references non-existent node {choice.nextId.Value}");
+                            errors.Add($"Node {nodeId} (MultipleChoiceNode) choice {i} references non-existent node {choice.nextId}");
                         }
                     }
                 }
