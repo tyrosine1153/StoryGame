@@ -32,7 +32,7 @@ public class JsonStoryRepository : IStoryRepository
                 throw new InvalidOperationException($"Story chapter file is empty: {path}");
             }
 
-            var graph = StoryJson.FromJson(json);
+            var graph = StoryGraphJson.FromJson(json);
 
             if (graph == null)
             {
@@ -81,7 +81,7 @@ public class SOStoryRepository : IStoryRepository
         try
         {
             var resourcePath = $"Story/{chapterId}";
-            var so = Resources.Load<StoryChapterSO>(resourcePath);
+            var so = Resources.Load<StoryGraphSO>(resourcePath);
 
             if (!so)
             {

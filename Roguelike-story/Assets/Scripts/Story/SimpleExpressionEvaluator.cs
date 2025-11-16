@@ -1,5 +1,6 @@
 using System;
 using System.Text.RegularExpressions;
+using UnityEngine;
 
 public class SimpleExpressionEvaluator : IExpressionEvaluator
 {
@@ -20,27 +21,26 @@ public class SimpleExpressionEvaluator : IExpressionEvaluator
         var cur = state.Get(cond.varName);
         if (!cur.HasValue) return false;
 
-        var rhs = ParseLike(cur.Value.Type, cond.value);
-
         try
         {
             return cur.Value.Type switch
             {
-                VarType.Int => Compare(cur.Value.IntValue, int.Parse(rhs)),
-                VarType.Float => Compare(cur.Value.FloatValue, float.Parse(rhs, System.Globalization.CultureInfo.InvariantCulture)),
-                VarType.Bool => Compare(cur.Value.BoolValue, bool.Parse(rhs)),
-                VarType.String => Compare(cur.Value.StringValue ?? "", rhs ?? ""),
+                VarType.Int => Compare(cur.Value.IntValue, int.Parse(cond.value)),
+                VarType.Float => Compare(cur.Value.FloatValue, float.Parse(cond.value, System.Globalization.CultureInfo.InvariantCulture)),
+                VarType.Bool => Compare(cur.Value.BoolValue, bool.Parse(cond.value)),
+                VarType.String => Compare(cur.Value.StringValue ?? string.Empty, cond.value ?? string.Empty),
                 _ => false
             };
         }
         catch (FormatException ex)
         {
-            UnityEngine.Debug.LogError($"Condition evaluation failed: Cannot parse '{rhs}' as {cur.Value.Type} for variable '{cond.varName}'. Error: {ex.Message}");
+            Debug.LogError(
+                $"Condition evaluation failed: Cannot parse '{cond.value}' as {cur.Value.Type} for variable '{cond.varName}'. Error: {ex.Message}");
             return false;
         }
         catch (Exception ex)
         {
-            UnityEngine.Debug.LogError($"Unexpected error evaluating condition for '{cond.varName}': {ex.Message}");
+            Debug.LogError($"Unexpected error evaluating condition for '{cond.varName}': {ex.Message}");
             return false;
         }
 
@@ -52,9 +52,9 @@ public class SimpleExpressionEvaluator : IExpressionEvaluator
             {
                 "==" => cmp == 0,
                 "!=" => cmp != 0,
-                ">"  => cmp > 0,
+                ">" => cmp > 0,
                 ">=" => cmp >= 0,
-                "<"  => cmp < 0,
+                "<" => cmp < 0,
                 "<=" => cmp <= 0,
                 _ => false
             };
@@ -71,7 +71,7 @@ public class SimpleExpressionEvaluator : IExpressionEvaluator
     {
         if (string.IsNullOrEmpty(raw)) return raw;
 
-        // {session.affinity.alice} 치환
+        // {session.affinity.alice} 같은 패턴 치환
         return InterpolationRegex.Replace(raw, m =>
         {
             var key = m.Groups[1].Value;
@@ -82,8 +82,8 @@ public class SimpleExpressionEvaluator : IExpressionEvaluator
                 VarType.Int => v.Value.IntValue.ToString(),
                 VarType.Float => v.Value.FloatValue.ToString(System.Globalization.CultureInfo.InvariantCulture),
                 VarType.Bool => v.Value.BoolValue ? "true" : "false",
-                VarType.String => v.Value.StringValue ?? "",
-                _ => ""
+                VarType.String => v.Value.StringValue ?? string.Empty,
+                _ => string.Empty
             };
         });
     }
@@ -99,6 +99,4 @@ public class SimpleExpressionEvaluator : IExpressionEvaluator
         var v = state.Get(token);
         return v ?? VarValue.From("");
     }
-
-    private string ParseLike(VarType t, string s) => s; // 위 Evaluate 내에서 타입별 parse 처리
 }

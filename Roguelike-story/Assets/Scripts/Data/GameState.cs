@@ -1,3 +1,5 @@
+using UnityEngine;
+
 /// <summary>
 /// 게임 상태를 관리하는 클래스
 /// 세션 변수(일시적)와 영구 변수(다회차 누적)를 분리 관리
@@ -17,16 +19,15 @@ public class GameState
     {
         if (string.IsNullOrWhiteSpace(scopeDotKey))
         {
-            UnityEngine.Debug.LogWarning("GameState.Get: Empty or null key provided");
+            Debug.LogWarning("GameState.Get: Empty or null key provided");
             return null;
         }
 
         // "session.health", "perm.affinity.alice" 같은 키 지원
         var parts = scopeDotKey.Split('.', 2);
-
         if (parts.Length < 2 || string.IsNullOrWhiteSpace(parts[1]))
         {
-            UnityEngine.Debug.LogWarning($"GameState.Get: Invalid key format '{scopeDotKey}'. Expected format: 'scope.variableName'");
+            Debug.LogWarning($"GameState.Get: Invalid key format '{scopeDotKey}'. Expected format: 'scope.variableName'");
             return null;
         }
 
@@ -44,15 +45,14 @@ public class GameState
     {
         if (string.IsNullOrWhiteSpace(scopeDotKey))
         {
-            UnityEngine.Debug.LogError("GameState.Set: Empty or null key provided");
+            Debug.LogError("GameState.Set: Empty or null key provided");
             return;
         }
 
         var parts = scopeDotKey.Split('.', 2);
-
         if (parts.Length < 2 || string.IsNullOrWhiteSpace(parts[1]))
         {
-            UnityEngine.Debug.LogError($"GameState.Set: Invalid key format '{scopeDotKey}'. Expected format: 'scope.variableName'");
+            Debug.LogError($"GameState.Set: Invalid key format '{scopeDotKey}'. Expected format: 'scope.variableName'");
             return;
         }
 

@@ -2,8 +2,8 @@ using UnityEngine;
 using System.Collections.Generic;
 using System.Linq;
 
-[CreateAssetMenu(fileName = "StoryChapter", menuName = "Story/Chapter")]
-public class StoryChapterSO : ScriptableObject
+[CreateAssetMenu(fileName = "StoryGraph", menuName = "Story/Chapter")]
+public class StoryGraphSO : ScriptableObject
 {
     public string chapterId = "CH1";
     public string defaultTitle = "Title";
@@ -71,7 +71,7 @@ public class StoryChapterSO : ScriptableObject
     public string ToJson()
     {
         var g = ToGraph();
-        return StoryJson.ToJson(g); // StoryJson의 통합 설정 사용 (보안 바인더 포함)
+        return StoryGraphJson.ToJson(g); // StoryJson의 통합 설정 사용 (보안 바인더 포함)
     }
 
     /// <summary>
@@ -82,7 +82,7 @@ public class StoryChapterSO : ScriptableObject
     {
         try
         {
-            var g = StoryJson.FromJson(json); // StoryJson의 통합 설정 사용 (보안 바인더 포함)
+            var g = StoryGraphJson.FromJson(json); // StoryJson의 통합 설정 사용 (보안 바인더 포함)
             FromGraph(g);
         }
         catch (System.Exception ex)

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 public interface IVariableStore
 {
@@ -33,7 +34,7 @@ public class VariableStore : IVariableStore
     {
         if (string.IsNullOrWhiteSpace(key))
         {
-            UnityEngine.Debug.LogError("VariableStore.Set: Key cannot be null or empty");
+            Debug.LogError("VariableStore.Set: Key cannot be null or empty");
             return;
         }
 
@@ -61,8 +62,8 @@ public class VariableStore : IVariableStore
                 return value;
             }
 
-            UnityEngine.Debug.LogWarning($"VariableStore: Key '{key}' not found, returning default empty string");
-            return VarValue.From("");
+            Debug.LogWarning($"VariableStore: Key '{key}' not found, returning default empty string");
+            return VarValue.From(string.Empty);
         }
     }
 
@@ -88,7 +89,7 @@ public class VariableStore : IVariableStore
     {
         if (snap == null)
         {
-            UnityEngine.Debug.LogWarning("VariableStore.Restore: Snapshot is null, clearing store");
+            Debug.LogWarning("VariableStore.Restore: Snapshot is null, clearing store");
             _map.Clear();
             return;
         }

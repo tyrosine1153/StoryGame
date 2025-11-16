@@ -15,7 +15,6 @@ public class StorySerializationBinder : ISerializationBinder
         "MultipleChoiceNode",
         "SetVariableNode",
         "IfNode",
-        "JumpNode",
         "EndNode",
         "DialogueNode+TextWithPortrait",
         "MultipleChoiceNode+Choice",
@@ -57,7 +56,7 @@ public class StorySerializationBinder : ISerializationBinder
     }
 }
 
-public static class StoryJson
+public static class StoryGraphJson
 {
     public static readonly JsonSerializerSettings Settings = new()
     {

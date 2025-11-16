@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
 
 public class StoryRunner
 {
@@ -51,20 +52,20 @@ public class StoryRunner
     {
         if (_current is not MultipleChoiceNode choiceNode)
         {
-            UnityEngine.Debug.LogError($"Choose() called but current node is not MultipleChoiceNode (current: {_current?.GetType().Name ?? "null"})");
+            Debug.LogError($"Choose() called but current node is not MultipleChoiceNode (current: {_current?.GetType().Name ?? "null"})");
             return;
         }
 
         if (index < 0 || index >= choiceNode.choices.Count)
         {
-            UnityEngine.Debug.LogError($"Choice index {index} out of range (0-{choiceNode.choices.Count - 1})");
+            Debug.LogError($"Choice index {index} out of range (0-{choiceNode.choices.Count - 1})");
             return;
         }
 
         var choice = choiceNode.choices[index];
         if (!IsEnabled(choice))
         {
-            UnityEngine.Debug.LogWarning($"Choice {index} is disabled by conditions");
+            Debug.LogWarning($"Choice {index} is disabled by conditions");
             return;
         }
 
@@ -79,7 +80,7 @@ public class StoryRunner
     {
         if (!_graph.Nodes.TryGetValue(nodeId, out _current))
         {
-            UnityEngine.Debug.LogError($"Invalid node ID: {nodeId}. Ending story.");
+            Debug.LogError($"Invalid node ID: {nodeId}. Ending story.");
             OnEnd?.Invoke();
             return;
         }
@@ -147,11 +148,11 @@ public class StoryRunner
             // 노드 이동
             MoveTo(data.currentNodeId);
 
-            UnityEngine.Debug.Log($"Game loaded successfully: {data}");
+            Debug.Log($"Game loaded successfully: {data}");
         }
         catch (Exception ex)
         {
-            UnityEngine.Debug.LogError($"Failed to load save data: {ex.Message}");
+            Debug.LogError($"Failed to load save data: {ex.Message}");
             throw new InvalidOperationException("Failed to load save data", ex);
         }
     }
@@ -162,7 +163,7 @@ public class StoryRunner
     public void ClearSessionVars()
     {
         _state.SessionVars.Clear();
-        UnityEngine.Debug.Log("Session variables cleared");
+        Debug.Log("Session variables cleared");
     }
 
     /// <summary>
@@ -196,7 +197,7 @@ public class StoryRunner
 
     private void ApplySetVariable(SetVariableNode node)
     {
-        // op: "set","add","toggle" 정도로 가정
+        // op: "set","add","toggle"
         // varName 예: "session.affinity.alice" / "perm.flags.has_key"
         var cur = _state.Get(node.varName);
         // 우선 문자열 value를 타입으로 변환
@@ -250,7 +251,7 @@ public class StoryRunner
             }
             catch (FormatException ex)
             {
-                UnityEngine.Debug.LogError($"Failed to parse '{raw}' as {cur.Value.Type}: {ex.Message}. Using default value.");
+                Debug.LogError($"Failed to parse '{raw}' as {cur.Value.Type}: {ex.Message}. Using default value.");
                 return cur.Value.Type switch
                 {
                     VarType.Int => VarValue.From(0),
@@ -261,7 +262,7 @@ public class StoryRunner
             }
             catch (OverflowException ex)
             {
-                UnityEngine.Debug.LogError($"Overflow parsing '{raw}' as {cur.Value.Type}: {ex.Message}. Using default value.");
+                Debug.LogError($"Overflow parsing '{raw}' as {cur.Value.Type}: {ex.Message}. Using default value.");
                 return cur.Value.Type switch
                 {
                     VarType.Int => VarValue.From(0),
