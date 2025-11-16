@@ -55,7 +55,7 @@ public class SetVariableNode : StoryNode
 {
     public int nextId;
     public string varName;
-    public string op;
+    public string op;  // op: "set","add","toggle"
     public string value;
 
     public override int NextId => nextId;

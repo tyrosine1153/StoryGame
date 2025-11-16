@@ -1,0 +1,286 @@
+================================================================================
+                    ROGUELIKE STORY GAME - ARCHITECTURE DIAGRAM
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                           USER INPUT LAYER                                  │
+│  (Screen tap, Button click, Choice selection)                               │
+└────────────────────────┬────────────────────────────────────────────────────┘
+                         │
+                         ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                           UI LAYER                                           │
+│  ┌──────────────────────────────────────────────────────────────────────┐  │
+│  │ StoryUI.cs (Main UI Controller)                                      │  │
+│  │  - Subscribes to OnNodeEnter, OnEnd events                           │  │
+│  │  - HandleNode() dispatches based on node type                        │  │
+│  │  - Manages dialogue line progression                                 │  │
+│  │  - Creates choice buttons dynamically                                │  │
+│  └────────────────────────┬─────────────────────────────────────────────┘  │
+│  ┌────────────────────────▼─────────────────────────────────────────────┐  │
+│  │ DialogueLineWidget.cs (Reusable Component)                           │  │
+│  │  - Shows portrait image                                              │  │
+│  │  - Displays dialogue text                                            │  │
+│  │  - Resources-based asset loading                                     │  │
+│  └──────────────────────────────────────────────────────────────────────┘  │
+└────────────────────────┬────────────────────────────────────────────────────┘
+                         │ (Next, Choose)
+                         │ (OnNodeEnter, OnEnd)
+                         ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    STORY ENGINE (Core Business Logic)                        │
+│  ┌──────────────────────────────────────────────────────────────────────┐  │
+│  │ StoryRunner.cs (State Machine)                                       │  │
+│  │  - StartChapter(id) → Load graph                                     │  │
+│  │  - Next() → Auto-advance through nodes                               │  │
+│  │  - Choose(index) → Select dialogue option                            │  │
+│  │  - MoveTo(id) → Navigate to node                                     │  │
+│  │  - Emits: OnNodeEnter, OnEnd events                                  │  │
+│  └────────────────────────┬────────────────────────────────────────────┘  │
+│                           │                                                 │
+│  ┌────────────────────────▼────────────────────────────────────────────┐  │
+│  │ StoryGraph.cs (Immutable Data)                                       │  │
+│  │  - ChapterId, DefaultTitle, EntryNodeId                              │  │
+│  │  - Dictionary<int, StoryNode> Nodes                                  │  │
+│  └──────────────────────────────────────────────────────────────────────┘  │
+│                           │                                                 │
+│  ┌────────────────────────▼────────────────────────────────────────────┐  │
+│  │ StoryNode.cs (6 Polymorphic Types)                                   │  │
+│  │  ├─ DialogueNode      (text + portrait + background)                │  │
+│  │  ├─ MultipleChoiceNode (question + choices with conditions)         │  │
+│  │  ├─ SetVariableNode   (modify state: set/add/toggle)                │  │
+│  │  ├─ IfNode            (conditional branch: true/false path)         │  │
+│  │  ├─ JumpNode          (unconditional jump)                          │  │
+│  │  └─ EndNode           (story conclusion)                            │  │
+│  └────────────────────────┬────────────────────────────────────────────┘  │
+│                           │                                                 │
+│  ┌────────────────────────▼────────────────────────────────────────────┐  │
+│  │ IExpressionEvaluator (Mini DSL Interface)                            │  │
+│  │  - Evaluate(condition) → Check if choice enabled / branch taken     │  │
+│  │  - Interpolate(string) → Replace {variables} in text                │  │
+│  │  - Resolve(token) → Get variable value                              │  │
+│  │                                                                      │  │
+│  │ SimpleExpressionEvaluator.cs (Implementation)                        │  │
+│  │  - Operators: ==, !=, >, >=, <, <=                                  │  │
+│  │  - Regex-based string interpolation                                  │  │
+│  │  - Type-aware comparisons                                            │  │
+│  └────────────────────────┬────────────────────────────────────────────┘  │
+└────────────────────────┬────────────────────────────────────────────────────┘
+                         │
+                         ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    DATA & STATE MANAGEMENT LAYER                             │
+│  ┌──────────────────────────────────────────────────────────────────────┐  │
+│  │ GameState.cs (Scoped Variables)                                      │  │
+│  │  - SessionVars: Per-chapter temp state                               │  │
+│  │  - PersistentVars: Multi-chapter progression                         │  │
+│  │  - Scope-based access: "session.x", "perm.x"                         │  │
+│  └────────────────────────┬────────────────────────────────────────────┘  │
+│  ┌────────────────────────▼────────────────────────────────────────────┐  │
+│  │ VariableStore.cs (Dictionary-Based Storage)                          │  │
+│  │  - TryGet(key) → VarValue                                            │  │
+│  │  - Set(key, value)                                                   │  │
+│  │  - Snapshot() / Restore() for save/load                              │  │
+│  └────────────────────────┬────────────────────────────────────────────┘  │
+│  ┌────────────────────────▼────────────────────────────────────────────┐  │
+│  │ VarValue.cs (Polymorphic Typed Values)                               │  │
+│  │  - Types: Int, Float, Bool, String                                   │  │
+│  │  - Factory methods: From(42), From(3.14f), From(true), From("text")  │  │
+│  └──────────────────────────────────────────────────────────────────────┘  │
+│  ┌──────────────────────────────────────────────────────────────────────┐  │
+│  │ Condition.cs (Declarative Condition Structure)                        │  │
+│  │  - varName: Variable to check                                         │  │
+│  │  - op: Operator (==, !=, >, >=, <, <=)                               │  │
+│  │  - value: Expected value (as string, type-parsed during eval)        │  │
+│  └──────────────────────────────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    CONTENT LOADING LAYER (Repository Pattern)                │
+│  ┌──────────────────────────────────────────────────────────────────────┐  │
+│  │ IStoryRepository (Interface)                                         │  │
+│  │  - LoadChapter(chapterId) → StoryGraph                               │  │
+│  └────────────────────────┬────────────────────────────────────────────┘  │
+│                           │                                                 │
+│  ┌────────────┬───────────▼──────────┬────────────┐                        │
+│  │            │                      │            │                        │
+│  ▼            ▼                      ▼            ▼                        │
+│ ┌────────────────────┐  ┌──────────────────────┐  ┌─────────────┐        │
+│ │JsonStoryRepository │  │SOStoryRepository     │  │[Future Impl]│        │
+│ ├────────────────────┤  ├──────────────────────┤  └─────────────┘        │
+│ │Load from JSON file │  │Load from ScriptObj   │                         │
+│ │StreamingAssets/    │  │Resources/Story/{id}  │                         │
+│ │Story/{id}.json     │  │Editor-friendly       │                         │
+│ │Runtime patching    │  │Built-in serialization│                         │
+│ └────────────────────┘  └──────────────────────┘                         │
+│                                                                             │
+│  ┌──────────────────────────────────────────────────────────────────────┐  │
+│  │ StoryJson.cs (Serialization with Newtonsoft.Json)                     │  │
+│  │  - TypeNameHandling.Auto enables polymorphic deserialization         │  │
+│  │  - Stores $type field for each node in JSON                          │  │
+│  └──────────────────────────────────────────────────────────────────────┘  │
+│  ┌──────────────────────────────────────────────────────────────────────┐  │
+│  │ StoryChapterSO.cs (ScriptableObject Editor Integration)              │  │
+│  │  - CreateAssetMenu for in-editor chapter creation                    │  │
+│  │  - ToGraph() / FromGraph() conversion                                 │  │
+│  │  - ToJson() / FromJson() for JSON export/import                      │  │
+│  └──────────────────────────────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                    ASSET LOADING LAYER (Prepared)                            │
+│  ┌──────────────────────────────────────────────────────────────────────┐  │
+│  │ IAssetResolver.cs (Interface)                                        │  │
+│  │  - LoadSpriteAsync(key) → UniTask<Sprite>                            │  │
+│  │  - Prepared for Addressables implementation                          │  │
+│  └────────────────────────┬────────────────────────────────────────────┘  │
+│                           │                                                 │
+│  ┌────────────┬───────────▼──────────┬────────────┐                        │
+│  │            │                      │            │                        │
+│  ▼            ▼                      ▼            ▼                        │
+│ ┌───────────────────┐  ┌──────────────────────────────────────┐           │
+│ │Current: Resources │  │Future: Addressables / Remote CDN     │           │
+│ │Load(Portraits/x)  │  │Asset bundles, dynamic loading        │           │
+│ │Load(Backgrounds/x)│  │Optimization & patching               │           │
+│ └───────────────────┘  └──────────────────────────────────────┘           │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+                              DATA FLOW EXAMPLE
+================================================================================
+
+Chapter Start: "CH1"
+    │
+    ├─→ IStoryRepository.LoadChapter("CH1")
+    │    └─→ Reads JSON/ScriptableObject
+    │         └─→ Returns StoryGraph with nodes
+    │
+    └─→ StoryRunner.StartChapter("CH1")
+         └─→ MoveTo(EntryNodeId)
+              └─→ OnNodeEnter event fires
+
+User Sees: DialogueNode { texts, nextId, background }
+    │
+    ├─→ StoryUI.HandleNode(DialogueNode)
+    │    ├─→ ApplyBackground("scene_1")
+    │    │    └─→ Resources.Load<Sprite>("Backgrounds/scene_1")
+    │    └─→ TryAdvanceLine()
+    │         └─→ Create DialogueLineWidget
+    │              ├─→ Load portrait: Resources.Load<Sprite>("Portraits/alice")
+    │              └─→ Set text with interpolation
+    │                  "Hello {session.playerName}" → "Hello Alice"
+    │
+    └─→ User taps screen
+         └─→ StoryUI.OnNextRequested()
+              ├─→ TryAdvanceLine() → Show next line OR
+              └─→ _runner.Next()
+                   └─→ MoveTo(nextId)
+                        └─→ OnNodeEnter fires again
+
+User Sees: MultipleChoiceNode { question, choices with conditions }
+    │
+    ├─→ StoryUI.HandleNode(MultipleChoiceNode)
+    │    └─→ Create choice buttons
+    │         └─→ For each choice:
+    │              ├─→ IsEnabled(choice) checks conditions
+    │              │    └─→ IExpressionEvaluator.Evaluate(condition, state)
+    │              │         └─→ Compare: variable vs value
+    │              └─→ Show button (enabled/disabled)
+    │
+    └─→ User clicks "Help them" (index 0)
+         └─→ StoryUI → _runner.Choose(0)
+              └─→ if IsEnabled(choice[0])
+                   └─→ MoveTo(choice[0].nextId)
+                        └─→ OnNodeEnter fires
+
+Node: SetVariableNode { varName: "session.affinity", op: "add", value: "10" }
+    │
+    ├─→ StoryUI.HandleNode(SetVariableNode)
+    │    └─→ (No UI needed, auto-advance)
+    │
+    └─→ StoryUI.OnNextRequested()
+         └─→ _runner.Next()
+              └─→ ApplySetVariable(node)
+                   └─→ var cur = _state.Get("session.affinity")
+                        └─→ _state.Set("session.affinity", cur + 10)
+                   └─→ MoveTo(nextId)
+                        └─→ OnNodeEnter fires
+
+Later: IfNode checks condition
+    │
+    ├─→ StoryUI.HandleNode(IfNode)
+    │    └─→ (No UI, auto-advance)
+    │
+    └─→ StoryUI.OnNextRequested()
+         └─→ _runner.Next()
+              └─→ AllTrue(conditions) → Evaluate all conditions
+                   └─→ if "session.affinity >= 50" → MoveTo(trueNextId)
+                       else → MoveTo(falseNextId)
+
+Final: EndNode
+    │
+    ├─→ StoryUI.HandleNode(EndNode)
+    │    └─→ (No UI, auto-advance)
+    │
+    └─→ StoryUI.OnNextRequested()
+         └─→ _runner.Next()
+              └─→ OnEnd event fires
+                   └─→ StoryUI.HandleEnd()
+                        └─→ Debug.Log("스토리 종료")
+
+================================================================================
+                            VARIABLE SCOPE EXAMPLE
+================================================================================
+
+GameState
+├── SessionVars (reset each chapter)
+│   ├── affinity.alice: 25
+│   ├── affinity.bob: 15
+│   ├── gold: 100
+│   └── health: 80
+│
+└── PersistentVars (carries across chapters)
+    ├── flags.has_key: true
+    ├── flags.moral_low: false
+    └── total_affinity.alice: 150
+
+Example Access:
+  state.Get("session.affinity.alice")     → 25
+  state.Get("session.gold")              → 100
+  state.Get("perm.flags.has_key")        → true
+  state.Get("perm.total_affinity.alice") → 150
+
+================================================================================
+                          KEY ARCHITECTURAL PATTERNS
+================================================================================
+
+1. POLYMORPHISM
+   - StoryNode base class + 6 concrete node types
+   - Newtonsoft.Json handles serialization via $type field
+   - UI handles via switch(node) pattern matching
+
+2. EVENT-DRIVEN ARCHITECTURE
+   - StoryRunner emits events
+   - StoryUI subscribes to events
+   - Complete decoupling between engine and UI
+
+3. DEPENDENCY INJECTION
+   - StoryRunner takes dependencies: GameState, IStoryRepository, IExpressionEvaluator
+   - Easy to swap implementations (JSON ↔ SO, different evaluators)
+
+4. REPOSITORY PATTERN
+   - IStoryRepository abstracts data loading
+   - Multiple implementations: JSON, ScriptableObject, [future: Database, Remote]
+   - Swappable without changing StoryRunner
+
+5. SCOPED STATE MANAGEMENT
+   - Session: Temporary (reset each chapter)
+   - Persistent: Permanent (multi-chapter progression)
+   - Clear separation enables "New Game+" flows
+
+6. SAFE EXPRESSION EVALUATION
+   - Limited DSL (no arbitrary code execution)
+   - Type-aware operations
+   - Regex-based interpolation
+
+================================================================================

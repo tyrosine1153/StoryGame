@@ -1,0 +1,190 @@
+{
+  "$type": "StoryGraph",
+  "ChapterId": "CH1",
+  "DefaultTitle": "테스트 챕터 1",
+  "EntryNodeId": 1,
+  "Nodes": {
+    "1": {
+      "$type": "DialogueNode",
+      "id": 1,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "스토리 시스템 테스트에 오신 것을 환영합니다!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "이 챕터에서는 다양한 노드 타입과 변수 시스템을 테스트할 수 있습니다."
+        }
+      ],
+      "backgroundImage": "",
+      "nextId": 2
+    },
+    "2": {
+      "$type": "SetVariableNode",
+      "id": 2,
+      "varName": "session.test_counter",
+      "op": "set",
+      "value": "0",
+      "nextId": 3
+    },
+    "3": {
+      "$type": "DialogueNode",
+      "id": 3,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "현재 카운터 값: {session.test_counter}"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "이제 선택을 해보세요!"
+        }
+      ],
+      "backgroundImage": "",
+      "nextId": 4
+    },
+    "4": {
+      "$type": "MultipleChoiceNode",
+      "id": 4,
+      "questionText": "무엇을 하시겠습니까?",
+      "choices": [
+        {
+          "text": "카운터 증가 (+10)",
+          "conditions": [],
+          "nextId": 5
+        },
+        {
+          "text": "카운터 증가 (+5)",
+          "conditions": [],
+          "nextId": 6
+        },
+        {
+          "text": "조건부 선택 (카운터 >= 10 필요)",
+          "conditions": [
+            {
+              "varName": "session.test_counter",
+              "op": ">=",
+              "value": "10"
+            }
+          ],
+          "nextId": 7
+        },
+        {
+          "text": "영구 변수 테스트",
+          "conditions": [],
+          "nextId": 8
+        }
+      ]
+    },
+    "5": {
+      "$type": "SetVariableNode",
+      "id": 5,
+      "varName": "session.test_counter",
+      "op": "add",
+      "value": "10",
+      "nextId": 9
+    },
+    "6": {
+      "$type": "SetVariableNode",
+      "id": 6,
+      "varName": "session.test_counter",
+      "op": "add",
+      "value": "5",
+      "nextId": 9
+    },
+    "7": {
+      "$type": "DialogueNode",
+      "id": 7,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "축하합니다! 조건을 만족했습니다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "현재 카운터: {session.test_counter}"
+        }
+      ],
+      "backgroundImage": "",
+      "nextId": 10
+    },
+    "8": {
+      "$type": "SetVariableNode",
+      "id": 8,
+      "varName": "perm.total_plays",
+      "op": "add",
+      "value": "1",
+      "nextId": 11
+    },
+    "9": {
+      "$type": "DialogueNode",
+      "id": 9,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "카운터가 증가했습니다! 현재 값: {session.test_counter}"
+        }
+      ],
+      "backgroundImage": "",
+      "nextId": 4
+    },
+    "10": {
+      "$type": "MultipleChoiceNode",
+      "id": 10,
+      "questionText": "계속하시겠습니까?",
+      "choices": [
+        {
+          "text": "처음으로 돌아가기",
+          "conditions": [],
+          "nextId": 3
+        },
+        {
+          "text": "종료",
+          "conditions": [],
+          "nextId": 12
+        }
+      ]
+    },
+    "11": {
+      "$type": "DialogueNode",
+      "id": 11,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "영구 변수 테스트!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "총 플레이 횟수: {perm.total_plays}"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "이 값은 세션이 끝나도 유지됩니다."
+        }
+      ],
+      "backgroundImage": "",
+      "nextId": 4
+    },
+    "12": {
+      "$type": "DialogueNode",
+      "id": 12,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "테스트를 종료합니다. 감사합니다!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "최종 카운터: {session.test_counter}, 총 플레이: {perm.total_plays}"
+        }
+      ],
+      "backgroundImage": "",
+      "nextId": 13
+    },
+    "13": {
+      "$type": "EndNode",
+      "id": 13
+    }
+  }
+}
