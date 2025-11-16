@@ -217,6 +217,11 @@ public class StoryRunner
                     else if (c.Type == VarType.Float)
                         _state.Set(node.varName, VarValue.From(c.FloatValue + parsed.FloatValue));
                 }
+                else
+                {
+                    // 변수 미존재 시 새로 생성
+                    _state.Set(node.varName, parsed);
+                }
 
                 break;
             case "toggle":
