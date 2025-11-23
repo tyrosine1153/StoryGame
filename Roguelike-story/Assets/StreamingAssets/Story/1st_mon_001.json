@@ -92,7 +92,7 @@
       "nextId": 7,
       "varName": "session.condition",
       "op": "add",
-      "value": "-5"
+      "value": "-8"
     },
     "7": {
       "$type": "DialogueNode",
@@ -132,7 +132,7 @@
       "nextId": 11,
       "varName": "session.condition",
       "op": "add",
-      "value": "-8"
+      "value": "-5"
     },
     "11": {
       "$type": "DialogueNode",
@@ -459,7 +459,7 @@
       "nextId": 34,
       "texts": [
         {
-          "portraitKey": "boss",
+          "portraitKey": "team_chief",
           "text": "야! 월요일 아침부터 왜 이렇게 어수선해!"
         },
         {
@@ -479,7 +479,7 @@
       "nextId": 35,
       "texts": [
         {
-          "portraitKey": "boss",
+          "portraitKey": "team_chief",
           "text": "A? 그놈 경찰에 잡혔다며?"
         },
         {
@@ -487,7 +487,7 @@
           "text": "침을 튀기며 말한다. 입에서 술 냄새가 진동한다."
         },
         {
-          "portraitKey": "boss",
+          "portraitKey": "team_chief",
           "text": "내가 볼 때 눈빛부터 이상했어. 평소에도 위험한 놈이었는데 이제야 본색을 드러냈네 ㅉㅉㅉ"
         },
         {
@@ -507,7 +507,7 @@
           "text": "젠장, 팀장과 눈이 마주쳤다. 회사 생활은 바닥에 떨어뜨린 돈이 있는 것처럼 눈을 깔고 해야하는 것이거늘 방심했다."
         },
         {
-          "portraitKey": "boss",
+          "portraitKey": "team_chief",
           "text": "너는 왜 이제 왔어? 또 늦잠?"
         }
       ],
@@ -557,7 +557,7 @@
           "text": "팀장이 어이없는 표정을 짓는다. 어이없는건 나다 새끼야.."
         },
         {
-          "portraitKey": "boss",
+          "portraitKey": "team_chief",
           "text": "5분? 오오부운??? 업무는 언제 시작하려고 5분 같은 소리를 해?!!!"
         },
         {
@@ -573,11 +573,11 @@
       "nextId": 40,
       "texts": [
         {
-          "portraitKey": "boss",
+          "portraitKey": "team_chief",
           "text": "5분 남기고 들어와서 언제 컴퓨터를 키고 언제 오늘 업무 파악을 할 거야?!! 엉?!! 일이 아주 여유로운가보지?!"
         },
         {
-          "portraitKey": "boss",
+          "portraitKey": "team_chief",
           "text": "저번 주에 XX제약 캠페인 기획안도 대충써서 제출하더니!!"
         },
         {
@@ -589,7 +589,7 @@
           "text": "어떤 부분에 문제가 있었나요?"
         },
         {
-          "portraitKey": "boss",
+          "portraitKey": "team_chief",
           "text": "그걸 내가 일일히 알려줘야해?! 알아서 찾아!! 오늘 안까지 작성해서 내 메일로 보내!"
         }
       ],
@@ -625,11 +625,11 @@
           "text": "고개를 숙인다. 사실 아직 출근시간까지 5분은 남았지만 대꾸해봤자 더 시끄러워질 뿐이다."
         },
         {
-          "portraitKey": "boss",
+          "portraitKey": "team_chief",
           "text": "죄송하다고? 사과하면 다 끝나?"
         },
         {
-          "portraitKey": "boss",
+          "portraitKey": "team_chief",
           "text": "제대로 좀 해! 저번 주에 제출한 XX제약 캠페인 기획안도 아주 엉망이었지 아주? 이게 기획이야? 클라이언트가 뭘 원하는지도 모르겠네! 다시 작성해서 내 메일로 보내! 오늘 안에!"
         }
       ],
@@ -681,11 +681,11 @@
           "text": "입을 다물고 고개를 숙인다."
         },
         {
-          "portraitKey": "boss",
+          "portraitKey": "team_chief",
           "text": "너는 입이 없어? 왜 늦어냐고!"
         },
         {
-          "portraitKey": "boss",
+          "portraitKey": "team_chief",
           "text": "하여간.. 요즘 것들은 책임감이 없어. 저번주 XX제약 캠페인 기획안도 대충썼지? 다시해서 오늘안으로 내 메일로 보내!"
         }
       ],
@@ -1108,7 +1108,7 @@
           "text": "쿵쿵. 무거운 발걸음 소리. 등골이 서늘하다."
         },
         {
-          "portraitKey": "boss",
+          "portraitKey": "team_chief",
           "text": "야! 너!"
         },
         {
@@ -1116,7 +1116,7 @@
           "text": "팀장이다. 자리에서 일어나며 담뱃갑을 흔든다. 또 시작이네."
         },
         {
-          "portraitKey": "boss",
+          "portraitKey": "team_chief",
           "text": "따라와."
         }
       ],
@@ -1157,7 +1157,7 @@
           "text": "저 담배 안 피는데요..."
         },
         {
-          "portraitKey": "boss",
+          "portraitKey": "team_chief",
           "text": "담배 안 피는 게 뭐? 사회생활 못한다고 자랑해?!"
         },
         {
@@ -1189,7 +1189,7 @@
           "text": "팀장이 담배 연기를 얼굴로 훅 뿜는다. 일부러 그러는 거 안다."
         },
         {
-          "portraitKey": "boss",
+          "portraitKey": "team_chief",
           "text": "내가 너 보고서 늦어지는거 위에 잘 이야기 해뒀으니, 잘 만들어 봐."
         },
         {
@@ -1205,7 +1205,7 @@
       "nextId": 88,
       "texts": [
         {
-          "portraitKey": "boss",
+          "portraitKey": "team_chief",
           "text": "나 아니면 니가 이 회사에 이렇게 잘 적응해서 지낼 수 있을 거 같냐? 요즘 애들은 감사할 줄 몰라."
         },
         {
@@ -1213,7 +1213,7 @@
           "text": "팀장이 내 어깨에 손을 올린다."
         },
         {
-          "portraitKey": "boss",
+          "portraitKey": "team_chief",
           "text": "내가 그래도 너는 근성이 있다고 생각하니까 내 업무에 참여시켜서 경험을 쌓게 해주는거다. 고마운 줄 알아."
         },
         {
@@ -1229,7 +1229,7 @@
       "nextId": 89,
       "texts": [
         {
-          "portraitKey": "boss",
+          "portraitKey": "team_chief",
           "text": "요즘 애들은 근성이 부족해. 엄살도 심하고. 정신 똑바로 차려."
         },
         {
@@ -1237,7 +1237,7 @@
           "text": "팀장이 내 얼굴을 빤히 쳐다본다. 눈이 충혈되어 있다. 또 술 먹고 왔나."
         },
         {
-          "portraitKey": "boss",
+          "portraitKey": "team_chief",
           "text": "아, 그리고 커피 좀 타와. 진하게."
         }
       ],
@@ -1289,7 +1289,7 @@
           "text": "팀장이 한 모금 마시더니 인상을 쓴다."
         },
         {
-          "portraitKey": "boss",
+          "portraitKey": "team_chief",
           "text": "음... 좀 연한데? 다음엔 더 진하게 타."
         },
         {
@@ -1313,7 +1313,7 @@
           "text": "6시 30분. 정규 퇴근시간인데 가방을 챙기려는 순간..."
         },
         {
-          "portraitKey": "boss",
+          "portraitKey": "team_chief",
           "text": "야! 어디 가?"
         },
         {
@@ -1337,7 +1337,7 @@
           "text": "팀장이 무슨 소리인지 모르겠다는 표정을 짓다가 아무래도 좋다는 듯 이야기한다."
         },
         {
-          "portraitKey": "boss",
+          "portraitKey": "team_chief",
           "text": "경쟁사 광고 트렌드 분석 자료 찾아서 내 메일에 보내놓고 가."
         }
       ],
@@ -1406,7 +1406,7 @@
           "text": "팀장의 얼굴이 악귀처럼 일그러진다. 울컥하는 마음에 반발했으나 아차 싶은 마음에 식은땀이 흐른다."
         },
         {
-          "portraitKey": "boss",
+          "portraitKey": "team_chief",
           "text": "퇴근시간이 뭐!! 오늘 퇴근하면 회사생활 끝나?! 어?!! 왜, 오늘만하고 때려치우게?!!"
         }
       ],
@@ -1422,7 +1422,7 @@
           "text": "아뇨.. 그게 아니라.."
         },
         {
-          "portraitKey": "boss",
+          "portraitKey": "team_chief",
           "text": "그게 아니면 뭐?! 내가 너 이럴줄 알았어. 회사 상황은 신경도 안쓰고, 이렇게 책임감 없을 수 있어?!!"
         },
         {
@@ -1442,7 +1442,7 @@
       "nextId": 103,
       "texts": [
         {
-          "portraitKey": "boss",
+          "portraitKey": "team_chief",
           "text": "내가 다 널 위해 하는 이야기야. 노력하다보면 내가 뭐 하나 안챙겨 주겠어?! 응?! 그럼 수고해!"
         },
         {
