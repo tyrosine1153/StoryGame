@@ -278,7 +278,7 @@
         },
         {
           "portraitKey": "narrator",
-          "text": "내 자리에 도착하니 옆자리 중 하나가 비어있다. 동료 A의 자리다."
+          "text": "내 자리에 도착하니 옆자리 중 하나가 비어있다. 전문오의 자리다."
         },
         {
           "portraitKey": "player",
@@ -293,7 +293,7 @@
       "questionText": "",
       "choices": [
         {
-          "text": "A한테 문자 보내봐야겠다",
+          "text": "전문오한테 문자 보내봐야겠다",
           "conditions": [],
           "nextId": 24
         },
@@ -320,7 +320,7 @@
         },
         {
           "portraitKey": "narrator",
-          "text": "[A씨, 출근 안 하시나요? 무슨 일 있어요?]"
+          "text": "[전문오씨, 출근 안 하시나요? 무슨 일 있어요?]"
         },
         {
           "portraitKey": "narrator",
@@ -340,7 +340,7 @@
         },
         {
           "portraitKey": "a_mother",
-          "text": "네, A 동료분이시죠? 저는... A의 어머니입니다."
+          "text": "네, 전문오 동료분이시죠? 저는... 전문오 어머니입니다."
         },
         {
           "portraitKey": "narrator",
@@ -352,7 +352,7 @@
         },
         {
           "portraitKey": "narrator",
-          "text": "핸드폰을 놓칠 뻔했다. A가? 그 조용하고 성실한 A가?"
+          "text": "핸드폰을 놓칠 뻔했다. 전문오가? 그 조용하고 성실한 전문오가?"
         }
       ],
       "backgroundImage": ""
@@ -372,7 +372,7 @@
       "texts": [
         {
           "portraitKey": "player",
-          "text": "혹시 A 연락 받았어?"
+          "text": "혹시 전문오 연락 받았어?"
         },
         {
           "portraitKey": "colleague_b",
@@ -396,7 +396,7 @@
         },
         {
           "portraitKey": "narrator",
-          "text": "기사에 나온 이니셜이... A다."
+          "text": "기사에 나온 이름이... 전문오다."
         },
         {
           "portraitKey": "narrator",
@@ -444,7 +444,7 @@
       "texts": [
         {
           "portraitKey": "narrator",
-          "text": "그냥 지각이겠지. 평소에 늘 일찍 오던 사람이니 있다가는 오겠지. 내가 신경 쓸 일은 아니다. 내 일만 해도 버겁다."
+          "text": "그냥 지각이겠지. 전문오는 평소에 늘 일찍 오던 사람이니 있다가는 오겠지. 내가 신경 쓸 일은 아니다. 내 일만 해도 버겁다."
         },
         {
           "portraitKey": "narrator",
@@ -480,7 +480,7 @@
       "texts": [
         {
           "portraitKey": "team_chief",
-          "text": "A? 그놈 경찰에 잡혔다며?"
+          "text": "전문오? 그놈 경찰에 잡혔다며?"
         },
         {
           "portraitKey": "narrator",
@@ -492,7 +492,7 @@
         },
         {
           "portraitKey": "narrator",
-          "text": "아니다. A는 그런 사람이 아니었다. A가 힘들어 했던건, 망가진건 저새끼 때문이다."
+          "text": "아니다. 전문오는 그런 사람이 아니었다. 전문오가 힘들어 했던건, 망가진건 저새끼 때문이다."
         }
       ],
       "backgroundImage": ""
@@ -941,7 +941,7 @@
       "texts": [
         {
           "portraitKey": "narrator",
-          "text": "구내식당으로 걸어가는데 동료 B가 뒤따라온다."
+          "text": "구내식당으로 걸어가는데 안태호가 뒤따라온다."
         },
         {
           "portraitKey": "colleague_b",
@@ -949,7 +949,7 @@
         },
         {
           "portraitKey": "narrator",
-          "text": "B와 함께 식당에 들어서니 이미 사람들로 가득 차 있다. 밥 먹는 소리, 수저 부딪히는 소리, 왁자지껄한 수다 소리가 뒤섞인다."
+          "text": "안태호와 함께 식당에 들어서니 이미 사람들로 가득 차 있다. 밥 먹는 소리, 수저 부딪히는 소리, 왁자지껄한 수다 소리가 뒤섞인다."
         }
       ],
       "backgroundImage": ""
@@ -965,7 +965,7 @@
         },
         {
           "portraitKey": "colleague_c",
-          "text": "야, A 그거 들었어?"
+          "text": "야, 전문오 그거 들었어?"
         },
         {
           "portraitKey": "colleague_d",
@@ -973,7 +973,7 @@
         },
         {
           "portraitKey": "narrator",
-          "text": "B가 내 옆으로 바짝 붙는다. 우리도 그쪽으로 다가간다."
+          "text": "안태호가 내 옆으로 바짝 붙는다. 우리도 그쪽으로 다가간다."
         }
       ],
       "backgroundImage": ""
@@ -997,7 +997,7 @@
         },
         {
           "portraitKey": "narrator",
-          "text": "B가 나를 슬쩍 쳐다본다. 나도 놀란 표정을 짓는다. A가... 마약?"
+          "text": "안태호가 나를 슬쩍 쳐다본다. 나도 놀란 표정을 짓는다. 전문오가... 마약?"
         }
       ],
       "backgroundImage": ""
@@ -1013,7 +1013,7 @@
         },
         {
           "portraitKey": "narrator",
-          "text": "자리에 앉아 밥을 떠먹는데도 귀에는 계속 A 이야기만 들린다. 집중이 안 된다."
+          "text": "자리에 앉아 밥을 떠먹는데도 귀에는 계속 전문오 이야기만 들린다. 집중이 안 된다."
         }
       ],
       "backgroundImage": ""
@@ -1081,7 +1081,7 @@
         },
         {
           "portraitKey": "narrator",
-          "text": "일어나 수면실을 나온다. 복도를 걷는데 멀리서 동료들이 모여서 수군거리는 게 보인다. A 이야기를 하는 것 같다."
+          "text": "일어나 수면실을 나온다. 복도를 걷는데 멀리서 동료들이 모여서 수군거리는 게 보인다. 전문오 이야기를 하는 것 같다."
         }
       ],
       "backgroundImage": ""
