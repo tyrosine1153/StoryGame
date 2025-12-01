@@ -1,0 +1,70 @@
+{
+  "ending_id": "bad_ending_001",
+  "ending_name": "돌연사",
+  "floating_texts": [
+    {
+      "text": "갑자기 눈앞이 깜깜해진다. 다리에 힘이 풀린다.",
+      "advance": "click",
+      "position": "bottom",
+      "duration": 3.0,
+      "fade_in": 0.5,
+      "fade_out": 0.5,
+      "background": "FloatingText_BG_SideFadeBlack",
+      "animation": "fade"
+    },
+    {
+      "text": "<color=#ffffff>\"으윽...\"</color>",
+      "advance": "click",
+      "position": "bottom",
+      "duration": 2.0,
+      "fade_in": 0.3,
+      "fade_out": 0.5,
+      "background": "FloatingText_BG_SideFadeBlack",
+      "animation": "fade"
+    },
+    {
+      "text": "쓰러진다. 사람들 발밑에.",
+      "advance": "click",
+      "position": "bottom",
+      "duration": 2.5,
+      "fade_in": 0.3,
+      "fade_out": 0.5,
+      "background": "FloatingText_BG_SideFadeBlack",
+      "animation": "fade"
+    },
+    {
+      "text": "<color=#000000>\"이 사람이 쓰러졌어요!\"</color>",
+      "advance": "auto",
+      "width": 578,
+      "height": 324,
+      "position": "{0.35,0.78}",
+      "duration": 2.0,
+      "fade_in": 0.2,
+      "fade_out": 0.3,
+      "background": "FloatingText_BG_TalkBoxShoutWhite",
+      "animation": "fade"
+    },
+    {
+      "text": "<color=#000000>\"119 불러요!\"</color>",
+      "advance": "auto",
+      "width": 578,
+      "height": 324,
+      "position": "{0.7,0.6}",
+      "duration": 2.0,
+      "fade_in": 0.2,
+      "fade_out": 0.3,
+      "background": "FloatingText_BG_TalkBoxShoutWhite",
+      "animation": "fade"
+    },
+    {
+      "text": "의식이 흐려진다.숨을 쉴 수가 없다.너무 많은 사람들. 너무 좁은 공간.",
+      "advance": "click",
+      "position": "bottom",
+      "duration": 4.0,
+      "fade_in": 0.5,
+      "fade_out": 1.0,
+      "background": "FloatingText_BG_SideFadeBlack",
+      "animation": "fade"
+    }
+  ]
+}

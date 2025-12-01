@@ -1,0 +1,22 @@
+{
+    "name": "FloatingText.Editor",
+    "rootNamespace": "",
+    "references": [
+        "FloatingText",
+        "Unity.Timeline",
+        "Unity.Timeline.Editor",
+        "Unity.TextMeshPro",
+        "Cinemachine"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
