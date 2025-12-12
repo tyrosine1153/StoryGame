@@ -627,7 +627,7 @@ MonoBehaviour:
     m_Start: 0.5
     m_ClipIn: 0
     m_Asset: {fileID: 1916879732688369963}
-    m_Duration: 20.60000005364418
+    m_Duration: 13.033333333333333
     m_TimeScale: 1
     m_ParentTrack: {fileID: -3850799514403458614}
     m_EaseInDuration: 0
@@ -1294,7 +1294,7 @@ MonoBehaviour:
   m_Children: []
   m_Clips:
   - m_Version: 1
-    m_Start: 18.10000005364418
+    m_Start: 10.533333333333333
     m_ClipIn: 0
     m_Asset: {fileID: -2553269398919745633}
     m_Duration: 3
@@ -1392,7 +1392,7 @@ MonoBehaviour:
     m_Recordable: 1
     m_PostExtrapolationMode: 1
     m_PreExtrapolationMode: 1
-    m_PostExtrapolationTime: 16.766666720310848
+    m_PostExtrapolationTime: 9.2
     m_PreExtrapolationTime: 0.5
     m_DisplayName: Recorded (2)
   m_Markers:
