@@ -1,0 +1,44 @@
+{
+  "items": [
+    {
+      "id": 40001,
+      "name": "진통제",
+      "description": "두통을 완화시키는 진통제. 약국에서 구입할 수 있다. 하루에 6캡슐 이상 복용하면 위에 부담이 가고 내성이 생길 수 있다.",
+      "icon": "images/items/painkiller.png",
+      "type": "consumable",
+      "defaultAmount": 10,
+      "effects": [
+        { "variable": "session.condition", "op": "add", "value": 10 },
+        { "variable": "session.medicine_count", "op": "add", "value": -1 },
+        { "variable": "session.daily_medicine", "op": "add", "value": 1 }
+      ]
+    },
+    {
+      "id": 40002,
+      "name": "삼각김밥",
+      "description": "편의점에서 파는 참치마요 삼각김밥. 간단히 아침을 해결할 수 있다.",
+      "icon": "images/items/onigiri.png",
+      "type": "consumable",
+      "defaultAmount": 1,
+      "effects": []
+    },
+    {
+      "id": 40003,
+      "name": "바나나우유",
+      "description": "달콤한 바나나우유. 아침에 마시면 기운이 난다.",
+      "icon": "images/items/banana_milk.png",
+      "type": "consumable",
+      "defaultAmount": 1,
+      "effects": []
+    },
+    {
+      "id": 40004,
+      "name": "커피",
+      "description": "팀장이 시킨 진한 커피. 탕비실에서 타야 한다.",
+      "icon": "images/items/coffee.png",
+      "type": "key",
+      "defaultAmount": 1,
+      "effects": []
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "variables": [
+    {
+      "name": "session.condition",
+      "displayName": "컨디션",
+      "type": "number",
+      "defaultValue": 100,
+      "min": 0,
+      "max": 100,
+      "description": "주인공의 정신적/육체적 컨디션. 0이 되면 배드엔딩으로 이동한다."
+    },
+    {
+      "name": "session.medicine_count",
+      "displayName": "진통제 수량",
+      "type": "number",
+      "defaultValue": 0,
+      "min": 0,
+      "max": 100,
+      "description": "현재 보유한 진통제 개수."
+    },
+    {
+      "name": "session.daily_medicine",
+      "displayName": "오늘 복용한 진통제",
+      "type": "number",
+      "defaultValue": 0,
+      "min": 0,
+      "max": 10,
+      "description": "오늘 복용한 진통제 개수. 6개 이상 복용하면 배드엔딩."
+    },
+    {
+      "name": "session.transport_monday",
+      "displayName": "월요일 교통수단",
+      "type": "string",
+      "defaultValue": "",
+      "description": "월요일에 선택한 출근 교통수단 (subway, bus, walk)."
+    },
+    {
+      "name": "session.had_breakfast",
+      "displayName": "아침 식사 여부",
+      "type": "boolean",
+      "defaultValue": false,
+      "description": "오늘 아침을 먹었는지 여부."
+    },
+    {
+      "name": "session.knows_jeon_incident",
+      "displayName": "전문오 사건 인지",
+      "type": "boolean",
+      "defaultValue": false,
+      "description": "전문오 사건에 대해 알게 되었는지 여부."
+    },
+    {
+      "name": "session.extra_work",
+      "displayName": "추가 업무",
+      "type": "boolean",
+      "defaultValue": false,
+      "description": "팀장에게 추가 업무를 받았는지 여부."
+    },
+    {
+      "name": "session.had_nap",
+      "displayName": "낮잠 여부",
+      "type": "boolean",
+      "defaultValue": false,
+      "description": "점심시간에 수면실에서 잤는지 여부."
+    },
+    {
+      "name": "perm.flags.witnessed_embezzlement",
+      "displayName": "횡령 목격",
+      "type": "boolean",
+      "defaultValue": false,
+      "description": "팀장의 횡령 대화를 목격했는지 여부. 시크릿 엔딩 조건."
+    }
+  ],
+  "categories": [
+    {
+      "key": "stat",
+      "name": "스탯"
+    },
+    {
+      "key": "affinity",
+      "name": "호감도"
+    },
+    {
+      "key": "flags",
+      "name": "플래그"
+    },
+    {
+      "key": "skills",
+      "name": "스킬"
+    }
+  ]
+}

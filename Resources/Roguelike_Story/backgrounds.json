@@ -1,0 +1,148 @@
+{
+  "backgrounds": [
+    {
+      "id": 30001,
+      "name": "주인공 방 (낮)",
+      "key": "char_room_001",
+      "image": "images/backgrounds/char_room_001.png",
+      "description": "주인공의 원룸. 좁은 공간. 침대와 책상, 작은 옷장이 있다.\n창이 커서 낮에는 꽤 밝다."
+    },
+    {
+      "id": 30002,
+      "name": "아파트 앞",
+      "key": "apartment_front",
+      "image": "images/backgrounds/apartment_front.png",
+      "description": "주인공이 사는 아파트 앞. 아침 해가 뜨고 출근하는 사람들이 보인다."
+    },
+    {
+      "id": 30003,
+      "name": "지하철역",
+      "key": "subway_station",
+      "image": "images/backgrounds/subway_station.png",
+      "description": "출근 시간의 붐비는 지하철역 플랫폼."
+    },
+    {
+      "id": 30004,
+      "name": "버스 정류장",
+      "key": "bus_stop",
+      "image": "images/backgrounds/bus_stop.png",
+      "description": "출근길 버스 정류장. 학생들과 직장인들이 줄서있다."
+    },
+    {
+      "id": 30005,
+      "name": "도시 거리",
+      "key": "city_street",
+      "image": "images/backgrounds/city_street.png",
+      "description": "회사로 가는 도시 거리. 출근하는 직장인들이 걷고 있다."
+    },
+    {
+      "id": 30006,
+      "name": "편의점",
+      "key": "convenience_store",
+      "image": "images/backgrounds/convenience_store.png",
+      "description": "회사 근처 편의점 내부."
+    },
+    {
+      "id": 30007,
+      "name": "사무실",
+      "key": "office_001",
+      "image": "images/backgrounds/office_001.png",
+      "description": "주인공이 근무하는 광고회사 사무실. 책상들이 늘어서 있다."
+    },
+    {
+      "id": 30008,
+      "name": "구내식당",
+      "key": "cafeteria",
+      "image": "images/backgrounds/cafeteria.png",
+      "description": "회사 건물 내 구내식당. 점심시간에 사람들로 붐빈다."
+    },
+    {
+      "id": 30009,
+      "name": "약국",
+      "key": "pharmacy",
+      "image": "images/backgrounds/pharmacy.png",
+      "description": "회사 건물 1층에 있는 약국. 깔끔하고 밝다."
+    },
+    {
+      "id": 30010,
+      "name": "수면실",
+      "key": "sleep_room",
+      "image": "images/backgrounds/sleep_room.png",
+      "description": "회사 내 수면실. 어둡고 조용하다."
+    },
+    {
+      "id": 30011,
+      "name": "흡연실",
+      "key": "smoking_room",
+      "image": "images/backgrounds/smoking_room.png",
+      "description": "담배 연기가 자욱한 회사 흡연실."
+    },
+    {
+      "id": 30012,
+      "name": "탕비실",
+      "key": "pantry",
+      "image": "images/backgrounds/pantry.png",
+      "description": "커피와 다과를 준비하는 탕비실."
+    },
+    {
+      "id": 30013,
+      "name": "계단",
+      "key": "stairway",
+      "image": "images/backgrounds/stairway.png",
+      "description": "회사 건물 계단. 사람들이 자주 이용하지 않아 조용하다."
+    },
+    {
+      "id": 30014,
+      "name": "사무실 로비",
+      "key": "office_lobby",
+      "image": "images/backgrounds/office_lobby.png",
+      "description": "회사 건물 1층 로비. 엘리베이터가 있다."
+    },
+    {
+      "id": 30015,
+      "name": "공원 벤치",
+      "key": "park_bench",
+      "image": "images/backgrounds/park_bench.png",
+      "description": "회사 근처 공원의 벤치. 점심시간에 잠시 쉬기 좋다."
+    },
+    {
+      "id": 30016,
+      "name": "사무실 (야근)",
+      "key": "office_empty",
+      "image": "images/backgrounds/office_empty.png",
+      "description": "야근 중인 텅 빈 사무실. 어둡고 쓸쓸하다."
+    },
+    {
+      "id": 30017,
+      "name": "아파트 복도",
+      "key": "apartment_hallway",
+      "image": "images/backgrounds/apartment_hallway.png",
+      "description": "주인공이 사는 아파트 복도. 밤에는 어둡다."
+    },
+    {
+      "id": 30018,
+      "name": "밤거리",
+      "key": "night_street",
+      "image": "images/backgrounds/night_street.png",
+      "description": "야근 후 귀가하는 밤거리. 가로등만 밝다."
+    },
+    {
+      "id": 30019,
+      "key": "char_room_002",
+      "name": "주인공 방(밤)",
+      "description": "주인공의 원룸. 좁은 공간. 침대와 책상, 작은 옷장이 있다.\n사물을 분간 할 수 없는 밤"
+    },
+    {
+      "id": 30020,
+      "key": "char_room_003",
+      "name": "주인공 방(밤_불키기)",
+      "description": "주인공의 원룸. 좁은 공간. 침대와 책상, 작은 옷장이 있다. 사물을 분간 할 수 없는 밤 스탠드를 켰다. 어느정도 주변을 알아 볼 수 있다."
+    },
+    {
+      "id": 30021,
+      "key": "char_room_004",
+      "name": "주인공 방(낮_어질러짐)",
+      "description": "주인공의 원룸. 좁은 공간. 침대와 책상, 작은 옷장이 있다.\n어질러진 상태, 피도 군데군데 묻어있다."
+    }
+  ]
+}
