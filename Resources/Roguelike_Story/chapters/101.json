@@ -10,7 +10,7 @@
       "nextId": 10002,
       "texts": [
         {
-          "portraitKey": "narrator",
+          "portraitKey": null,
           "text": "머리 맡에서 울리는 철판 두드리는 듯한 소리를 내고 있는 자명종을 팔만 들어올려 끈다."
         },
         {
@@ -40,7 +40,7 @@
         },
         {
           "portraitKey": "narrator",
-          "text": "비어있다. 어제 마지막 한 알을 먹었던 것 같다. 점심때 약국에 들러야겠네.."
+          "text": "비어있다. 어제 마지막 한 알을 먹었던 것 같다. 점심때 약국에 들러야겠네..."
         },
         {
           "portraitKey": "narrator",
@@ -48,7 +48,7 @@
         },
         {
           "portraitKey": "player",
-          "text": "또 빌어먹을 아침이 왔네.."
+          "text": "또 빌어먹을 아침이 왔네..."
         }
       ],
       "backgroundImage": "char_room_003",
@@ -141,7 +141,7 @@
         },
         {
           "portraitKey": "narrator",
-          "text": "맞은편에 군복을 입은 청년이 벽에 기대어 서 있다. 휴가 나온 모양인데, 축 처진 어깨를 보니 복귀가 싫은가 보다. 나도 마찬가지지만."
+          "text": "맞은편에 군복을 입은 청년이 벽에 기대어 서 있다. 휴가 나온 모양인데, 축 처진 어깨를 보니 복귀가 싫은가 보다. 나도 마찬가지지만..."
         },
         {
           "portraitKey": "narrator",
@@ -193,11 +193,11 @@
         },
         {
           "portraitKey": "student",
-          "text": "야 숙제 했어? PC방 가자! XX이 나 좋아한대!"
+          "text": "야 숙제 했어? PC방 가자! 그러고보니 수연이가 너 좋아한대!"
         },
         {
           "portraitKey": "narrator",
-          "text": "시끄러운 수다 소리가 귓가를 맴돈다. 기운이 넘쳐보이는 것이 나이가 깡패다..."
+          "text": "시끄러운 수다 소리가 귓가를 맴돈다. 기운이 넘쳐 보이는 것이 역시 어린게 최고다."
         }
       ],
       "backgroundImage": "bus_stop",
@@ -232,11 +232,11 @@
       "texts": [
         {
           "portraitKey": "narrator",
-          "text": "걸어가기로 했다. 회사까지는 20분쯤. 아침 공기라도 쐬면서 가자."
+          "text": "걸어가기로 했다. 회사까지는 30분쯤. 아침 공기라도 쐬면서 가자."
         },
         {
           "portraitKey": "narrator",
-          "text": "거리엔 나처럼 터덜터덜 걷는 직장인들뿐이다. 다들 표정이 비슷하다. 월요병이란 게 정말 있나 보다."
+          "text": "거리엔 나처럼 터덜터덜 걷는 직장인들 뿐이다. 다들 표정이 비슷하다. 월요병이란 게 정말 있나 보다."
         }
       ],
       "backgroundImage": "city_street",
@@ -261,11 +261,15 @@
       "nextId": 10021,
       "texts": [
         {
-          "portraitKey": "clerk",
-          "text": "띵동~ 어서오세요~"
+          "portraitKey": null,
+          "text": "띵동~"
         },
         {
-          "portraitKey": "narrator",
+          "portraitKey": "clerk",
+          "text": "어서오세요~"
+        },
+        {
+          "portraitKey": null,
           "text": "알바생의 기계적인 인사에 적당히 고개를 숙이는 인사를하고 이동한다. 빠르고 쉽게 먹을만한걸 골라야지."
         }
       ],
