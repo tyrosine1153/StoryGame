@@ -170,6 +170,103 @@
       "expressions": {
         "normal": "accountant_normal"
       }
+    },
+    {
+      "id": 20015,
+      "name": "이사",
+      "key": "director",
+      "role": "상사",
+      "lore": "회사의 이사. 팀장보다 높은 직급으로, 팀장의 문제점을 어느 정도 인지하고 있는 듯하다. 주인공의 잠재력을 눈여겨보고 있다.\n\n[외모]\n50대 초반의 남성. 깔끔하게 빗어 넘긴 회색빛 머리카락. 날카롭지만 따뜻한 눈매. 좋은 양복을 단정하게 입고 있으며, 여유 있는 분위기를 풍긴다. 말할 때 상대방의 눈을 똑바로 바라보는 습관이 있다.",
+      "portrait": "images/characters/director_head.png",
+      "halfBody": "images/characters/director_half.png",
+      "expressions": {
+        "normal": "director_normal"
+      }
+    },
+    {
+      "id": 20016,
+      "name": "클라이언트",
+      "key": "client",
+      "role": "조연",
+      "lore": "XX화장품 담당자. 광고 시안을 검토하는 클라이언트.\n\n[외모]\n30대 후반의 남성. 깔끔한 비즈니스 캐주얼 차림. 날카로운 눈매로 시안을 꼼꼼히 살피며, 만족하면 고개를 끄덕이고 불만족하면 표정이 굳어진다.",
+      "portrait": "images/characters/client_head.png",
+      "halfBody": "",
+      "expressions": {
+        "normal": "client_normal"
+      }
+    },
+    {
+      "id": 20017,
+      "name": "행인",
+      "key": "passerby",
+      "role": "엑스트라",
+      "lore": "거리를 지나가는 평범한 사람들. 수상한 일이 생기면 수군거리고, 경찰이 오면 구경한다.\n\n[외모]\n특별한 특징 없는 평범한 시민들. 상황에 따라 불안한 표정이나 호기심 어린 눈빛을 보인다.",
+      "portrait": "images/characters/passerby_head.png",
+      "halfBody": "",
+      "expressions": {
+        "normal": "passerby_normal"
+      }
+    },
+    {
+      "id": 20018,
+      "name": "뉴스 앵커",
+      "key": "news_anchor",
+      "role": "엑스트라",
+      "lore": "새벽 뉴스를 진행하는 앵커. 흉흉한 사건 뉴스를 전할 때 표정이 굳어진다.\n\n[외모]\n30대 중반의 남성/여성. 정돈된 헤어스타일과 단정한 정장. 카메라를 향해 차분하게 말하지만, 충격적인 뉴스를 전할 때는 표정이 진지해진다.",
+      "portrait": "images/characters/news_anchor_head.png",
+      "halfBody": "",
+      "expressions": {
+        "normal": "news_anchor_normal"
+      }
+    },
+    {
+      "id": 20019,
+      "name": "엄마",
+      "key": "mother",
+      "role": "조연",
+      "lore": "주인공의 어머니. 아들을 걱정하며 자주 전화를 건다. 밥은 제대로 먹는지, 너무 무리하지는 않는지 늘 걱정이다.\n\n[외모]\n50대 후반의 여성. 잔주름이 있지만 따뜻한 눈매. 전화기 너머로 걱정스러운 목소리가 전해진다.",
+      "portrait": "images/characters/mother_head.png",
+      "halfBody": "",
+      "expressions": {
+        "normal": "mother_normal"
+      }
+    },
+    {
+      "id": 20020,
+      "name": "경비원",
+      "key": "security",
+      "role": "엑스트라",
+      "lore": "회사 건물 1층 로비의 경비원. 야근하는 직원들에게 안쓰러운 눈빛을 보낸다.\n\n[외모]\n60대 초반의 남성. 경비원 유니폼을 단정하게 입고 있다. 친근한 인상에 피곤해 보이는 눈. 늦은 밤 야근하는 직원들을 보면 한숨을 쉰다.",
+      "portrait": "images/characters/security_head.png",
+      "halfBody": "",
+      "expressions": {
+        "normal": "security_normal"
+      }
+    },
+    {
+      "id": 20021,
+      "name": "형사",
+      "key": "detective",
+      "role": "조연",
+      "lore": "서울경찰서 소속 형사. 식품위생법 위반 사건을 수사하며 주인공을 체포하러 온다.\n\n[외모]\n40대 초반의 남성. 양복 차림에 날카로운 눈매. 직업적인 무표정함이 느껴지며, 수갑을 꺼낼 때 손놀림이 익숙하다.",
+      "portrait": "images/characters/detective_head.png",
+      "halfBody": "",
+      "expressions": {
+        "normal": "detective_normal"
+      }
+    },
+    {
+      "id": 20022,
+      "name": "양아치",
+      "key": "thug",
+      "role": "엑스트라",
+      "lore": "골목에서 패싸움을 벌이는 불량배들. 고함을 지르며 폭력을 휘두른다.\n\n[외모]\n20~30대의 남성들. 험악한 인상에 문신이 보이기도 한다. 분노에 찬 표정으로 주먹을 휘두르며 욕설을 퍼붓는다.",
+      "portrait": "images/characters/thug_head.png",
+      "halfBody": "",
+      "expressions": {
+        "normal": "thug_normal",
+        "angry": "thug_angry"
+      }
     }
   ]
 }

@@ -1,0 +1,2278 @@
+{
+  "$type": "StoryGraph",
+  "ChapterId": 103,
+  "DefaultTitle": "1분기 수요일 - 가중되는 압박",
+  "EntryNodeId": 10001,
+  "Nodes": {
+    "10001": {
+      "$type": "DialogueNode",
+      "id": 10001,
+      "nextId": 10002,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "눈이 떠진다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "시계를 본다. 5시 30분. 왜 이렇게 일찍 깬 거지?"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "온몸이 뻐근하다. 어제 집에서도 새벽 1시까지 일했으니까.. 잠을 제대로 못 잔 것 같다."
+        }
+      ],
+      "backgroundImage": "char_room_002",
+      "title": "수요일 새벽 - 이른 기상"
+    },
+    "10002": {
+      "$type": "MultipleChoiceNode",
+      "id": 10002,
+      "questionText": "",
+      "choices": [
+        {
+          "text": "운동이라도 하고 가야겠다",
+          "conditions": [],
+          "nextId": 10003
+        },
+        {
+          "text": "아침 뉴스나 볼까",
+          "conditions": [],
+          "nextId": 10010
+        },
+        {
+          "text": "30분만 더 자자",
+          "conditions": [],
+          "nextId": 10020
+        }
+      ],
+      "title": "새벽 시간 선택"
+    },
+    "10003": {
+      "$type": "DialogueNode",
+      "id": 10003,
+      "nextId": 10004,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "일찍 일어난 김에 운동이라도 하자. 몸을 좀 풀어야겠다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "운동복으로 갈아입고 밖으로 나간다. 새벽 공기가 차갑다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "아파트 주변을 천천히 뛴다. 숨이 가쁘다. 평소에 운동을 안 해서 그런가."
+        }
+      ],
+      "backgroundImage": "city_street",
+      "title": "새벽 조깅"
+    },
+    "10004": {
+      "$type": "DialogueNode",
+      "id": 10004,
+      "nextId": 10030,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "10분쯤 뛰었을까. 앞쪽에 사람들이 모여있다. 웅성거리는 소리가 들린다."
+        },
+        {
+          "portraitKey": "passerby",
+          "text": "저기... 뭐가 있는 것 같은데..."
+        },
+        {
+          "portraitKey": "passerby",
+          "text": "경찰 불러야 하는 거 아니야?"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "무슨 일인지 궁금하지만... 내 코가 석자다. 회사 가기도 바쁜데."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "그냥 지나친다. 뒤돌아보지 않는다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "15분쯤 더 뛰고 집으로 돌아온다. 땀이 났다. 샤워하고 준비해야지."
+        }
+      ],
+      "backgroundImage": "city_street",
+      "title": "수상한 광경"
+    },
+    "10010": {
+      "$type": "DialogueNode",
+      "id": 10010,
+      "nextId": 10011,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "TV를 켠다. 새벽 뉴스가 나온다."
+        },
+        {
+          "portraitKey": "news_anchor",
+          "text": "오늘의 날씨입니다. 전국이 대체로 맑고..."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "날씨 뉴스가 이어진다. 평범한 하루의 시작."
+        }
+      ],
+      "backgroundImage": "char_room_002",
+      "title": "새벽 뉴스"
+    },
+    "10011": {
+      "$type": "DialogueNode",
+      "id": 10011,
+      "nextId": 10030,
+      "texts": [
+        {
+          "portraitKey": "news_anchor",
+          "text": "다음은 사회 뉴스입니다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "앵커의 표정이 굳어진다."
+        },
+        {
+          "portraitKey": "news_anchor",
+          "text": "최근 묻지마 범죄가 급증하고 있어 시민들의 불안이 커지고 있습니다. 경찰 당국은 순찰을 강화하고..."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "화면에 범죄 현장 사진들이 나온다. CCTV 영상도 보인다."
+        },
+        {
+          "portraitKey": "news_anchor",
+          "text": "...특히 야간 시간대 피해가 집중되고 있어 주의가 필요합니다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "불안한 뉴스다. 요즘 세상이 왜 이렇게 흉흉한지."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "뉴스를 보다가 시계를 확인한다. 6시다. 슬슬 준비해야겠다."
+        }
+      ],
+      "backgroundImage": "char_room_002",
+      "title": "흉흉한 뉴스"
+    },
+    "10020": {
+      "$type": "DialogueNode",
+      "id": 10020,
+      "nextId": 10021,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "너무 피곤하다. 30분만 더 자자."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "다시 눈을 감는다. 의식이 흐려진다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "..."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "꿈을 꾼다."
+        }
+      ],
+      "backgroundImage": "char_room_001",
+      "title": "30분 더 수면"
+    },
+    "10021": {
+      "$type": "DialogueNode",
+      "id": 10021,
+      "nextId": 10022,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "회사 동료들과 술잔을 기울이고 있다. 안태호, 나태하, 송진우... 모두 웃고 있다."
+        },
+        {
+          "portraitKey": "colleagues",
+          "text": "건배!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "다들 행복해 보인다. 나도 웃고 있다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "하지만 뭔가 이상하다. 동료들의 얼굴이... 조금씩 일그러진다."
+        }
+      ],
+      "backgroundImage": "",
+      "title": "이상한 꿈"
+    },
+    "10022": {
+      "$type": "DialogueNode",
+      "id": 10022,
+      "nextId": 10030,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "웃음소리가 점점 커진다. 귀가 아프다."
+        },
+        {
+          "portraitKey": "colleagues",
+          "text": "건배! 건배! 건배!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "술잔이 산더미처럼 쌓인다. 숨이 막힌다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "삐리리리링!!!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "자명종 소리에 눈을 뜬다. 6시다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "등이 땀으로 흠뻑 젖어있다. 식은땀이다."
+        },
+        {
+          "portraitKey": "player",
+          "text": "...무슨 꿈이었지?"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "기분이 좋지 않다. 불길한 느낌이 든다."
+        }
+      ],
+      "backgroundImage": "char_room_002",
+      "title": "악몽에서 깨어남"
+    },
+    "10030": {
+      "$type": "DialogueNode",
+      "id": 10030,
+      "nextId": 10031,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "회사에 도착하자마자 핸드폰이 울린다. 엄마다."
+        }
+      ],
+      "backgroundImage": "office_001",
+      "title": "출근 - 부모님 전화"
+    },
+    "10031": {
+      "$type": "MultipleChoiceNode",
+      "id": 10031,
+      "questionText": "",
+      "choices": [
+        {
+          "text": "전화 받아야지",
+          "conditions": [],
+          "nextId": 10032
+        },
+        {
+          "text": "문자로 나중에 연락드릴게요",
+          "conditions": [],
+          "nextId": 10040
+        }
+      ],
+      "title": "부모님 전화 선택"
+    },
+    "10032": {
+      "$type": "SetVariableNode",
+      "id": 10032,
+      "nextId": 10033,
+      "varName": "session.condition",
+      "op": "add",
+      "value": "5",
+      "title": "컨디션 +5"
+    },
+    "10033": {
+      "$type": "DialogueNode",
+      "id": 10033,
+      "nextId": 10050,
+      "texts": [
+        {
+          "portraitKey": "player",
+          "text": "여보세요?"
+        },
+        {
+          "portraitKey": "mother",
+          "text": "아들, 잘 지내니?"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "엄마 목소리에 걱정이 묻어있다."
+        },
+        {
+          "portraitKey": "player",
+          "text": "응, 잘 지내."
+        },
+        {
+          "portraitKey": "mother",
+          "text": "목소리가 안 좋네? 밥은 제대로 먹고 다니니?"
+        },
+        {
+          "portraitKey": "player",
+          "text": "먹고 있어."
+        },
+        {
+          "portraitKey": "mother",
+          "text": "너무 무리하지 마. 건강이 최고야. 회사가 전부는 아니잖아."
+        },
+        {
+          "portraitKey": "player",
+          "text": "알았어, 엄마. 나 이제 일해야 해서..."
+        },
+        {
+          "portraitKey": "mother",
+          "text": "그래, 일해. 주말에 시간 되면 집에 한번 와."
+        },
+        {
+          "portraitKey": "player",
+          "text": "응, 그럴게."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "전화를 끊는다. 엄마는 늘 걱정이 많으시다."
+        }
+      ],
+      "backgroundImage": "office_001",
+      "title": "엄마와 통화"
+    },
+    "10040": {
+      "$type": "DialogueNode",
+      "id": 10040,
+      "nextId": 10050,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "곧 팀장이 올텐데 통화하고있다가 무슨 소릴 들을지 모른다. 그냥 업무 준비나 하자.."
+        }
+      ],
+      "backgroundImage": "office_001",
+      "title": "문자로 연락"
+    },
+    "10050": {
+      "$type": "DialogueNode",
+      "id": 10050,
+      "nextId": 10051,
+      "texts": [
+        {
+          "portraitKey": "team_chief",
+          "text": "야! 너!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장이 내 자리로 온다. 또 뭐가 마음에 안 드나."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "담배 피러 가자."
+        }
+      ],
+      "backgroundImage": "office_001",
+      "title": "팀장 호출"
+    },
+    "10051": {
+      "$type": "MultipleChoiceNode",
+      "id": 10051,
+      "questionText": "",
+      "choices": [
+        {
+          "text": "저 담배 안 피는데요...",
+          "conditions": [],
+          "nextId": 10052
+        },
+        {
+          "text": "네, 가시죠",
+          "conditions": [],
+          "nextId": 10070
+        }
+      ],
+      "title": "담배 동행 선택"
+    },
+    "10052": {
+      "$type": "DialogueNode",
+      "id": 10052,
+      "nextId": 10053,
+      "texts": [
+        {
+          "portraitKey": "team_chief",
+          "text": "담배 안 피는 게 뭐 대단한 거야? 요즘 애들은 나약해서... 약이나 처먹고."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "내가 약 먹는 걸 봤나보다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "그게 뭐야? 진통제? 하! 힘들다고 시위하는 거야?"
+        }
+      ],
+      "backgroundImage": "office_001",
+      "title": "팀장 비아냥"
+    },
+    "10053": {
+      "$type": "MultipleChoiceNode",
+      "id": 10053,
+      "questionText": "",
+      "choices": [
+        {
+          "text": "머리가 아파서 먹는 겁니다",
+          "conditions": [],
+          "nextId": 10054
+        },
+        {
+          "text": "...",
+          "conditions": [],
+          "nextId": 10060
+        }
+      ],
+      "title": "약 복용 대응"
+    },
+    "10054": {
+      "$type": "SetVariableNode",
+      "id": 10054,
+      "nextId": 10055,
+      "varName": "session.condition",
+      "op": "add",
+      "value": "-2",
+      "title": "컨디션 -2"
+    },
+    "10055": {
+      "$type": "DialogueNode",
+      "id": 10055,
+      "nextId": 10080,
+      "texts": [
+        {
+          "portraitKey": "player",
+          "text": "머리가 아파서 먹는 겁니다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장이 코웃음을 친다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "머리가 아파? 내가 볼 땐 의지가 부족한 거야. 나도 젊을 때 그런 거 없이 다 버텼어."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장이 내 어깨를 탁 친다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "정신력으로 이겨내야지. 약에 의존하면 못 써."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "할 말이 없다. 그냥 고개를 숙인다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "됐고, 가자."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "흡연실로 끌려간다."
+        }
+      ],
+      "backgroundImage": "office_001",
+      "title": "팀장 훈계"
+    },
+    "10060": {
+      "$type": "SetVariableNode",
+      "id": 10060,
+      "nextId": 10061,
+      "varName": "session.condition",
+      "op": "add",
+      "value": "-3",
+      "title": "컨디션 -3"
+    },
+    "10061": {
+      "$type": "DialogueNode",
+      "id": 10061,
+      "nextId": 10080,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "아무 말도 하지 않는다. 고개만 숙인다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "뭐야, 말도 못해? 하여간 요즘 애들은..."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장이 한심하다는 듯 혀를 찬다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "됐어, 가자."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "흡연실로 끌려간다."
+        }
+      ],
+      "backgroundImage": "office_001",
+      "title": "침묵 대응"
+    },
+    "10070": {
+      "$type": "SetVariableNode",
+      "id": 10070,
+      "nextId": 10071,
+      "varName": "session.condition",
+      "op": "add",
+      "value": "-1",
+      "title": "컨디션 -1"
+    },
+    "10071": {
+      "$type": "DialogueNode",
+      "id": 10071,
+      "nextId": 10080,
+      "texts": [
+        {
+          "portraitKey": "player",
+          "text": "네, 가시죠."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장이 고개를 끄덕인다. 그나마 순순히 따르니 잔소리는 적다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "흡연실로 끌려간다."
+        }
+      ],
+      "backgroundImage": "office_001",
+      "title": "순응"
+    },
+    "10080": {
+      "$type": "DialogueNode",
+      "id": 10080,
+      "nextId": 10081,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "팀장이 담배를 피우며 일방적으로 떠든다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "너 어제 보고서 말이야, 내가 다시 손 봐서 올렸어. 진짜 엉망이더라."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "분명 제대로 했는데..."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "내가 없었으면 큰일 날 뻔했어. 이사님이 직접 체크하는 건데."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장이 담배 연기를 내 얼굴에 뿜는다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "아, 그리고 일요일에 이사님 이사 도와드려야 해. 아침 9시에 이사님 댁으로. 좋은 경험이 될 거야."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "주말에도 일하라는 소리다."
+        }
+      ],
+      "backgroundImage": "smoking_room",
+      "title": "흡연실 훈화"
+    },
+    "10081": {
+      "$type": "MultipleChoiceNode",
+      "id": 10081,
+      "questionText": "",
+      "choices": [
+        {
+          "text": "네, 알겠습니다",
+          "conditions": [],
+          "nextId": 10082
+        },
+        {
+          "text": "저도 일이 있어서...",
+          "conditions": [],
+          "nextId": 10090
+        }
+      ],
+      "title": "일요일 이사 도움 선택"
+    },
+    "10082": {
+      "$type": "SetVariableNode",
+      "id": 10082,
+      "nextId": 10083,
+      "varName": "session.condition",
+      "op": "add",
+      "value": "-3",
+      "title": "컨디션 -3"
+    },
+    "10083": {
+      "$type": "SetVariableNode",
+      "id": 10083,
+      "nextId": 10084,
+      "varName": "session.sunday_moving",
+      "op": "set",
+      "value": "true",
+      "title": "일요일 이사 도움 플래그"
+    },
+    "10084": {
+      "$type": "DialogueNode",
+      "id": 10084,
+      "nextId": 10100,
+      "texts": [
+        {
+          "portraitKey": "player",
+          "text": "네, 알겠습니다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "거절할 수 없다. 이사님 비위를 맞춰야 팀장도 좋고, 나도 안전하다. 그게 이 회사의 논리다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "그래, 역시 넌 말귀를 알아듣는다니까."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장이 만족스럽게 담배 연기를 내뿜는다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "이사님이 너 예뻐하시면 나중에 좋은 일 있을 거야. 고마워할 줄 알아."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "고마워할 일이 뭐가 있어. 주말에 이사 도우미나 시키면서."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "그럼 일요일 아침에 봐. 늦지 마."
+        }
+      ],
+      "backgroundImage": "smoking_room",
+      "title": "이사 도움 수락"
+    },
+    "10090": {
+      "$type": "SetVariableNode",
+      "id": 10090,
+      "nextId": 10091,
+      "varName": "session.condition",
+      "op": "add",
+      "value": "-5",
+      "title": "컨디션 -5"
+    },
+    "10091": {
+      "$type": "SetVariableNode",
+      "id": 10091,
+      "nextId": 10092,
+      "varName": "session.sunday_moving",
+      "op": "set",
+      "value": "true",
+      "title": "일요일 이사 도움 플래그"
+    },
+    "10092": {
+      "$type": "DialogueNode",
+      "id": 10092,
+      "nextId": 10100,
+      "texts": [
+        {
+          "portraitKey": "player",
+          "text": "저도 일이 있어서..."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장의 눈이 가늘어진다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "뭐? 일이 있어?"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "담배를 재떨이에 꾹 눌러 끈다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "무슨 일인데? 이사님 이사보다 중요한 일이야?"
+        },
+        {
+          "portraitKey": "player",
+          "text": "그게... 집안 일이..."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "집안 일?"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장이 코웃음을 친다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "야, 이사님 이사 도와드리는 게 집안 일보다 중요해. 알아?"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "목소리가 낮아진다. 위협적이다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "이사님한테 잘 보여야 너도 살고 나도 사는 거야. 이해해?"
+        },
+        {
+          "portraitKey": "player",
+          "text": "..."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "그러니까 일요일 아침 9시. 됐지?"
+        },
+        {
+          "portraitKey": "player",
+          "text": "...네, 알겠습니다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "결국 굴복했다. 씨발."
+        }
+      ],
+      "backgroundImage": "smoking_room",
+      "title": "이사 도움 거절 시도"
+    },
+    "10100": {
+      "$type": "DialogueNode",
+      "id": 10100,
+      "nextId": 10101,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "흡연실을 다녀온지 얼마 되지도 않았는데 또 팀장의 호출이다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "커피 좀 타와. 아메리카노. 연하게 하지 말고."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "거절할 수 없다. 팀장의 커피 심부름은 일상이니까."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "탕비실로 간다. 커피를 타면서 어제의 작은 복수를 떠올린다."
+        }
+      ],
+      "backgroundImage": "office_001",
+      "title": "커피 심부름"
+    },
+    "10101": {
+      "$type": "MultipleChoiceNode",
+      "id": 10101,
+      "questionText": "",
+      "choices": [
+        {
+          "text": "그냥 타준다",
+          "conditions": [],
+          "nextId": 10102
+        },
+        {
+          "text": "소금을 넣는다",
+          "conditions": [],
+          "nextId": 10110
+        },
+        {
+          "text": "설사약을 넣는다",
+          "conditions": [],
+          "nextId": 10120
+        }
+      ],
+      "title": "커피 선택"
+    },
+    "10102": {
+      "$type": "DialogueNode",
+      "id": 10102,
+      "nextId": 10130,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "그냥 평범하게 커피를 탄다. 이미 3일째 커피 심부름이다. 익숙해져버렸다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "커피머신에서 뜨거운 물을 받는다. 커피 가루를 넣고 젓는다. 진하게."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "커피를 들고 사무실로 돌아간다."
+        },
+        {
+          "portraitKey": "player",
+          "text": "여기요, 팀장님."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장이 받아 마신다. 한 모금."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "음... 오늘은 괜찮네."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "그게 끝이다. 칭찬도 아니고 그냥 '괜찮다'고. 그래도 잔소리 안 듣는 게 어디야."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "자리로 돌아간다. 할 일이 산더미다."
+        }
+      ],
+      "backgroundImage": "pantry",
+      "title": "정상 커피"
+    },
+    "10110": {
+      "$type": "DialogueNode",
+      "id": 10110,
+      "nextId": 10130,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "주변을 둘러본다. 탕비실엔 아무도 없다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "서랍을 열어 소금을 찾는다. 티스푼으로 한 스푼 넣고 잘 젓는다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "이번엔 좀 더 과감한 복수다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "커피를 들고 사무실로 돌아간다."
+        },
+        {
+          "portraitKey": "player",
+          "text": "여기요, 팀장님."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장이 받아 마신다. 한 모금 마시더니..."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "웁!! 이게 뭐야?!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "커피를 뱉어낸다. 커피가 서류에 튄다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "너 이거 일부러 그런 거야?!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "사무실 전체가 주목한다. 팀장의 얼굴이 빨개진다."
+        },
+        {
+          "portraitKey": "player",
+          "text": "죄... 죄송합니다. 실수인 것 같습니다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "실수? 이게 실수라고?! 맛도 모르고 커피도 못 타는 놈이!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장이 소리를 지른다. 모두가 쳐다본다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "앞으로 커피는 네가 직접 마셔보고 가져와! 알았어?!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "굴욕적이다. 하지만 동료들의 눈빛에서 묘한 만족감을 본다. 누군가 작게 웃는 소리도 들린다."
+        }
+      ],
+      "backgroundImage": "pantry",
+      "title": "소금 커피"
+    },
+    "10120": {
+      "$type": "SetVariableNode",
+      "id": 10120,
+      "nextId": 10121,
+      "varName": "session.laxative_used",
+      "op": "set",
+      "value": "true",
+      "title": "설사약 사용 플래그"
+    },
+    "10121": {
+      "$type": "DialogueNode",
+      "id": 10121,
+      "nextId": 10130,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "미친 짓이다. 하지만 더 이상 참을 수가 없다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "주머니에서 설사약을 꺼낸다. 빠르게 가루를 내어 커피에 넣는다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "젓는다. 아무도 보지 않았기를 바라며."
+        },
+        {
+          "portraitKey": "player",
+          "text": "여기요, 팀장님."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장이 받아 마신다. 아무것도 모른 채."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "30분 후, 팀장이 갑자기 일어난다. 얼굴이 창백하다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "화... 화장실..."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장이 뛰어간다. 그리고 한 시간 동안 나오지 않는다."
+        }
+      ],
+      "backgroundImage": "pantry",
+      "title": "설사약 커피"
+    },
+    "10130": {
+      "$type": "DialogueNode",
+      "id": 10130,
+      "nextId": 10131,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "점심시간. 오늘따라 거리가 더 스산하다."
+        }
+      ],
+      "backgroundImage": "",
+      "title": "점심 분기"
+    },
+    "10131": {
+      "$type": "MultipleChoiceNode",
+      "id": 10131,
+      "questionText": "",
+      "choices": [
+        {
+          "text": "약국 가서 두통약 사야겠다",
+          "conditions": [],
+          "nextId": 10132
+        },
+        {
+          "text": "구내식당 가볼까",
+          "conditions": [],
+          "nextId": 10150
+        },
+        {
+          "text": "편의점 김밥이나 먹자",
+          "conditions": [],
+          "nextId": 10160
+        },
+        {
+          "text": "그냥 굶어야겠다",
+          "conditions": [],
+          "nextId": 10170
+        }
+      ],
+      "title": "점심 선택"
+    },
+    "10132": {
+      "$type": "DialogueNode",
+      "id": 10132,
+      "nextId": 10133,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "회사 건물 1층 약국. 문을 열고 들어가니 약사가 카운터를 정리하고 있다."
+        },
+        {
+          "portraitKey": "pharmacist",
+          "text": "어서오세요. 또 오셨네요."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "친절한 미소다. 단골이 되어버렸다."
+        },
+        {
+          "portraitKey": "player",
+          "text": "네... 두통약 좀 주세요."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "약사가 진열대로 가서 약을 꺼낸다."
+        },
+        {
+          "portraitKey": "pharmacist",
+          "text": "많이 힘드신가 봐요. 얼굴이 피곤해 보이세요."
+        },
+        {
+          "portraitKey": "player",
+          "text": "네... 요즘 야근이 많아서요."
+        },
+        {
+          "portraitKey": "pharmacist",
+          "text": "너무 무리하지 마세요. 건강이 최고예요."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "약을 받는다. 가방에 넣으면서 생각한다. 언제까지 이렇게 살아야 하나."
+        }
+      ],
+      "backgroundImage": "pharmacy",
+      "title": "약국 방문"
+    },
+    "10133": {
+      "$type": "SetVariableNode",
+      "id": 10133,
+      "nextId": 10180,
+      "varName": "session.medicine_count",
+      "op": "add",
+      "value": "10",
+      "title": "진통제 10캡슐 획득"
+    },
+    "10150": {
+      "$type": "SetVariableNode",
+      "id": 10150,
+      "nextId": 10151,
+      "varName": "session.condition",
+      "op": "add",
+      "value": "-5",
+      "title": "컨디션 -5"
+    },
+    "10151": {
+      "$type": "DialogueNode",
+      "id": 10151,
+      "nextId": 10180,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "구내식당으로 내려간다. 점심시간이라 사람이 많다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "줄을 서서 기다린다. 앞에서 나태하와 송진우가 수군거린다."
+        },
+        {
+          "portraitKey": "na_taeha",
+          "text": "오늘 오전 미팅 어땠어?"
+        },
+        {
+          "portraitKey": "song_jinwoo",
+          "text": "망했지 뭐. 팀장님이 클라이언트한테 욕먹었대."
+        },
+        {
+          "portraitKey": "na_taeha",
+          "text": "헐, 대박..."
+        },
+        {
+          "portraitKey": "song_jinwoo",
+          "text": "근데 그거 원래 팀장님이 컨셉 잘못 전달한 거 아니야?"
+        },
+        {
+          "portraitKey": "na_taeha",
+          "text": "쉿... 그런 말 하면 안 돼."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "내 얘기다. 오후에 팀장이 날뛸 것을 생각하니 가슴이 답답해진다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "식판을 받아 자리에 앉는다. 된장찌개에서 김이 모락모락 난다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "밥을 뜨는데 입맛이 없다. 그래도 굶으면 오후가 더 힘들 테니."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "억지로 밥을 먹는다. 된장찌개 맛도 모르겠다."
+        }
+      ],
+      "backgroundImage": "cafeteria",
+      "title": "구내식당"
+    },
+    "10160": {
+      "$type": "DialogueNode",
+      "id": 10160,
+      "nextId": 10180,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "회사 앞 편의점. 빠르게 뭐라도 사서 먹어야겠다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "냉장고에서 삼각김밥과 우유를 집는다. 계산대로 간다."
+        },
+        {
+          "portraitKey": "clerk",
+          "text": "2,500원입니다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "계산하고 밖으로 나온다. 회사 앞 벤치에 앉아서 삼각김밥을 뜯는다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "혼자 먹으니 5분도 안 걸린다. 우유까지 마시고 일어난다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "배는 찼는데 허전하다. 이게 점심이라니."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "회사로 돌아간다. 할 일이 산더미다."
+        }
+      ],
+      "backgroundImage": "convenience_store",
+      "title": "편의점 점심"
+    },
+    "10170": {
+      "$type": "SetVariableNode",
+      "id": 10170,
+      "nextId": 10171,
+      "varName": "session.condition",
+      "op": "add",
+      "value": "-8",
+      "title": "컨디션 -8"
+    },
+    "10171": {
+      "$type": "DialogueNode",
+      "id": 10171,
+      "nextId": 10180,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "입맛이 없다. 속도 안 좋고. 그냥 점심 건너뛰자."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "자리에 앉아서 업무를 본다. 동료들이 점심 먹으러 나간다."
+        },
+        {
+          "portraitKey": "ahn_taeho",
+          "text": "야, 안 먹어?"
+        },
+        {
+          "portraitKey": "player",
+          "text": "응... 입맛이 없어서. 그냥 일할게."
+        },
+        {
+          "portraitKey": "ahn_taeho",
+          "text": "에이, 그래도 뭐라도 먹어야지. 나중에 쓰러진다?"
+        },
+        {
+          "portraitKey": "player",
+          "text": "괜찮아. 가서 먹어."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "혼자 남은 사무실. 조용하다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "30분쯤 지나니 속이 쓰리고 기운이 빠지는 느낌이 들어 먹을껄 그랬나? 하는 생각이 들지만 움직일 생각은 들지 않는다."
+        }
+      ],
+      "backgroundImage": "office_001",
+      "title": "점심 굶음"
+    },
+    "10180": {
+      "$type": "DialogueNode",
+      "id": 10180,
+      "nextId": 10181,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "오전에 클라이언트 미팅이 있었다. XX화장품 신제품 광고 시안 발표였는데..."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "아니, 이게 뭐야?!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장이 사무실로 돌아오자마자 폭발한다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "네가 만든 무드보드가 문제야! 클라이언트가 완전히 거절했어! 감각이 없어!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "책상을 쾅 친다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "트렌디하고 젊은 느낌이라고 했는데 이게 뭐야? 90년대 광고야?"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "실제로는 팀장이 클라이언트 요구사항을 잘못 전달했다. '클래식하고 고급스러운' 컨셉이라고 했었는데."
+        }
+      ],
+      "backgroundImage": "office_001",
+      "title": "클라이언트 미팅 실패"
+    },
+    "10181": {
+      "$type": "MultipleChoiceNode",
+      "id": 10181,
+      "questionText": "",
+      "choices": [
+        {
+          "text": "팀장님이 클래식하게 하라고...",
+          "conditions": [],
+          "nextId": 10182
+        },
+        {
+          "text": "죄송합니다. 다시 준비하겠습니다",
+          "conditions": [],
+          "nextId": 10190
+        },
+        {
+          "text": "...",
+          "conditions": [],
+          "nextId": 10200
+        }
+      ],
+      "title": "미팅 실패 대응"
+    },
+    "10182": {
+      "$type": "SetVariableNode",
+      "id": 10182,
+      "nextId": 10183,
+      "varName": "session.condition",
+      "op": "add",
+      "value": "-8",
+      "title": "컨디션 -8"
+    },
+    "10183": {
+      "$type": "DialogueNode",
+      "id": 10183,
+      "nextId": 10210,
+      "texts": [
+        {
+          "portraitKey": "player",
+          "text": "팀장님이 클래식하게 하라고..."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "말이 끝나기도 전에 팀장의 얼굴이 일그러진다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "뭐? 내가 언제?!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장이 내 책상을 쾅 친다. 서류가 흩날린다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "니가 제대로 안 들은 거잖아! 내가 분명히 트렌디하게 하라고 했는데!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "아니다. 분명히 클래식하게 하라고 했다. 메신저 기록도 있다. 하지만 여기서 더 반박하면..."
+        },
+        {
+          "portraitKey": "player",
+          "text": "아니, 그게..."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "그게 뭐?! 책임 회피야?! 일 못 하면 못 했다고 해! 남 탓하지 말고!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장이 소리를 지른다. 사무실 전체가 조용해진다. 모두가 고개를 숙인다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "오늘 밤까지 새 시안 3개 만들어! 이번엔 제대로 해!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장이 돌아간다. 뒷모습이 분노로 떨리고 있다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "손이 떨린다. 억울해서 눈물이 날 것 같다."
+        }
+      ],
+      "backgroundImage": "office_001",
+      "title": "반박 시도"
+    },
+    "10190": {
+      "$type": "SetVariableNode",
+      "id": 10190,
+      "nextId": 10191,
+      "varName": "session.condition",
+      "op": "add",
+      "value": "-5",
+      "title": "컨디션 -5"
+    },
+    "10191": {
+      "$type": "DialogueNode",
+      "id": 10191,
+      "nextId": 10210,
+      "texts": [
+        {
+          "portraitKey": "player",
+          "text": "죄송합니다. 다시 준비하겠습니다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "고개를 숙인다. 내 잘못이 아닌데. 하지만 여기서 반박하면 더 큰일이 난다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장이 한숨을 쉰다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "에휴... 그래도 네가 이렇게 나오니까 봐주는 거야."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장이 내 어깨를 툭툭 친다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "다음엔 제대로 해. 클라이언트가 뭘 원하는지 감을 잡아야지."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "'당신이 잘못 전달한 건데...'"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "속으로 삼킨다. 말해봤자 소용없다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "오늘 밤까지 새 시안 3개 더 준비해. 이번엔 트렌디하게."
+        },
+        {
+          "portraitKey": "player",
+          "text": "네, 알겠습니다."
+        }
+      ],
+      "backgroundImage": "office_001",
+      "title": "사과"
+    },
+    "10200": {
+      "$type": "SetVariableNode",
+      "id": 10200,
+      "nextId": 10201,
+      "varName": "session.condition",
+      "op": "add",
+      "value": "-6",
+      "title": "컨디션 -6"
+    },
+    "10201": {
+      "$type": "DialogueNode",
+      "id": 10201,
+      "nextId": 10210,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "아무 말도 하지 않는다. 고개만 숙인다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "뭐야, 말이 없어? 반성은 하는 거야?"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장이 코웃음을 친다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "하여간 요즘 애들은 책임감이 없어. 일 못 하면 미안하다고 해야지, 말이 없으면 어쩌라고?"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "침을 튀기며 떠든다. 그냥 듣고만 있는다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "오늘 밤까지 새 시안 3개 더 준비해. 알았어?"
+        },
+        {
+          "portraitKey": "player",
+          "text": "...네."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "뭐? 안 들려!"
+        },
+        {
+          "portraitKey": "player",
+          "text": "네, 알겠습니다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장이 돌아간다. 주먹을 꽉 쥔다. 손톱이 손바닥을 파고든다."
+        }
+      ],
+      "backgroundImage": "office_001",
+      "title": "침묵"
+    },
+    "10210": {
+      "$type": "DialogueNode",
+      "id": 10210,
+      "nextId": 10211,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "저녁 7시. 시안 작업을 하고 있는데..."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "자! 회식이다! 다들 준비해!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장이 갑자기 외친다. 눈이 벌써 풀려있다. 낮에도 마셨나?"
+        }
+      ],
+      "backgroundImage": "office_001",
+      "title": "갑작스런 회식"
+    },
+    "10211": {
+      "$type": "MultipleChoiceNode",
+      "id": 10211,
+      "questionText": "",
+      "choices": [
+        {
+          "text": "네, 참석하겠습니다",
+          "conditions": [],
+          "nextId": 10212
+        },
+        {
+          "text": "저 시안 작업이 급해서...",
+          "conditions": [],
+          "nextId": 10220
+        },
+        {
+          "text": "내일 마감인데요...",
+          "conditions": [],
+          "nextId": 10230
+        }
+      ],
+      "title": "회식 참석 선택"
+    },
+    "10212": {
+      "$type": "SetVariableNode",
+      "id": 10212,
+      "nextId": 10213,
+      "varName": "session.condition",
+      "op": "add",
+      "value": "-3",
+      "title": "컨디션 -3"
+    },
+    "10213": {
+      "$type": "DialogueNode",
+      "id": 10213,
+      "nextId": 10240,
+      "texts": [
+        {
+          "portraitKey": "player",
+          "text": "네, 참석하겠습니다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "어차피 거부해봤자 안 통한다. 빨리 먹고 빠져나오자."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "그래, 역시 팀워크가 중요하지!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장이 흡족한 표정을 짓는다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "회식 장소는 회사 근처 고깃집. 삼겹살 냄새가 진동한다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "자, 다들 한 잔씩!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장이 소주를 따른다. 거부할 수 없다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "한 잔, 두 잔... 세 잔째에 머리가 핑핑 돈다."
+        },
+        {
+          "portraitKey": "player",
+          "text": "팀장님, 저 먼저 가봐도 될까요? 오늘 밤까지 시안 작업해야 해서..."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "벌써? 에이, 좀 더 있다 가."
+        },
+        {
+          "portraitKey": "player",
+          "text": "정말 급해서요..."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "알았어, 알았어. 가서 열심히 해."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "겨우 빠져나온다. 술 냄새가 진동한다. 집에 가서 작업해야 하는데..."
+        }
+      ],
+      "backgroundImage": "",
+      "title": "회식 참석"
+    },
+    "10220": {
+      "$type": "SetVariableNode",
+      "id": 10220,
+      "nextId": 10221,
+      "varName": "session.condition",
+      "op": "add",
+      "value": "-5",
+      "title": "컨디션 -5"
+    },
+    "10221": {
+      "$type": "DialogueNode",
+      "id": 10221,
+      "nextId": 10240,
+      "texts": [
+        {
+          "portraitKey": "player",
+          "text": "저 시안 작업이 급해서..."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "뭐? 회식 빠지겠다고? 팀워크가 없네, 팀워크가!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장의 얼굴이 붉어진다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "요즘 애들은 개인주의가 심해. 회식도 업무의 연장이야! 팀워크를 생각해!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "거절할 수 없다. 팀장이 이렇게 나오면 방법이 없다."
+        },
+        {
+          "portraitKey": "player",
+          "text": "...참석하겠습니다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "결국 회식에 끌려간다. 팀장이 술을 강권한다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "니가 먼저 빠지려고 했으니까 벌주다!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "억지로 세 잔을 연달아 마신다. 속이 뒤집힌다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "한 시간 후 겨우 빠져나온다. 머리가 깨질 것 같다."
+        }
+      ],
+      "backgroundImage": "",
+      "title": "회식 거절 시도"
+    },
+    "10230": {
+      "$type": "SetVariableNode",
+      "id": 10230,
+      "nextId": 10231,
+      "varName": "session.condition",
+      "op": "add",
+      "value": "-5",
+      "title": "컨디션 -5"
+    },
+    "10231": {
+      "$type": "DialogueNode",
+      "id": 10231,
+      "nextId": 10240,
+      "texts": [
+        {
+          "portraitKey": "player",
+          "text": "내일 마감인데요..."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장이 멈춘다. 눈이 가늘어진다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "마감? 그건 니가 알아서 할 일이지. 회식은 별개야."
+        },
+        {
+          "portraitKey": "player",
+          "text": "하지만..."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "하지만이 뭐야! 회식 빠지겠다는 거야?"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장의 목소리가 높아진다. 주변 동료들이 눈치를 본다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "회식도 업무의 일부야! 팀워크 없으면 일도 못 해!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "결국 굴복한다."
+        },
+        {
+          "portraitKey": "player",
+          "text": "...참석하겠습니다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "그래, 처음부터 그렇게 말했어야지."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "회식에서 팀장은 일부러 내 앞에 술을 더 따른다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "야, 마감 있다면서? 빨리 마시고 가서 일해!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "비꼬는 투다. 억지로 마신다. 속이 쓰리다."
+        }
+      ],
+      "backgroundImage": "",
+      "title": "마감 핑계"
+    },
+    "10240": {
+      "$type": "DialogueNode",
+      "id": 10240,
+      "nextId": 10241,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "결국 회식을 빠져나왔다. 팀장은 2차 가자고 난리였지만, 시안 작업해야 한다고 하니 보내줬다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "집에 가고 싶지만... 시안을 오늘 밤까지 마무리해야 한다. 회사로 돌아가야 한다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "회사 건물로 다시 들어간다. 경비 아저씨가 의아한 눈빛으로 쳐다본다."
+        },
+        {
+          "portraitKey": "security",
+          "text": "또 오셨어요? 고생이 많으시네..."
+        },
+        {
+          "portraitKey": "player",
+          "text": "네... 할 일이 좀 남아서요."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "엘리베이터를 타고 사무실로 올라간다. 사무실엔 불이 꺼져 있다. 나만 야근이다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "자리에 앉아서 노트북을 켠다. 시안 작업을 시작하려는데... 머리가 지끈거린다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "잠깐 쉬었다 해야겠다."
+        }
+      ],
+      "backgroundImage": "office_empty",
+      "title": "회사 복귀"
+    },
+    "10241": {
+      "$type": "MultipleChoiceNode",
+      "id": 10241,
+      "questionText": "",
+      "choices": [
+        {
+          "text": "커피 마시러 탕비실에 가자",
+          "conditions": [],
+          "nextId": 10250
+        },
+        {
+          "text": "옥상에서 바람 좀 쐬자",
+          "conditions": [],
+          "nextId": 10270
+        },
+        {
+          "text": "화장실에서 세수라도 하자",
+          "conditions": [],
+          "nextId": 10300
+        }
+      ],
+      "title": "휴식 선택"
+    },
+    "10250": {
+      "$type": "DialogueNode",
+      "id": 10250,
+      "nextId": 10320,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "탕비실로 향한다. 커피라도 마셔야 버틸 수 있을 것 같다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "탕비실 문을 여는데... 불이 켜져 있다. 누가 있나?"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "안을 들여다본다. 이사님이다. 정수기에서 물을 받고 계신다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "'이 시간에 이사님이 왜...'"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "돌아가려는데 눈이 마주친다."
+        },
+        {
+          "portraitKey": "director",
+          "text": "어? 자네..."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "이사님이 나를 알아본다. 아까 회식 때 팀장이 소개했으니까."
+        },
+        {
+          "portraitKey": "player",
+          "text": "안녕하십니까. 야근 중이라..."
+        },
+        {
+          "portraitKey": "director",
+          "text": "아, 그래. 열심히 하네."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "이사님이 물컵을 들고 내 옆을 지나간다. 잠시 멈추더니..."
+        },
+        {
+          "portraitKey": "director",
+          "text": "자네, 지금 시안 작업 중이지?"
+        },
+        {
+          "portraitKey": "player",
+          "text": "네, 그렇습니다."
+        },
+        {
+          "portraitKey": "director",
+          "text": "그거... 김 팀장 일 아니었나?"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "순간 멈칫한다. 이사님이 알고 계시다."
+        },
+        {
+          "portraitKey": "player",
+          "text": "아, 제가... 보조로..."
+        },
+        {
+          "portraitKey": "director",
+          "text": "그래, 고생하네."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "이사님이 고개를 끄덕이고 지나간다."
+        },
+        {
+          "portraitKey": "director",
+          "text": "고생하세요."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "그게 끝이다. 아무 말 없이 지나가신다. 뭔가... 아시는 것 같은데."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "커피를 타서 자리로 돌아간다. 마음이 복잡하다."
+        }
+      ],
+      "backgroundImage": "pantry",
+      "title": "탕비실 - 이사님"
+    },
+    "10270": {
+      "$type": "IfNode",
+      "id": 10270,
+      "conditions": [
+        {
+          "varName": "session.condition",
+          "op": "<=",
+          "value": "10"
+        }
+      ],
+      "trueNextId": 10280,
+      "falseNextId": 10290,
+      "title": "컨디션 체크"
+    },
+    "10280": {
+      "$type": "DialogueNode",
+      "id": 10280,
+      "nextId": 10281,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "옥상으로 올라간다. 흡연실이 있는 곳이다. 이 시간엔 아무도 없겠지."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "계단을 오른다. 다리가 무겁다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "옥상 문을 연다. 밤바람이 시원하다. 도시의 불빛이 아래로 펼쳐져 있다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "난간에 기댄다. 피곤하다. 너무 피곤하다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "갑자기 어지럽다. 균형을 잃는다."
+        },
+        {
+          "portraitKey": "player",
+          "text": "어...?"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "난간 너머로 몸이 기운다. 잡을 것이 없다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "아래는 까마득하다. 10층 높이."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "'이렇게 끝나는구나...'"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "바람을 가르며 떨어진다."
+        }
+      ],
+      "backgroundImage": "",
+      "title": "옥상 - 추락"
+    },
+    "10281": {
+      "$type": "EndNode",
+      "id": 10281,
+      "title": "게임 오버 - 추락사"
+    },
+    "10290": {
+      "$type": "DialogueNode",
+      "id": 10290,
+      "nextId": 10320,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "옥상으로 올라간다. 흡연실이 있는 곳이다. 이 시간엔 아무도 없겠지."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "계단을 오른다. 다리가 무겁다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "옥상 문을 연다. 밤바람이 시원하다. 도시의 불빛이 아래로 펼쳐져 있다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "난간에 기댄다. 피곤하다. 너무 피곤하다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "밤바람을 맞으며 서 있는다. 머리가 조금 맑아지는 것 같다."
+        },
+        {
+          "portraitKey": "player",
+          "text": "...어?"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "뒤에서 인기척이 느껴진다. 돌아본다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "나태하가 서 있다. 손에 담배를 들고."
+        },
+        {
+          "portraitKey": "na_taeha",
+          "text": "너도 야근이야?"
+        },
+        {
+          "portraitKey": "player",
+          "text": "어... 응. 시안 작업..."
+        },
+        {
+          "portraitKey": "na_taeha",
+          "text": "나도. 다른 프로젝트 마감인데."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "나태하가 옆으로 와서 난간에 기댄다. 담배에 불을 붙인다."
+        },
+        {
+          "portraitKey": "na_taeha",
+          "text": "힘들지? 이 회사."
+        },
+        {
+          "portraitKey": "player",
+          "text": "...응."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "잠시 침묵이 흐른다. 담배 연기가 바람에 흩어진다."
+        },
+        {
+          "portraitKey": "na_taeha",
+          "text": "이거."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "나태하가 주머니에서 뭔가를 꺼낸다. 사탕이다."
+        },
+        {
+          "portraitKey": "na_taeha",
+          "text": "당 떨어지면 머리 안 돌아가더라. 가져."
+        },
+        {
+          "portraitKey": "player",
+          "text": "...고마워."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "사탕을 받는다. 손이 따뜻하다."
+        },
+        {
+          "portraitKey": "na_taeha",
+          "text": "화이팅."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "나태하가 짧게 말하고 담배를 끝까지 피운다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "나도 다시 내려가야겠다. 시안 작업이 기다리고 있다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "자리로 돌아간다. 사탕을 입에 넣는다. 달다."
+        }
+      ],
+      "backgroundImage": "",
+      "title": "옥상 - 나태하"
+    },
+    "10300": {
+      "$type": "DialogueNode",
+      "id": 10300,
+      "nextId": 10320,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "화장실로 간다. 세수라도 해야 정신이 좀 들 것 같다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "화장실 문을 연다. 형광등이 지직거린다. 오래된 건물이라 그런가."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "세면대에서 물을 튼다. 차가운 물로 얼굴을 씻는다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "물기를 닦고 거울을 본다."
+        },
+        {
+          "portraitKey": "player",
+          "text": "..."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "내 얼굴이 비친다. 다크서클이 눈 밑까지 내려왔다. 눈이 충혈됐다. 피부가 창백하다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "'수면 시간을 늘려야 하는데...'"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "거울 속 내 모습을 본다. 피폐하다. 이게 나인가?"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "자세히 들여다본다. 그런데... 뭔가..."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "너무...?"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "형광등이 깜빡인다. 거울 속 내 모습이 잠깐 흔들리는 것 같다."
+        },
+        {
+          "portraitKey": "player",
+          "text": "..."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "순간 오싹한 느낌이 든다. 왜지?"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "그때 화장실 문이 열린다."
+        },
+        {
+          "portraitKey": "ahn_taeho",
+          "text": "어?"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "안태호다."
+        },
+        {
+          "portraitKey": "ahn_taeho",
+          "text": "너도 돌아왔구나..."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "안태호가 피곤한 표정으로 세면대로 온다."
+        },
+        {
+          "portraitKey": "player",
+          "text": "응... 시안 마감이라."
+        },
+        {
+          "portraitKey": "ahn_taeho",
+          "text": "나도. 다른 건 마무리인데."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "안태호가 물을 틀고 얼굴을 씻는다."
+        },
+        {
+          "portraitKey": "ahn_taeho",
+          "text": "힘들다, 진짜."
+        },
+        {
+          "portraitKey": "player",
+          "text": "...그러게."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "안태호가 거울을 보며 한숨을 쉰다."
+        },
+        {
+          "portraitKey": "ahn_taeho",
+          "text": "우리 언제까지 이러고 살아야 하나."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "대답할 수가 없다. 나도 모르니까."
+        },
+        {
+          "portraitKey": "ahn_taeho",
+          "text": "가자. 일해야지."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "안태호가 먼저 나간다. 나도 따라 나온다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "자리로 돌아간다."
+        }
+      ],
+      "backgroundImage": "",
+      "title": "화장실 - 안태호"
+    },
+    "10320": {
+      "$type": "DialogueNode",
+      "id": 10320,
+      "nextId": 10321,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "다시 시안 작업을 시작한다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "시안 작업을 계속한다. 머리가 핑 돈다. 오늘도 하루종일 일만 했는데."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "손가락이 키보드 위를 달린다. 레퍼런스 자료를 보며 아이디어를 짜낸다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "한 시간이 지났다. 겨우 2개를 완성했다. 팀장이 요구한 건 3개인데..."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "머리가 점점 더 아파온다. 약통이 눈에 들어온다."
+        }
+      ],
+      "backgroundImage": "office_empty",
+      "title": "야근 작업"
+    },
+    "10321": {
+      "$type": "MultipleChoiceNode",
+      "id": 10321,
+      "questionText": "",
+      "choices": [
+        {
+          "text": "머리가 아픈 것 같다. 약 먹고 더 하자",
+          "conditions": [],
+          "nextId": 10322
+        },
+        {
+          "text": "일단 여기까지 하고 집에 가자",
+          "conditions": [],
+          "nextId": 10330
+        }
+      ],
+      "title": "야근 마무리 선택"
+    },
+    "10322": {
+      "$type": "SetVariableNode",
+      "id": 10322,
+      "nextId": 10323,
+      "varName": "session.condition",
+      "op": "add",
+      "value": "10",
+      "title": "컨디션 +10"
+    },
+    "10323": {
+      "$type": "SetVariableNode",
+      "id": 10323,
+      "nextId": 10324,
+      "varName": "session.medicine_count",
+      "op": "add",
+      "value": "-1",
+      "title": "진통제 -1"
+    },
+    "10324": {
+      "$type": "SetVariableNode",
+      "id": 10324,
+      "nextId": 10325,
+      "varName": "session.daily_medicine",
+      "op": "add",
+      "value": "1",
+      "title": "일일 복용량 +1"
+    },
+    "10325": {
+      "$type": "DialogueNode",
+      "id": 10325,
+      "nextId": 10340,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "가방에서 진통제를 꺼낸다. 물도 없이 삼킨다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "약 기운이 돌기 시작한다. 조금 더 버틸 수 있을 것 같다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "키보드를 두드린다. 23시 30분. 겨우 3개를 완성했다. 팀장 메일로 보낸다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "자리에서 일어난다. 집에 도착하면 자정이 넘겠지..."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "오늘도 힘든 하루였다."
+        }
+      ],
+      "backgroundImage": "office_empty",
+      "title": "약 먹고 마무리"
+    },
+    "10330": {
+      "$type": "DialogueNode",
+      "id": 10330,
+      "nextId": 10340,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "더 이상은 못하겠다. 2개라도 보내자."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장 메일로 보낸다. '나머지 1개는 내일 오전에 보내겠습니다.'"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "혼날 각오는 해야겠지만... 지금은 한계다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "자리에서 일어난다. 막차 시간이다. 집에 도착하면 자정쯤 되겠지..."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "오늘도 힘든 하루였다."
+        }
+      ],
+      "backgroundImage": "office_empty",
+      "title": "2개만 보내고 퇴근"
+    },
+    "10340": {
+      "$type": "EndNode",
+      "id": 10340,
+      "title": "수요일 끝"
+    }
+  }
+}
