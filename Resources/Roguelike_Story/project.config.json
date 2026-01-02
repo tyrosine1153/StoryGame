@@ -29,31 +29,36 @@
           "key": "id",
           "type": "number",
           "required": true,
-          "label": "ID"
+          "label": "ID",
+          "role": "id"
         },
         {
           "key": "name",
           "type": "string",
           "required": false,
-          "label": "이름"
+          "label": "이름",
+          "role": "display_name"
         },
         {
           "key": "key",
           "type": "string",
           "required": true,
-          "label": "key"
+          "label": "key",
+          "role": "key"
         },
         {
           "key": "image",
           "type": "image",
           "required": false,
-          "label": "이미지"
+          "label": "이미지",
+          "role": "image"
         },
         {
           "key": "description",
           "type": "text",
           "required": false,
-          "label": "설명"
+          "label": "설명",
+          "role": "description"
         }
       ]
     },
@@ -61,7 +66,6 @@
       "id": "characters",
       "displayName": "캐릭터",
       "dataFile": "characters.json",
-      "dataPath": "characters",
       "icon": "user",
       "viewMode": "character",
       "fields": [
@@ -69,49 +73,57 @@
           "key": "id",
           "type": "number",
           "required": true,
-          "label": "ID"
+          "label": "ID",
+          "role": "id"
         },
         {
           "key": "name",
           "type": "string",
           "required": false,
-          "label": "이름"
+          "label": "이름",
+          "role": "display_name"
         },
         {
           "key": "key",
           "type": "string",
           "required": true,
-          "label": "key"
+          "label": "key",
+          "role": "key"
         },
         {
           "key": "role",
           "type": "string",
           "required": false,
-          "label": "role"
+          "label": "role",
+          "role": "role"
         },
         {
           "key": "lore",
           "type": "string",
           "required": false,
-          "label": "lore"
+          "label": "lore",
+          "role": "description"
         },
         {
           "key": "portrait",
           "type": "string",
           "required": false,
-          "label": "초상화"
+          "label": "초상화",
+          "role": "portrait"
         },
         {
           "key": "halfBody",
           "type": "string",
           "required": false,
-          "label": "halfBody"
+          "label": "halfBody",
+          "role": "image"
         },
         {
           "key": "expressions",
           "type": "object",
           "required": false,
-          "label": "expressions"
+          "label": "expressions",
+          "role": "expressions"
         }
       ]
     },
@@ -119,38 +131,42 @@
       "id": "endings",
       "displayName": "엔딩",
       "dataFile": "endings.json",
-      "dataPath": "endings",
       "icon": "flag",
       "fields": [
         {
           "key": "id",
           "type": "number",
           "required": true,
-          "label": "ID"
+          "label": "ID",
+          "role": "id"
         },
         {
           "key": "name",
           "type": "string",
           "required": false,
-          "label": "이름"
+          "label": "이름",
+          "role": "display_name"
         },
         {
           "key": "key",
           "type": "string",
           "required": true,
-          "label": "key"
+          "label": "key",
+          "role": "key"
         },
         {
           "key": "title",
           "type": "string",
           "required": false,
-          "label": "title"
+          "label": "title",
+          "role": "name"
         },
         {
           "key": "description",
           "type": "string",
           "required": false,
-          "label": "설명"
+          "label": "설명",
+          "role": "description"
         },
         {
           "key": "conditions",
@@ -162,7 +178,8 @@
           "key": "image",
           "type": "image",
           "required": false,
-          "label": "이미지"
+          "label": "이미지",
+          "role": "image"
         }
       ]
     },
@@ -170,32 +187,35 @@
       "id": "items",
       "displayName": "아이템",
       "dataFile": "items.json",
-      "dataPath": "items",
       "icon": "shopping",
       "fields": [
         {
           "key": "id",
           "type": "number",
           "required": true,
-          "label": "ID"
+          "label": "ID",
+          "role": "id"
         },
         {
           "key": "name",
           "type": "string",
           "required": false,
-          "label": "이름"
+          "label": "이름",
+          "role": "display_name"
         },
         {
           "key": "description",
           "type": "string",
           "required": false,
-          "label": "설명"
+          "label": "설명",
+          "role": "description"
         },
         {
           "key": "icon",
           "type": "image",
           "required": false,
-          "label": "아이콘"
+          "label": "아이콘",
+          "role": "image"
         },
         {
           "key": "type",
@@ -411,14 +431,6 @@
   "storyConfig": {
     "nodeTypeColumn": "$type",
     "nodeStructure": "object",
-    "storyFilePaths": [
-      "D:\\Taniar\\Documents\\Git\\Roguelike\\Resources\\Roguelike_Story\\chapters\\101.json",
-      "D:\\Taniar\\Documents\\Git\\Roguelike\\Resources\\Roguelike_Story\\chapters\\102.json",
-      "D:\\Taniar\\Documents\\Git\\Roguelike\\Resources\\Roguelike_Story\\chapters\\103.json",
-      "D:\\Taniar\\Documents\\Git\\Roguelike\\Resources\\Roguelike_Story\\chapters\\104.json",
-      "D:\\Taniar\\Documents\\Git\\Roguelike\\Resources\\Roguelike_Story\\chapters\\105.json",
-      "D:\\Taniar\\Documents\\Git\\Roguelike\\Resources\\Roguelike_Story\\chapters\\106.json"
-    ],
     "detectedNodeStructure": "object",
     "structure": {
       "type": "graph",
@@ -497,7 +509,31 @@
       "visible": true,
       "sortable": false,
       "role": "text",
-      "dataType": "auto"
+      "dataType": "auto",
+      "children": [
+        {
+          "key": "portraitKey",
+          "label": "표정",
+          "visible": true,
+          "role": "portraitKey",
+          "inputType": "reference",
+          "reference": {
+            "resourceTypeId": "characters",
+            "displayField": "name",
+            "valueField": "key"
+          }
+        },
+        {
+          "key": "text",
+          "label": "내용",
+          "visible": true,
+          "sortable": false,
+          "role": "text",
+          "dataType": "auto",
+          "parentKey": "texts"
+        }
+      ],
+      "childrenDisplayMode": "expandable"
     },
     {
       "key": "backgroundImage",
@@ -506,7 +542,13 @@
       "sortable": false,
       "role": "backgroundImage",
       "dataType": "auto",
-      "detectedDataType": "string"
+      "detectedDataType": "mixed",
+      "inputType": "reference",
+      "reference": {
+        "resourceTypeId": "background",
+        "displayField": "name",
+        "valueField": "id"
+      }
     },
     {
       "key": "title",
@@ -541,7 +583,13 @@
       "sortable": false,
       "role": "varName",
       "dataType": "auto",
-      "detectedDataType": "string"
+      "detectedDataType": "string",
+      "inputType": "reference",
+      "reference": {
+        "resourceTypeId": "$variable",
+        "displayField": "displayName",
+        "valueField": "name"
+      }
     },
     {
       "key": "op",
@@ -606,24 +654,6 @@
       "detectedDataType": "string"
     },
     {
-      "key": "portraitKey",
-      "label": "표정",
-      "visible": true,
-      "sortable": false,
-      "role": "portraitKey",
-      "dataType": "auto",
-      "parentKey": "texts"
-    },
-    {
-      "key": "text",
-      "label": "내용",
-      "visible": true,
-      "sortable": false,
-      "role": "text",
-      "dataType": "auto",
-      "parentKey": "texts"
-    },
-    {
       "key": "text",
       "label": "내용",
       "visible": true,
@@ -659,7 +689,13 @@
       "role": "varName",
       "dataType": "auto",
       "parentKey": "conditions",
-      "detectedDataType": "string"
+      "detectedDataType": "string",
+      "inputType": "reference",
+      "reference": {
+        "resourceTypeId": "$variable",
+        "displayField": "displayName",
+        "valueField": "name"
+      }
     },
     {
       "key": "op",
@@ -689,6 +725,24 @@
       "role": "endingId",
       "dataType": "auto",
       "detectedDataType": "string"
+    },
+    {
+      "key": "portraitKey",
+      "label": "표정",
+      "visible": true,
+      "sortable": false,
+      "role": "portraitKey",
+      "dataType": "auto",
+      "parentKey": "texts"
+    },
+    {
+      "key": "text",
+      "label": "내용",
+      "visible": true,
+      "sortable": false,
+      "role": "text",
+      "dataType": "auto",
+      "parentKey": "texts"
     }
   ]
 }

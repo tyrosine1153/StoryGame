@@ -154,12 +154,12 @@
         {
           "text": "소리친다",
           "conditions": [],
-          "nextId": 10079
+          "nextId": 10009
         },
         {
           "text": "가서 말린다",
           "conditions": [],
-          "nextId": 10082
+          "nextId": 10012
         }
       ],
       "title": "선택: 도둑질 대응"
@@ -210,12 +210,249 @@
           "text": "한숨을 쉬다. 착잡한 기분이 든다."
         }
       ],
-      "nextId": 10009,
+      "nextId": 10018,
       "title": "양심의 가책"
     },
     "10009": {
       "$type": "DialogueNode",
       "id": 10009,
+      "texts": [
+        {
+          "portraitKey": "player",
+          "text": "저기요! 지금 도둑질 하는 사람 있어요!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "큰 목소리가 마트에 울려 퍼진다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "주변 사람들이 일제히 돌아본다. 커플도 놀라서 동작을 멈춘다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "\"어디요?\" \"무슨 일이에요?\" 사람들이 웅성거리기 시작한다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "마트 직원 몇명이 서둔러 달려온다."
+        }
+      ],
+      "nextId": 10010,
+      "title": "소리침"
+    },
+    "10010": {
+      "$type": "DialogueNode",
+      "id": 10010,
+      "texts": [
+        {
+          "portraitKey": "male_thief",
+          "text": "이 새기가 뭘 헛소리야!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "남자가 날 째려보며 욕설을 퍼붓는다."
+        },
+        {
+          "portraitKey": "female_thief",
+          "text": "오빠, 그냥 가자! 빨리!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "여자가 남자의 팔을 잡아당긴다. 두 사람이 출구를 향해 달려간다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "마트 직원들이 뒤를 쫓지만 이미 높게 달아나 버렸다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "사람들이 나를 보며 수근대고, 마트 직원이 다가와 감사하다고 말한다."
+        }
+      ],
+      "nextId": 10011,
+      "title": "커플 도망"
+    },
+    "10011": {
+      "$type": "DialogueNode",
+      "id": 10011,
+      "texts": [
+        {
+          "portraitKey": "player",
+          "text": "...역시 아직은 시선의 힘이 강하구나."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "사람들 앞에서는 부끄럽게 도망쳤다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "몸싸움도 없이 평화롭게 해결되었다. 다행이다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "카트를 밀고 계산대로 향한다."
+        }
+      ],
+      "nextId": 10018,
+      "title": "시선의 힘 독백"
+    },
+    "10012": {
+      "$type": "DialogueNode",
+      "id": 10012,
+      "texts": [
+        {
+          "portraitKey": "player",
+          "text": "저기요."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "발걸음을 옮긴다. 커플에게 다가간다."
+        },
+        {
+          "portraitKey": "player",
+          "text": "지금 뭐 하시는 거예요?"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "남자가 놀라서 돌아본다. 여자도 당황한 표정이다."
+        },
+        {
+          "portraitKey": "male_thief",
+          "text": "니가 뭐데? 무슨 상관이야?"
+        },
+        {
+          "portraitKey": "player",
+          "text": "도둑질 하시면 안 되죠. 다시 놓으세요."
+        }
+      ],
+      "nextId": 10013,
+      "title": "가서 말림"
+    },
+    "10013": {
+      "$type": "DialogueNode",
+      "id": 10013,
+      "texts": [
+        {
+          "portraitKey": "male_thief",
+          "text": "이 새기가? 너 지금 나 도둑년 취급하는 거야?"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "남자가 다가오더니 갑자기 내 멱살을 잡는다."
+        },
+        {
+          "portraitKey": "player",
+          "text": "엇!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "본능적으로 손을 올려 남자의 손목을 잡는다."
+        },
+        {
+          "portraitKey": "male_thief",
+          "text": "이 씨발, 놓지 못해?!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "둘이 멱살을 잡고 다툼다. 주변 사람들의 시선이 모여든다."
+        }
+      ],
+      "nextId": 10014,
+      "title": "멱살 잡힘"
+    },
+    "10014": {
+      "$type": "DialogueNode",
+      "id": 10014,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "\"저기 싸우네!\" \"무슨 일이야?\" \"누가 직원 불러야 되는 거 아니야?\""
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "사람들이 웅성거리며 모여든다. 몇명은 핸드폰을 꺼내 찍기 시작한다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "남자가 내 손을 바리친다. 여자가 남자의 팔을 잡아당긴다."
+        },
+        {
+          "portraitKey": "female_thief",
+          "text": "오빠, 가자! 빨리!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "두 사람이 서로 눈빛을 교환한다."
+        }
+      ],
+      "nextId": 10015,
+      "title": "몸싸움 발생"
+    },
+    "10015": {
+      "$type": "SetVariableNode",
+      "id": 10015,
+      "varName": "session.condition",
+      "op": "add",
+      "value": "-4",
+      "nextId": 10016,
+      "title": "컨디션 -4"
+    },
+    "10016": {
+      "$type": "DialogueNode",
+      "id": 10016,
+      "texts": [
+        {
+          "portraitKey": "male_thief",
+          "text": "이 씨발년아! 니가 무슨 영웅이라고! 개짓거리나 하고 다니네!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "남자가 욕설을 퍼붓는다. 여자를 데리고 마트 출구로 달려간다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "주머니에는 훔친 물건들이 그대로다. 마트 직원들은 상황 파악도 못 하고 멍하니 서 있다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "사람들이 수근대며 나를 본다."
+        }
+      ],
+      "nextId": 10017,
+      "title": "욕설과 도망"
+    },
+    "10017": {
+      "$type": "DialogueNode",
+      "id": 10017,
+      "texts": [
+        {
+          "portraitKey": "player",
+          "text": "...이게 왜 날베락이야."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "멱살을 만진 부분이 쓰라린다. 손목도 아프다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "선의를 베풀었더니 몸싸움을 하게 되다니. 정말 진짜가 나다."
+        },
+        {
+          "portraitKey": "player",
+          "text": "하... 이럴 거면 그냥 모르는 척했어야 했는데."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "한숨을 쉬다. 카트를 밀고 계산대로 향한다."
+        }
+      ],
+      "nextId": 10018,
+      "title": "날벼락 독백"
+    },
+    "10018": {
+      "$type": "DialogueNode",
+      "id": 10018,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -262,39 +499,39 @@
           "text": "알았지? 늦으면 죽는다."
         }
       ],
-      "nextId": 10010,
+      "nextId": 10019,
       "title": "팀장 전화 - 막걸리 요구"
     },
-    "10010": {
+    "10019": {
       "$type": "MultipleChoiceNode",
-      "id": 10010,
+      "id": 10019,
       "questionText": "",
       "choices": [
         {
           "text": "막걸리를 산다",
           "conditions": [],
-          "nextId": 10011
+          "nextId": 10020
         },
         {
           "text": "막걸리는 안 사간다",
           "conditions": [],
-          "nextId": 10077
+          "nextId": 10022
         }
       ],
       "title": "선택: 막걸리 구매 여부"
     },
-    "10011": {
+    "10020": {
       "$type": "SetVariableNode",
-      "id": 10011,
+      "id": 10020,
       "varName": "session.condition",
       "op": "add",
       "value": "-3",
-      "nextId": 10012,
+      "nextId": 10021,
       "title": "컨디션 -3"
     },
-    "10012": {
+    "10021": {
       "$type": "DialogueNode",
-      "id": 10012,
+      "id": 10021,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -321,12 +558,49 @@
           "text": "짐을 차에 싣는다. 트럭크가 가득 차 버렸다."
         }
       ],
-      "nextId": 10013,
+      "nextId": 10024,
       "title": "막걸리 구매"
     },
-    "10013": {
+    "10022": {
+      "$type": "SetVariableNode",
+      "id": 10022,
+      "varName": "session.no_makgeolli",
+      "op": "set",
+      "value": "true",
+      "nextId": 10023,
+      "title": "변수: 막걸리 거부"
+    },
+    "10023": {
       "$type": "DialogueNode",
-      "id": 10013,
+      "id": 10023,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "전화를 끊는다."
+        },
+        {
+          "portraitKey": "player",
+          "text": "...막걸리는 안 사."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "술까지 들고 올라가라고? 무슨 짜꾼 짐꾼도 아니고."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "계산대에서 법인카드로 계산한다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "짐을 차에 싣는다. 생수와 라면만으로도 트럭크가 거의 차 버렸다."
+        }
+      ],
+      "nextId": 10024,
+      "title": "막걸리 거부"
+    },
+    "10024": {
+      "$type": "DialogueNode",
+      "id": 10024,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -345,66 +619,66 @@
           "text": "지금 한 알 먹으면 좀 나아질까?"
         }
       ],
-      "nextId": 10014,
+      "nextId": 10025,
       "title": "마트 나오며 두통"
     },
-    "10014": {
+    "10025": {
       "$type": "MultipleChoiceNode",
-      "id": 10014,
+      "id": 10025,
       "questionText": "",
       "choices": [
         {
           "text": "진통제를 먹는다",
           "conditions": [],
-          "nextId": 10015
+          "nextId": 10026
         },
         {
           "text": "참는다",
           "conditions": [],
-          "nextId": 10075
+          "nextId": 10031
         }
       ],
       "title": "선택: 진통제 1"
     },
-    "10015": {
+    "10026": {
       "$type": "SetVariableNode",
-      "id": 10015,
+      "id": 10026,
       "varName": "session.medicine_count",
       "op": "add",
       "value": "-1",
-      "nextId": 10016,
+      "nextId": 10027,
       "title": "소지한 진통제 -1"
     },
-    "10016": {
+    "10027": {
       "$type": "SetVariableNode",
-      "id": 10016,
+      "id": 10027,
       "varName": "session.medicine_taken",
       "op": "add",
       "value": "1",
-      "nextId": 10017,
+      "nextId": 10028,
       "title": "토요일 복용 진통제 +1"
     },
-    "10017": {
-      "id": 10017,
+    "10028": {
+      "id": 10028,
       "$type": "SetVariableNode",
       "varName": "session.medicine_weekly_total",
       "op": "set",
       "value": "",
-      "nextId": 10018,
+      "nextId": 10029,
       "title": "일주일 누적 복용 진통제 +1"
     },
-    "10018": {
+    "10029": {
       "$type": "SetVariableNode",
-      "id": 10018,
+      "id": 10029,
       "varName": "session.condition",
       "op": "add",
       "value": 10,
-      "nextId": 10019,
+      "nextId": 10030,
       "title": "컨디션 +10 (약 복용)"
     },
-    "10019": {
+    "10030": {
       "$type": "DialogueNode",
-      "id": 10019,
+      "id": 10030,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -415,12 +689,36 @@
           "text": "조금 나아지는 것 같다."
         }
       ],
-      "nextId": 10020,
+      "nextId": 10033,
       "title": "진통제 복용"
     },
-    "10020": {
+    "10031": {
+      "$type": "SetVariableNode",
+      "id": 10031,
+      "varName": "session.condition",
+      "op": "add",
+      "value": "-1",
+      "nextId": 10032
+    },
+    "10032": {
       "$type": "DialogueNode",
-      "id": 10020,
+      "id": 10032,
+      "texts": [
+        {
+          "portraitKey": "player",
+          "text": "...참자. 아직 버틸 만하다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "약에 의존하면 나중엔 더 힘들어진다."
+        }
+      ],
+      "nextId": 10033,
+      "title": "진통제 거부"
+    },
+    "10033": {
+      "$type": "DialogueNode",
+      "id": 10033,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -451,12 +749,12 @@
           "text": "생수 12kg, 라면 한 상자. 무거워 죽겠다."
         }
       ],
-      "nextId": 10021,
+      "nextId": 10034,
       "title": "북한산 입구 도착"
     },
-    "10021": {
+    "10034": {
       "$type": "DialogueNode",
-      "id": 10021,
+      "id": 10034,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -495,12 +793,12 @@
           "text": "다들 미안해하면서도 고마워한다. 그래, 이런 말이라도 들으면 낫지."
         }
       ],
-      "nextId": 10022,
+      "nextId": 10035,
       "title": "동료들과 짐 나누기"
     },
-    "10022": {
+    "10035": {
       "$type": "DialogueNode",
-      "id": 10022,
+      "id": 10035,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -531,12 +829,12 @@
           "text": "팀장이 돌아서려 한다."
         }
       ],
-      "nextId": 10023,
+      "nextId": 10036,
       "title": "팀장의 핀잔"
     },
-    "10023": {
+    "10036": {
       "$type": "IfNode",
-      "id": 10023,
+      "id": 10036,
       "conditions": [
         {
           "varName": "session.no_makgeolli",
@@ -544,13 +842,13 @@
           "value": "true"
         }
       ],
-      "trueNextId": 10024,
-      "falseNextId": 10073,
+      "trueNextId": 10037,
+      "falseNextId": 10086,
       "title": "조건: 막걸리 체크"
     },
-    "10024": {
+    "10037": {
       "$type": "DialogueNode",
-      "id": 10024,
+      "id": 10037,
       "texts": [
         {
           "portraitKey": "team_chief",
@@ -597,21 +895,21 @@
           "text": "오늘 등산 끝나고 보자. 너 진짜 각오해."
         }
       ],
-      "nextId": 10025,
+      "nextId": 10038,
       "title": "막걸리 안 샀을 때 팀장 화냄"
     },
-    "10025": {
+    "10038": {
       "$type": "SetVariableNode",
-      "id": 10025,
+      "id": 10038,
       "varName": "session.condition",
       "op": "add",
       "value": "-1",
-      "nextId": 10026,
+      "nextId": 10039,
       "title": "컨디션 -1 (막걸리 없음)"
     },
-    "10026": {
+    "10039": {
       "$type": "DialogueNode",
-      "id": 10026,
+      "id": 10039,
       "texts": [
         {
           "portraitKey": "player",
@@ -654,12 +952,12 @@
           "text": "팀장이 돌아서 실장들 쪽으로 간다."
         }
       ],
-      "nextId": 10027,
+      "nextId": 10040,
       "title": "팀장과 대화"
     },
-    "10027": {
+    "10040": {
       "$type": "DialogueNode",
-      "id": 10027,
+      "id": 10040,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -702,21 +1000,21 @@
           "text": "짐을 멘다. 무겠다. 진짜 무겠다."
         }
       ],
-      "nextId": 10028,
+      "nextId": 10041,
       "title": "임원들 짐 챙기기"
     },
-    "10028": {
+    "10041": {
       "$type": "SetVariableNode",
-      "id": 10028,
+      "id": 10041,
       "varName": "session.condition",
       "op": "add",
       "value": "-5",
-      "nextId": 10029,
+      "nextId": 10042,
       "title": "컨디션 -5"
     },
-    "10029": {
+    "10042": {
       "$type": "DialogueNode",
-      "id": 10029,
+      "id": 10042,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -747,12 +1045,12 @@
           "text": "이를 악무는다. 참아야 한다."
         }
       ],
-      "nextId": 10030,
+      "nextId": 10043,
       "title": "등산 시작"
     },
-    "10030": {
+    "10043": {
       "$type": "DialogueNode",
-      "id": 10030,
+      "id": 10043,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -799,12 +1097,12 @@
           "text": "무거운 가방에 외투까지. 짐꾼이 따로 없다."
         }
       ],
-      "nextId": 10031,
+      "nextId": 10044,
       "title": "팀장 수발"
     },
-    "10031": {
+    "10044": {
       "$type": "DialogueNode",
-      "id": 10031,
+      "id": 10044,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -835,30 +1133,216 @@
           "text": "팀장이 앞서 간다. 할아버지는 여전히 혼자 앉아 있다."
         }
       ],
-      "nextId": 10032,
+      "nextId": 10045,
       "title": "할아버지 발견"
     },
-    "10032": {
+    "10045": {
       "$type": "MultipleChoiceNode",
-      "id": 10032,
+      "id": 10045,
       "questionText": "",
       "choices": [
         {
           "text": "그냥 올라간다",
           "conditions": [],
-          "nextId": 10033
+          "nextId": 10052
         },
         {
           "text": "할아버지에게 다가간다",
           "conditions": [],
-          "nextId": 10048
+          "nextId": 10046
         }
       ],
       "title": "선택: 할아버지 대응"
     },
-    "10033": {
+    "10046": {
       "$type": "DialogueNode",
-      "id": 10033,
+      "id": 10046,
+      "texts": [
+        {
+          "portraitKey": "player",
+          "text": "저기... 괜찮으세요?"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "할아버지에게 다가간다."
+        },
+        {
+          "portraitKey": "old_man",
+          "text": "어?"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "할아버지가 고개를 든다. 한참 주름진 얼굴에 고통이 가득하다."
+        },
+        {
+          "portraitKey": "player",
+          "text": "발목을 다치신 것 같은데, 도와드릴까요?"
+        },
+        {
+          "portraitKey": "old_man",
+          "text": "뭐?!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "할아버지가 갑자기 버럭 소리를 지른다."
+        }
+      ],
+      "nextId": 10047,
+      "title": "할아버지에게 다가감"
+    },
+    "10047": {
+      "$type": "DialogueNode",
+      "id": 10047,
+      "texts": [
+        {
+          "portraitKey": "old_man",
+          "text": "나는 괜찮아! 신경 꺼!"
+        },
+        {
+          "portraitKey": "player",
+          "text": "하지만..."
+        },
+        {
+          "portraitKey": "old_man",
+          "text": "잠깔기나 하라고! 나한테 그런 거 하지 말라고!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "할아버지가 발락 일어나 절뚡거리며 산을 내려가기 시작한다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "그 모습이 불안하다. 분명 피해를 당한 사람이 있을 테데..."
+        },
+        {
+          "portraitKey": "player",
+          "text": "...도와주려고 한 건데."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "기분이 나빠다. 하지만 한편으론 걱정도 된다."
+        }
+      ],
+      "nextId": 10048,
+      "title": "할아버지 버럭"
+    },
+    "10048": {
+      "$type": "DialogueNode",
+      "id": 10048,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "멍하니 서서 할아버지의 뒷모습을 바라본다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "그때, 팀장이 다가와 내 어깨를 톡 친다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "저 호구새기."
+        },
+        {
+          "portraitKey": "player",
+          "text": "...?"
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "퉤퉷!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장이 땅바닥에 침을 뱉고 다시 올라가기 시작한다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "그런 거 신경쓰다가 너만 손해야. 빨리 와."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "나는 여전히 할아버지가 내려가는 방향을 바라본다."
+        }
+      ],
+      "nextId": 10049,
+      "title": "팀장 반응"
+    },
+    "10049": {
+      "$type": "MultipleChoiceNode",
+      "id": 10049,
+      "questionText": "",
+      "choices": [
+        {
+          "text": "팀장을 따라 올라간다",
+          "conditions": [],
+          "nextId": 10050
+        },
+        {
+          "text": "할아버지를 따라 내려간다",
+          "conditions": [],
+          "nextId": 10067
+        }
+      ],
+      "title": "선택: 팀장 vs 할아버지"
+    },
+    "10050": {
+      "$type": "DialogueNode",
+      "id": 10050,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "팀장을 따라 올라간다."
+        },
+        {
+          "portraitKey": "player",
+          "text": "정정하신 것 같으니... 잘 가셨겠지."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장이 나를 돌아본다. 비웃음이 나온다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "너 진짜 멍청한 호구다, 그치?"
+        },
+        {
+          "portraitKey": "player",
+          "text": "네?"
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "저런 놀래가지고 도와주려고? 웃기고 있네. 세상에 공짜는 없어."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "도와주려는 척하다가 뒤통수 맞는 게 세상 살이야. 너도 회사 다니면 좀 배워."
+        },
+        {
+          "portraitKey": "player",
+          "text": "...네."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "가슴이 답답하다. 하지만 할아버지는 분명 잘 내려가셨을 거다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "그렇게 말하며 스스로를 달랜다."
+        }
+      ],
+      "nextId": 10051,
+      "title": "팀장 욕먹음"
+    },
+    "10051": {
+      "$type": "SetVariableNode",
+      "id": 10051,
+      "varName": "session.condition",
+      "op": "add",
+      "value": "-3",
+      "nextId": 10052
+    },
+    "10052": {
+      "$type": "DialogueNode",
+      "id": 10052,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -885,21 +1369,21 @@
           "text": "그렇게 3시간이 지났다."
         }
       ],
-      "nextId": 10034,
+      "nextId": 10053,
       "title": "등산 중"
     },
-    "10034": {
+    "10053": {
       "$type": "SetVariableNode",
-      "id": 10034,
+      "id": 10053,
       "varName": "session.condition",
       "op": "add",
       "value": "-5",
-      "nextId": 10035,
+      "nextId": 10054,
       "title": "컨디션 -5"
     },
-    "10035": {
+    "10054": {
       "$type": "DialogueNode",
-      "id": 10035,
+      "id": 10054,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -934,12 +1418,12 @@
           "text": "나는 옆에서 가쁘게 숨을 고른다. 아무도 날 신경 쓰지 않는다."
         }
       ],
-      "nextId": 10036,
+      "nextId": 10055,
       "title": "정상 도착"
     },
-    "10036": {
+    "10055": {
       "$type": "IfNode",
-      "id": 10036,
+      "id": 10055,
       "conditions": [
         {
           "varName": "session.condition",
@@ -947,13 +1431,13 @@
           "value": "10"
         }
       ],
-      "trueNextId": 10037,
-      "falseNextId": 10046,
+      "trueNextId": 10056,
+      "falseNextId": 10065,
       "title": "조건: 컨디션 체크"
     },
-    "10037": {
+    "10056": {
       "$type": "MultipleChoiceNode",
-      "id": 10037,
+      "id": 10056,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1009,17 +1493,17 @@
       "choices": [
         {
           "text": "하자!",
-          "nextId": 10038
+          "nextId": 10057
         },
         {
           "text": "그냥 비위나 맞추자..",
-          "nextId": 10041
+          "nextId": 10060
         }
       ]
     },
-    "10038": {
+    "10057": {
       "$type": "DialogueNode",
-      "id": 10038,
+      "id": 10057,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1030,11 +1514,11 @@
           "text": "나는 팀장을 향해 손을 뻗었다."
         }
       ],
-      "nextId": 10039
+      "nextId": 10058
     },
-    "10039": {
+    "10058": {
       "$type": "DialogueNode",
-      "id": 10039,
+      "id": 10058,
       "texts": [
         {
           "portraitKey": "team_chief",
@@ -1053,17 +1537,17 @@
           "text": "내 몸이 육중한 팀장의 무게에 딸려간다.. 그래, 차라리 이게 나을지도.."
         }
       ],
-      "nextId": 10040
+      "nextId": 10059
     },
-    "10040": {
+    "10059": {
       "$type": "EndNode",
-      "id": 10040,
+      "id": 10059,
       "endingType": "bad",
       "title": "엔딩 - 하자"
     },
-    "10041": {
+    "10060": {
       "$type": "DialogueNode",
-      "id": 10041,
+      "id": 10060,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1082,11 +1566,11 @@
           "text": "제가 사진 찍어드릴게요. 저기 경치 좋은 곳에서요."
         }
       ],
-      "nextId": 10042
+      "nextId": 10061
     },
-    "10042": {
+    "10061": {
       "$type": "DialogueNode",
-      "id": 10042,
+      "id": 10061,
       "texts": [
         {
           "portraitKey": "team_chief",
@@ -1101,19 +1585,19 @@
           "text": "나는 휴대폰으로 사진을 몇 장 찍어주었다."
         }
       ],
-      "nextId": 10043
+      "nextId": 10062
     },
-    "10043": {
+    "10062": {
       "$type": "SetVariableNode",
-      "id": 10043,
+      "id": 10062,
       "varName": "session.condition",
       "op": "add",
       "value": "-5",
-      "nextId": 10044
+      "nextId": 10063
     },
-    "10044": {
+    "10063": {
       "$type": "DialogueNode",
-      "id": 10044,
+      "id": 10063,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1128,18 +1612,18 @@
           "text": "오늘도 하루를 무사히 마쳤다."
         }
       ],
-      "nextId": 10045
+      "nextId": 10064
     },
-    "10045": {
+    "10064": {
       "$type": "EndNode",
-      "id": 10045,
+      "id": 10064,
       "endingKey": "normal",
       "title": "피곤했던 등산 엔딩",
       "endingType": "continue"
     },
-    "10046": {
+    "10065": {
       "$type": "DialogueNode",
-      "id": 10046,
+      "id": 10065,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1166,205 +1650,19 @@
           "text": "이 정도면 버틸 만하다. 아직은."
         }
       ],
-      "nextId": 10047,
+      "nextId": 10066,
       "title": "평화로운 정상"
     },
-    "10047": {
+    "10066": {
       "$type": "EndNode",
-      "id": 10047,
+      "id": 10066,
       "nextChapterId": 107,
       "endingType": "continue",
       "title": "엔딩 - 정상"
     },
-    "10048": {
+    "10067": {
       "$type": "DialogueNode",
-      "id": 10048,
-      "texts": [
-        {
-          "portraitKey": "player",
-          "text": "저기... 괜찮으세요?"
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "할아버지에게 다가간다."
-        },
-        {
-          "portraitKey": "old_man",
-          "text": "어?"
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "할아버지가 고개를 든다. 한참 주름진 얼굴에 고통이 가득하다."
-        },
-        {
-          "portraitKey": "player",
-          "text": "발목을 다치신 것 같은데, 도와드릴까요?"
-        },
-        {
-          "portraitKey": "old_man",
-          "text": "뭐?!"
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "할아버지가 갑자기 버럭 소리를 지른다."
-        }
-      ],
-      "nextId": 10049,
-      "title": "할아버지에게 다가감"
-    },
-    "10049": {
-      "$type": "DialogueNode",
-      "id": 10049,
-      "texts": [
-        {
-          "portraitKey": "old_man",
-          "text": "나는 괜찮아! 신경 꺼!"
-        },
-        {
-          "portraitKey": "player",
-          "text": "하지만..."
-        },
-        {
-          "portraitKey": "old_man",
-          "text": "잠깔기나 하라고! 나한테 그런 거 하지 말라고!"
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "할아버지가 발락 일어나 절뚡거리며 산을 내려가기 시작한다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "그 모습이 불안하다. 분명 피해를 당한 사람이 있을 테데..."
-        },
-        {
-          "portraitKey": "player",
-          "text": "...도와주려고 한 건데."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "기분이 나빠다. 하지만 한편으론 걱정도 된다."
-        }
-      ],
-      "nextId": 10050,
-      "title": "할아버지 버럭"
-    },
-    "10050": {
-      "$type": "DialogueNode",
-      "id": 10050,
-      "texts": [
-        {
-          "portraitKey": "narrator",
-          "text": "멍하니 서서 할아버지의 뒷모습을 바라본다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "그때, 팀장이 다가와 내 어깨를 톡 친다."
-        },
-        {
-          "portraitKey": "team_chief",
-          "text": "저 호구새기."
-        },
-        {
-          "portraitKey": "player",
-          "text": "...?"
-        },
-        {
-          "portraitKey": "team_chief",
-          "text": "퉤퉷!"
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "팀장이 땅바닥에 침을 뱉고 다시 올라가기 시작한다."
-        },
-        {
-          "portraitKey": "team_chief",
-          "text": "그런 거 신경쓰다가 너만 손해야. 빨리 와."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "나는 여전히 할아버지가 내려가는 방향을 바라본다."
-        }
-      ],
-      "nextId": 10051,
-      "title": "팀장 반응"
-    },
-    "10051": {
-      "$type": "MultipleChoiceNode",
-      "id": 10051,
-      "questionText": "",
-      "choices": [
-        {
-          "text": "팀장을 따라 올라간다",
-          "conditions": [],
-          "nextId": 10052
-        },
-        {
-          "text": "할아버지를 따라 내려간다",
-          "conditions": [],
-          "nextId": 10054
-        }
-      ],
-      "title": "선택: 팀장 vs 할아버지"
-    },
-    "10052": {
-      "$type": "DialogueNode",
-      "id": 10052,
-      "texts": [
-        {
-          "portraitKey": "narrator",
-          "text": "팀장을 따라 올라간다."
-        },
-        {
-          "portraitKey": "player",
-          "text": "정정하신 것 같으니... 잘 가셨겠지."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "팀장이 나를 돌아본다. 비웃음이 나온다."
-        },
-        {
-          "portraitKey": "team_chief",
-          "text": "너 진짜 멍청한 호구다, 그치?"
-        },
-        {
-          "portraitKey": "player",
-          "text": "네?"
-        },
-        {
-          "portraitKey": "team_chief",
-          "text": "저런 놀래가지고 도와주려고? 웃기고 있네. 세상에 공짜는 없어."
-        },
-        {
-          "portraitKey": "team_chief",
-          "text": "도와주려는 척하다가 뒤통수 맞는 게 세상 살이야. 너도 회사 다니면 좀 배워."
-        },
-        {
-          "portraitKey": "player",
-          "text": "...네."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "가슴이 답답하다. 하지만 할아버지는 분명 잘 내려가셨을 거다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "그렇게 말하며 스스로를 달랜다."
-        }
-      ],
-      "nextId": 10053,
-      "title": "팀장 욕먹음"
-    },
-    "10053": {
-      "$type": "SetVariableNode",
-      "id": 10053,
-      "varName": "session.condition",
-      "op": "add",
-      "value": "-3",
-      "nextId": 10033
-    },
-    "10054": {
-      "$type": "DialogueNode",
-      "id": 10054,
+      "id": 10067,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1387,66 +1685,90 @@
           "text": "가방에서 진통제가 만져진다."
         }
       ],
-      "nextId": 10055,
+      "nextId": 10068,
       "title": "스트레스성 두통"
     },
-    "10055": {
+    "10068": {
       "$type": "MultipleChoiceNode",
-      "id": 10055,
+      "id": 10068,
       "questionText": "",
       "choices": [
         {
           "text": "진통제를 먹는다",
           "conditions": [],
-          "nextId": 10056
+          "nextId": 10069
         },
         {
           "text": "참는다",
           "conditions": [],
-          "nextId": 10071
+          "nextId": 10073
         }
       ],
       "title": "선택: 진통제 2"
     },
-    "10056": {
+    "10069": {
       "$type": "SetVariableNode",
-      "id": 10056,
+      "id": 10069,
       "varName": "session.medicine_count",
       "op": "add",
       "value": "-1",
-      "nextId": 10057,
+      "nextId": 10070,
       "title": "소지한 진통제 -1"
     },
-    "10057": {
+    "10070": {
       "$type": "SetVariableNode",
-      "id": 10057,
+      "id": 10070,
       "varName": "session.medicine_saturday",
       "op": "add",
       "value": "1",
-      "nextId": 10058,
+      "nextId": 10071,
       "title": "토요일 복용 진통제 +1"
     },
-    "10058": {
-      "id": 10058,
+    "10071": {
+      "id": 10071,
       "$type": "SetVariableNode",
       "varName": "session.medicine_weekly_total",
       "op": "set",
       "value": 1,
-      "nextId": 10059,
+      "nextId": 10072,
       "title": "일주일 누적 복용 진통제"
     },
-    "10059": {
+    "10072": {
       "$type": "SetVariableNode",
-      "id": 10059,
+      "id": 10072,
       "varName": "session.condition",
       "op": "add",
       "value": 10,
-      "nextId": 10060,
+      "nextId": 10075,
       "title": "컨디션 +10 (약 복용)"
     },
-    "10060": {
+    "10073": {
+      "$type": "SetVariableNode",
+      "id": 10073,
+      "varName": "session.condition",
+      "op": "add",
+      "value": "-1",
+      "nextId": 10074
+    },
+    "10074": {
       "$type": "DialogueNode",
-      "id": 10060,
+      "id": 10074,
+      "texts": [
+        {
+          "portraitKey": "player",
+          "text": "참자. 할아버지가 더 급하다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "머리가 아프지만 참을 수 있다."
+        }
+      ],
+      "nextId": 10075,
+      "title": "진통제 거부 2"
+    },
+    "10075": {
+      "$type": "DialogueNode",
+      "id": 10075,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1457,12 +1779,12 @@
           "text": "조금 나아지는 것 같다. 이제 할아버지를 찾아야지."
         }
       ],
-      "nextId": 10061,
+      "nextId": 10076,
       "title": "진통제 복용 2"
     },
-    "10061": {
+    "10076": {
       "$type": "DialogueNode",
-      "id": 10061,
+      "id": 10076,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1485,12 +1807,12 @@
           "text": "다시 천천히 올라가며 주변을 살펴다."
         }
       ],
-      "nextId": 10062,
+      "nextId": 10077,
       "title": "할아버지 추적"
     },
-    "10062": {
+    "10077": {
       "$type": "DialogueNode",
-      "id": 10062,
+      "id": 10077,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1513,12 +1835,12 @@
           "text": "급히 내려오다가 비틀거리며 길 아닌 곳으로 굴러 떨어진 듯하다."
         }
       ],
-      "nextId": 10063,
+      "nextId": 10078,
       "title": "신음소리 발견"
     },
-    "10063": {
+    "10078": {
       "$type": "DialogueNode",
-      "id": 10063,
+      "id": 10078,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1541,12 +1863,12 @@
           "text": "바위에 머리를 부딪혀서 피가 흐르고 있다. 정신을 잃고 신음소리만 흘린다."
         }
       ],
-      "nextId": 10064,
+      "nextId": 10079,
       "title": "119 전화, 발견"
     },
-    "10064": {
+    "10079": {
       "$type": "DialogueNode",
-      "id": 10064,
+      "id": 10079,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1573,12 +1895,12 @@
           "text": "그렇게 한참을 기다린다. 119 구조대가 도착한다."
         }
       ],
-      "nextId": 10065,
+      "nextId": 10080,
       "title": "응급처치"
     },
-    "10065": {
+    "10080": {
       "$type": "DialogueNode",
-      "id": 10065,
+      "id": 10080,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1601,20 +1923,20 @@
           "text": "가슴이 떨린다. 올바른 선택이었다는 확신이 든다."
         }
       ],
-      "nextId": 10066,
+      "nextId": 10081,
       "title": "119와 하산"
     },
-    "10066": {
+    "10081": {
       "$type": "SetVariableNode",
-      "id": 10066,
+      "id": 10081,
       "varName": "session.condition",
       "op": "add",
       "value": "-10",
-      "nextId": 10067
+      "nextId": 10082
     },
-    "10067": {
+    "10082": {
       "$type": "DialogueNode",
-      "id": 10067,
+      "id": 10082,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1637,12 +1959,12 @@
           "text": "올라가는 길에 내려오는 동료들이 보인다."
         }
       ],
-      "nextId": 10068,
+      "nextId": 10083,
       "title": "팀장 부재중 전화"
     },
-    "10068": {
+    "10083": {
       "$type": "DialogueNode",
-      "id": 10068,
+      "id": 10083,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1661,12 +1983,12 @@
           "text": "팀장이 내게 다가오더니 내 손에 들린 구겨진 외투를 본다."
         }
       ],
-      "nextId": 10069,
+      "nextId": 10084,
       "title": "팀장과 임원진 만남"
     },
-    "10069": {
+    "10084": {
       "$type": "DialogueNode",
-      "id": 10069,
+      "id": 10084,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1701,43 +2023,19 @@
           "text": "팀장이 길길이 날뚴다."
         }
       ],
-      "nextId": 10070,
+      "nextId": 10085,
       "title": "팀장 폭발"
     },
-    "10070": {
+    "10085": {
       "$type": "EndNode",
-      "id": 10070,
+      "id": 10085,
       "nextChapterId": 107,
       "endingType": "continue",
       "title": "할아버지를 구했지만.."
     },
-    "10071": {
-      "$type": "SetVariableNode",
-      "id": 10071,
-      "varName": "session.condition",
-      "op": "add",
-      "value": "-1",
-      "nextId": 10072
-    },
-    "10072": {
+    "10086": {
       "$type": "DialogueNode",
-      "id": 10072,
-      "texts": [
-        {
-          "portraitKey": "player",
-          "text": "참자. 할아버지가 더 급하다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "머리가 아프지만 참을 수 있다."
-        }
-      ],
-      "nextId": 10060,
-      "title": "진통제 거부 2"
-    },
-    "10073": {
-      "$type": "DialogueNode",
-      "id": 10073,
+      "id": 10086,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1764,315 +2062,17 @@
           "text": "하지만 막걸리 4병까지 더해진 무게가 어깨를 짓누른다."
         }
       ],
-      "nextId": 10074,
+      "nextId": 10087,
       "title": "막걸리 샀을 때 팀장 만족"
     },
-    "10074": {
+    "10087": {
       "$type": "SetVariableNode",
-      "id": 10074,
+      "id": 10087,
       "varName": "session.condition",
       "op": "add",
       "value": "-3",
-      "nextId": 10026,
+      "nextId": 10039,
       "title": "컨디션 -3 (막걸리 무게)"
-    },
-    "10075": {
-      "$type": "SetVariableNode",
-      "id": 10075,
-      "varName": "session.condition",
-      "op": "add",
-      "value": "-1",
-      "nextId": 10076
-    },
-    "10076": {
-      "$type": "DialogueNode",
-      "id": 10076,
-      "texts": [
-        {
-          "portraitKey": "player",
-          "text": "...참자. 아직 버틸 만하다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "약에 의존하면 나중엔 더 힘들어진다."
-        }
-      ],
-      "nextId": 10020,
-      "title": "진통제 거부"
-    },
-    "10077": {
-      "$type": "SetVariableNode",
-      "id": 10077,
-      "varName": "session.no_makgeolli",
-      "op": "set",
-      "value": "true",
-      "nextId": 10078,
-      "title": "변수: 막걸리 거부"
-    },
-    "10078": {
-      "$type": "DialogueNode",
-      "id": 10078,
-      "texts": [
-        {
-          "portraitKey": "narrator",
-          "text": "전화를 끊는다."
-        },
-        {
-          "portraitKey": "player",
-          "text": "...막걸리는 안 사."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "술까지 들고 올라가라고? 무슨 짜꾼 짐꾼도 아니고."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "계산대에서 법인카드로 계산한다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "짐을 차에 싣는다. 생수와 라면만으로도 트럭크가 거의 차 버렸다."
-        }
-      ],
-      "nextId": 10013,
-      "title": "막걸리 거부"
-    },
-    "10079": {
-      "$type": "DialogueNode",
-      "id": 10079,
-      "texts": [
-        {
-          "portraitKey": "player",
-          "text": "저기요! 지금 도둑질 하는 사람 있어요!"
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "큰 목소리가 마트에 울려 퍼진다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "주변 사람들이 일제히 돌아본다. 커플도 놀라서 동작을 멈춘다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "\"어디요?\" \"무슨 일이에요?\" 사람들이 웅성거리기 시작한다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "마트 직원 몇명이 서둔러 달려온다."
-        }
-      ],
-      "nextId": 10080,
-      "title": "소리침"
-    },
-    "10080": {
-      "$type": "DialogueNode",
-      "id": 10080,
-      "texts": [
-        {
-          "portraitKey": "male_thief",
-          "text": "이 새기가 뭘 헛소리야!"
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "남자가 날 째려보며 욕설을 퍼붓는다."
-        },
-        {
-          "portraitKey": "female_thief",
-          "text": "오빠, 그냥 가자! 빨리!"
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "여자가 남자의 팔을 잡아당긴다. 두 사람이 출구를 향해 달려간다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "마트 직원들이 뒤를 쫓지만 이미 높게 달아나 버렸다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "사람들이 나를 보며 수근대고, 마트 직원이 다가와 감사하다고 말한다."
-        }
-      ],
-      "nextId": 10081,
-      "title": "커플 도망"
-    },
-    "10081": {
-      "$type": "DialogueNode",
-      "id": 10081,
-      "texts": [
-        {
-          "portraitKey": "player",
-          "text": "...역시 아직은 시선의 힘이 강하구나."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "사람들 앞에서는 부끄럽게 도망쳤다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "몸싸움도 없이 평화롭게 해결되었다. 다행이다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "카트를 밀고 계산대로 향한다."
-        }
-      ],
-      "nextId": 10009,
-      "title": "시선의 힘 독백"
-    },
-    "10082": {
-      "$type": "DialogueNode",
-      "id": 10082,
-      "texts": [
-        {
-          "portraitKey": "player",
-          "text": "저기요."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "발걸음을 옮긴다. 커플에게 다가간다."
-        },
-        {
-          "portraitKey": "player",
-          "text": "지금 뭐 하시는 거예요?"
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "남자가 놀라서 돌아본다. 여자도 당황한 표정이다."
-        },
-        {
-          "portraitKey": "male_thief",
-          "text": "니가 뭐데? 무슨 상관이야?"
-        },
-        {
-          "portraitKey": "player",
-          "text": "도둑질 하시면 안 되죠. 다시 놓으세요."
-        }
-      ],
-      "nextId": 10083,
-      "title": "가서 말림"
-    },
-    "10083": {
-      "$type": "DialogueNode",
-      "id": 10083,
-      "texts": [
-        {
-          "portraitKey": "male_thief",
-          "text": "이 새기가? 너 지금 나 도둑년 취급하는 거야?"
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "남자가 다가오더니 갑자기 내 멱살을 잡는다."
-        },
-        {
-          "portraitKey": "player",
-          "text": "엇!"
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "본능적으로 손을 올려 남자의 손목을 잡는다."
-        },
-        {
-          "portraitKey": "male_thief",
-          "text": "이 씨발, 놓지 못해?!"
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "둘이 멱살을 잡고 다툼다. 주변 사람들의 시선이 모여든다."
-        }
-      ],
-      "nextId": 10084,
-      "title": "멱살 잡힘"
-    },
-    "10084": {
-      "$type": "DialogueNode",
-      "id": 10084,
-      "texts": [
-        {
-          "portraitKey": "narrator",
-          "text": "\"저기 싸우네!\" \"무슨 일이야?\" \"누가 직원 불러야 되는 거 아니야?\""
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "사람들이 웅성거리며 모여든다. 몇명은 핸드폰을 꺼내 찍기 시작한다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "남자가 내 손을 바리친다. 여자가 남자의 팔을 잡아당긴다."
-        },
-        {
-          "portraitKey": "female_thief",
-          "text": "오빠, 가자! 빨리!"
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "두 사람이 서로 눈빛을 교환한다."
-        }
-      ],
-      "nextId": 10085,
-      "title": "몸싸움 발생"
-    },
-    "10085": {
-      "$type": "SetVariableNode",
-      "id": 10085,
-      "varName": "session.condition",
-      "op": "add",
-      "value": "-4",
-      "nextId": 10086,
-      "title": "컨디션 -4"
-    },
-    "10086": {
-      "$type": "DialogueNode",
-      "id": 10086,
-      "texts": [
-        {
-          "portraitKey": "male_thief",
-          "text": "이 씨발년아! 니가 무슨 영웅이라고! 개짓거리나 하고 다니네!"
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "남자가 욕설을 퍼붓는다. 여자를 데리고 마트 출구로 달려간다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "주머니에는 훔친 물건들이 그대로다. 마트 직원들은 상황 파악도 못 하고 멍하니 서 있다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "사람들이 수근대며 나를 본다."
-        }
-      ],
-      "nextId": 10087,
-      "title": "욕설과 도망"
-    },
-    "10087": {
-      "$type": "DialogueNode",
-      "id": 10087,
-      "texts": [
-        {
-          "portraitKey": "player",
-          "text": "...이게 왜 날베락이야."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "멱살을 만진 부분이 쓰라린다. 손목도 아프다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "선의를 베풀었더니 몸싸움을 하게 되다니. 정말 진짜가 나다."
-        },
-        {
-          "portraitKey": "player",
-          "text": "하... 이럴 거면 그냥 모르는 척했어야 했는데."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "한숨을 쉬다. 카트를 밀고 계산대로 향한다."
-        }
-      ],
-      "nextId": 10009,
-      "title": "날벼락 독백"
     }
   }
 }
