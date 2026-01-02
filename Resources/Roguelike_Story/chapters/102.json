@@ -63,16 +63,16 @@
       "varName": "session.medicine_count",
       "op": "add",
       "value": "-1",
-      "title": "약 -1"
+      "title": "소지한 진통제 -1"
     },
     "10005": {
       "$type": "SetVariableNode",
       "id": 10005,
-      "nextId": 10006,
-      "varName": "session.daily_medicine",
+      "nextId": 10203,
+      "varName": "session.medicine_tuesday",
       "op": "add",
       "value": "1",
-      "title": "일일 복용량 +1"
+      "title": "화요일 복용 진통제 +1"
     },
     "10006": {
       "$type": "DialogueNode",
@@ -1309,16 +1309,16 @@
       "varName": "session.medicine_count",
       "op": "add",
       "value": "-1",
-      "title": "약 -1"
+      "title": "소지한 진통제 -1"
     },
     "10185": {
       "$type": "SetVariableNode",
       "id": 10185,
-      "nextId": 10186,
-      "varName": "session.daily_medicine",
+      "nextId": 10202,
+      "varName": "session.medicine_tuesday",
       "op": "add",
       "value": "1",
-      "title": "일일 복용량 +1"
+      "title": "화요일 복용 진통제 +1"
     },
     "10186": {
       "$type": "DialogueNode",
@@ -1383,7 +1383,9 @@
     "10200": {
       "$type": "EndNode",
       "id": 10200,
-      "title": "화요일 끝"
+      "title": "화요일 끝",
+      "endingType": "continue",
+      "nextChapterId": 103
     },
     "10201": {
       "id": 10201,
@@ -1393,6 +1395,24 @@
       "value": 40,
       "nextId": 10001,
       "title": "컨디션 +40"
+    },
+    "10202": {
+      "id": 10202,
+      "$type": "SetVariableNode",
+      "varName": "session.medicine_weekly_total",
+      "op": "add",
+      "value": 1,
+      "nextId": 10186,
+      "title": "일주일 누적 복용 진통제 +1"
+    },
+    "10203": {
+      "id": 10203,
+      "$type": "SetVariableNode",
+      "varName": "session.medicine_weekly_total",
+      "op": "add",
+      "value": 1,
+      "nextId": 10006,
+      "title": "일주일 누적 복용 진통제 +1"
     }
   }
 }

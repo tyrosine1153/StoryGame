@@ -653,7 +653,6 @@
           "text": "정상 뒤편엔 낭떠러지가 있다."
         }
       ],
-      "nextId": 10024,
       "title": "팀장의 구박",
       "questionText": "어떻게 할까?",
       "choices": [
@@ -1644,7 +1643,8 @@
       "varName": "session.medicine_count",
       "op": "add",
       "value": "-1",
-      "nextId": 10076
+      "nextId": 10076,
+      "title": "소지한 진통제 -1"
     },
     "10060": {
       "$type": "SetVariableNode",
@@ -1653,7 +1653,7 @@
       "op": "add",
       "value": 10,
       "nextId": 10061,
-      "title": "컨디션 +10"
+      "title": "컨디션 +10 (약 복용)"
     },
     "10061": {
       "$type": "DialogueNode",
@@ -1747,15 +1747,17 @@
       "varName": "session.medicine_count",
       "op": "add",
       "value": "-1",
-      "nextId": 10077
+      "nextId": 10077,
+      "title": "소지한 진통제 -1"
     },
     "10067": {
       "$type": "SetVariableNode",
       "id": 10067,
       "varName": "session.condition",
       "op": "add",
-      "value": "3",
-      "nextId": 10068
+      "value": 10,
+      "nextId": 10068,
+      "title": "컨디션 +10 (약 복용)"
     },
     "10068": {
       "$type": "DialogueNode",
@@ -1919,17 +1921,17 @@
       "varName": "session.medicine_taken",
       "op": "add",
       "value": "1",
-      "nextId": 10060,
-      "title": "약 복용 횟수 +1 (첫 번째)"
+      "nextId": 10088,
+      "title": "토요일 복용 진통제 +1"
     },
     "10077": {
       "$type": "SetVariableNode",
       "id": 10077,
-      "varName": "session.medicine_taken",
+      "varName": "session.medicine_saturday",
       "op": "add",
       "value": "1",
-      "nextId": 10067,
-      "title": "약 복용 횟수 +1 (두 번째)"
+      "nextId": 10087,
+      "title": "토요일 복용 진통제 +1"
     },
     "10078": {
       "id": 10078,
@@ -2053,6 +2055,24 @@
       "endingKey": "normal",
       "title": "피곤했던 등산 엔딩",
       "endingType": "continue"
+    },
+    "10087": {
+      "id": 10087,
+      "$type": "SetVariableNode",
+      "varName": "session.medicine_weekly_total",
+      "op": "set",
+      "value": 1,
+      "nextId": 10067,
+      "title": "일주일 누적 복용 진통제"
+    },
+    "10088": {
+      "id": 10088,
+      "$type": "SetVariableNode",
+      "varName": "session.medicine_weekly_total",
+      "op": "set",
+      "value": "",
+      "nextId": 10060,
+      "title": "일주일 누적 복용 진통제 +1"
     }
   }
 }

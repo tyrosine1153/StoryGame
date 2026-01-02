@@ -270,7 +270,7 @@
     "10043": {
       "$type": "SetVariableNode",
       "id": 10043,
-      "nextId": 10080,
+      "nextId": 10282,
       "varName": "session.medicine_count",
       "op": "add",
       "value": "10",
@@ -960,7 +960,7 @@
     "10132": {
       "$type": "DialogueNode",
       "id": 10132,
-      "nextId": 10170,
+      "nextId": 10177,
       "texts": [
         {
           "portraitKey": "player",
@@ -1017,7 +1017,7 @@
     "10140": {
       "$type": "DialogueNode",
       "id": 10140,
-      "nextId": 10170,
+      "nextId": 10177,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1215,7 +1215,7 @@
     "10160": {
       "$type": "DialogueNode",
       "id": 10160,
-      "nextId": 10170,
+      "nextId": 10177,
       "texts": [
         {
           "portraitKey": "player",
@@ -1272,7 +1272,7 @@
     "10165": {
       "$type": "DialogueNode",
       "id": 10165,
-      "nextId": 10170,
+      "nextId": 10177,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1542,7 +1542,9 @@
     "10175": {
       "$type": "EndNode",
       "id": 10175,
-      "title": "목요일 끝"
+      "title": "목요일 끝",
+      "endingType": "continue",
+      "nextChapterId": 105
     },
     "10176": {
       "id": 10176,
@@ -1552,6 +1554,130 @@
       "value": 40,
       "nextId": 10001,
       "title": "컨디션 +40"
+    },
+    "10177": {
+      "$type": "DialogueNode",
+      "id": 10177,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "내일을 생각하니 머리가 아파온다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "오늘 하루만이라도 평화로웠는데... 내일은 또 지옥이겠지."
+        }
+      ],
+      "nextId": 10180,
+      "title": "내일 생각에 두통"
+    },
+    "10180": {
+      "$type": "MultipleChoiceNode",
+      "id": 10180,
+      "questionText": "약을 먹을까?",
+      "choices": [
+        {
+          "text": "약을 먹는다",
+          "conditions": [],
+          "nextId": 10261
+        },
+        {
+          "text": "참는다",
+          "conditions": [],
+          "nextId": 10170
+        }
+      ],
+      "title": "약을 먹을까?"
+    },
+    "10261": {
+      "$type": "SetVariableNode",
+      "id": 10261,
+      "varName": "session.condition",
+      "op": "add",
+      "value": "10",
+      "nextId": 10268,
+      "title": "컨디션 +10 (약 복용)"
+    },
+    "10268": {
+      "$type": "SetVariableNode",
+      "id": 10268,
+      "varName": "session.medicine_count",
+      "op": "add",
+      "value": "-1",
+      "nextId": 10350,
+      "title": "소지한 진통제 -1"
+    },
+    "10282": {
+      "$type": "MultipleChoiceNode",
+      "id": 10282,
+      "questionText": "약을 받아들었다. 지금 먹을까?",
+      "choices": [
+        {
+          "text": "한 알 먹고 가자",
+          "conditions": [],
+          "nextId": 10295
+        },
+        {
+          "text": "나중에 먹어야지",
+          "conditions": [],
+          "nextId": 10080
+        }
+      ],
+      "title": "약먹을까?"
+    },
+    "10295": {
+      "$type": "SetVariableNode",
+      "id": 10295,
+      "varName": "session.condition",
+      "op": "add",
+      "value": "10",
+      "nextId": 10334,
+      "title": "컨디션 +10 (약 복용)"
+    },
+    "10334": {
+      "$type": "SetVariableNode",
+      "id": 10334,
+      "varName": "session.medicine_count",
+      "op": "add",
+      "value": "-1",
+      "nextId": 10348,
+      "title": "소지한 진통제 -1"
+    },
+    "10348": {
+      "id": 10348,
+      "$type": "SetVariableNode",
+      "varName": "session.medicine_thursday",
+      "op": "add",
+      "value": 1,
+      "nextId": 10349,
+      "title": "목요일 복용 진통제 +1"
+    },
+    "10349": {
+      "id": 10349,
+      "$type": "SetVariableNode",
+      "varName": "session.medicine_weekly_total",
+      "op": "add",
+      "value": 1,
+      "nextId": 10080,
+      "title": "일주일 누적 복용 진통제 +1"
+    },
+    "10350": {
+      "id": 10350,
+      "$type": "SetVariableNode",
+      "varName": "session.medicine_thursday",
+      "op": "add",
+      "value": 1,
+      "nextId": 10351,
+      "title": "목요일 복용 진통제 +1"
+    },
+    "10351": {
+      "id": 10351,
+      "$type": "SetVariableNode",
+      "varName": "session.medicine_weekly_total",
+      "op": "add",
+      "value": 1,
+      "nextId": 10170,
+      "title": "일주일 누적 복용 진통제 +1"
     }
   }
 }
