@@ -69,23 +69,5 @@
       "defaultValue": false,
       "description": "팀장의 횡령 대화를 목격했는지 여부. 시크릿 엔딩 조건."
     }
-  ],
-  "categories": [
-    {
-      "key": "stat",
-      "name": "스탯"
-    },
-    {
-      "key": "affinity",
-      "name": "호감도"
-    },
-    {
-      "key": "flags",
-      "name": "플래그"
-    },
-    {
-      "key": "skills",
-      "name": "스킬"
-    }
   ]
 }

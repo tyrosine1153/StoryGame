@@ -1,0 +1,670 @@
+{
+  "projectName": "Roguelike_Story",
+  "projectVersion": "1.0.0",
+  "engine": "Unity",
+  "language": "ko",
+  "paths": {
+    "images": {
+      "characters": "images/characters",
+      "backgrounds": "images/backgrounds"
+    },
+    "sounds": {
+      "bgm": "sounds/bgm",
+      "sfx": "sounds/sfx"
+    },
+    "data": {
+      "story": "chapters",
+      "characters": "characters.json",
+      "variables": "variables.json"
+    },
+    "export": "exports"
+  },
+  "resourceTypes": [
+    {
+      "id": "background",
+      "displayName": "배경",
+      "dataFile": "backgrounds.json",
+      "icon": "picture",
+      "fields": [
+        {
+          "key": "id",
+          "type": "number",
+          "required": true,
+          "label": "ID"
+        },
+        {
+          "key": "name",
+          "type": "string",
+          "required": false,
+          "label": "이름"
+        },
+        {
+          "key": "key",
+          "type": "string",
+          "required": true,
+          "label": "key"
+        },
+        {
+          "key": "image",
+          "type": "image",
+          "required": false,
+          "label": "이미지"
+        },
+        {
+          "key": "description",
+          "type": "text",
+          "required": false,
+          "label": "설명"
+        }
+      ],
+      "viewMode": "card"
+    },
+    {
+      "id": "characters",
+      "displayName": "캐릭터",
+      "dataFile": "characters.json",
+      "dataPath": "characters",
+      "icon": "user",
+      "fields": [
+        {
+          "key": "id",
+          "type": "number",
+          "required": true,
+          "label": "ID"
+        },
+        {
+          "key": "name",
+          "type": "string",
+          "required": false,
+          "label": "이름"
+        },
+        {
+          "key": "key",
+          "type": "string",
+          "required": true,
+          "label": "key"
+        },
+        {
+          "key": "role",
+          "type": "string",
+          "required": false,
+          "label": "role"
+        },
+        {
+          "key": "lore",
+          "type": "string",
+          "required": false,
+          "label": "lore"
+        },
+        {
+          "key": "portrait",
+          "type": "string",
+          "required": false,
+          "label": "초상화"
+        },
+        {
+          "key": "halfBody",
+          "type": "string",
+          "required": false,
+          "label": "halfBody"
+        },
+        {
+          "key": "expressions",
+          "type": "object",
+          "required": false,
+          "label": "expressions"
+        }
+      ],
+      "viewMode": "character"
+    },
+    {
+      "id": "endings",
+      "displayName": "엔딩",
+      "dataFile": "endings.json",
+      "dataPath": "endings",
+      "icon": "flag",
+      "fields": [
+        {
+          "key": "id",
+          "type": "number",
+          "required": true,
+          "label": "ID"
+        },
+        {
+          "key": "name",
+          "type": "string",
+          "required": false,
+          "label": "이름"
+        },
+        {
+          "key": "key",
+          "type": "string",
+          "required": true,
+          "label": "key"
+        },
+        {
+          "key": "title",
+          "type": "string",
+          "required": false,
+          "label": "title"
+        },
+        {
+          "key": "description",
+          "type": "string",
+          "required": false,
+          "label": "설명"
+        },
+        {
+          "key": "conditions",
+          "type": "array",
+          "required": false,
+          "label": "conditions"
+        },
+        {
+          "key": "image",
+          "type": "image",
+          "required": false,
+          "label": "이미지"
+        }
+      ]
+    },
+    {
+      "id": "items",
+      "displayName": "아이템",
+      "dataFile": "items.json",
+      "dataPath": "items",
+      "icon": "shopping",
+      "fields": [
+        {
+          "key": "id",
+          "type": "number",
+          "required": true,
+          "label": "ID"
+        },
+        {
+          "key": "name",
+          "type": "string",
+          "required": false,
+          "label": "이름"
+        },
+        {
+          "key": "description",
+          "type": "string",
+          "required": false,
+          "label": "설명"
+        },
+        {
+          "key": "icon",
+          "type": "image",
+          "required": false,
+          "label": "아이콘"
+        },
+        {
+          "key": "type",
+          "type": "string",
+          "required": false,
+          "label": "타입"
+        },
+        {
+          "key": "defaultAmount",
+          "type": "number",
+          "required": false,
+          "label": "defaultAmount"
+        },
+        {
+          "key": "effects",
+          "type": "array",
+          "required": false,
+          "label": "effects"
+        }
+      ]
+    }
+  ],
+  "variableScopes": [
+    {
+      "id": "perm",
+      "prefix": "perm.",
+      "displayName": "perm",
+      "description": "perm.* 형태의 변수\n영구 변수는 게임 전체에서 유지되는 변수입니다",
+      "persistent": true
+    },
+    {
+      "id": "session",
+      "prefix": "session.",
+      "displayName": "session",
+      "description": "session.* 형태의 변수\n세션 변수는 분기 내에서 유지되는 변수입니다",
+      "persistent": false
+    },
+    {
+      "id": "perm_flags",
+      "prefix": "perm.flags.",
+      "displayName": "flags",
+      "description": "perm.flags.* 형태의 변수",
+      "persistent": true
+    }
+  ],
+  "variableTags": [],
+  "nodeTypes": [
+    {
+      "id": "dialogue",
+      "displayName": "DialogueNode",
+      "icon": "file",
+      "color": "#1890ff",
+      "className": "DialogueNode",
+      "columns": {
+        "id": true,
+        "nextId": true,
+        "texts": true,
+        "backgroundImage": true,
+        "title": true
+      },
+      "columnOrder": [
+        "id",
+        "nextId",
+        "texts",
+        "backgroundImage",
+        "title"
+      ]
+    },
+    {
+      "id": "multiplechoice",
+      "displayName": "MultipleChoiceNode",
+      "icon": "file",
+      "color": "#52c41a",
+      "className": "MultipleChoiceNode",
+      "columns": {
+        "id": true,
+        "choices": true,
+        "title": true
+      },
+      "columnOrder": [
+        "id",
+        "choices",
+        "title"
+      ]
+    },
+    {
+      "id": "setvariable",
+      "displayName": "SetVariableNode",
+      "icon": "file",
+      "color": "#722ed1",
+      "className": "SetVariableNode",
+      "columns": {
+        "id": true,
+        "nextId": true,
+        "varName": true,
+        "op": true,
+        "value": true,
+        "title": true
+      },
+      "columnOrder": [
+        "id",
+        "nextId",
+        "varName",
+        "op",
+        "value",
+        "title"
+      ]
+    },
+    {
+      "id": "end",
+      "displayName": "EndNode",
+      "icon": "flag",
+      "color": "#f5222d",
+      "className": "EndNode",
+      "columns": {
+        "id": true,
+        "title": true,
+        "nextChapterId": true,
+        "endingType": true
+      },
+      "columnOrder": [
+        "id",
+        "title",
+        "nextChapterId",
+        "endingType"
+      ]
+    },
+    {
+      "id": "if",
+      "displayName": "If",
+      "className": "IfNode",
+      "icon": "file",
+      "color": "#1890ff",
+      "columns": {
+        "id": true,
+        "conditions": true,
+        "trueNextId": true,
+        "falseNextId": true,
+        "title": true
+      },
+      "columnOrder": [
+        "id",
+        "conditions",
+        "trueNextId",
+        "falseNextId",
+        "title"
+      ]
+    }
+  ],
+  "autoSave": {
+    "enabled": true,
+    "intervalSeconds": 3,
+    "backupOnSave": true
+  },
+  "variableTableColumns": [
+    {
+      "key": "name",
+      "label": "이름",
+      "width": 200,
+      "visible": true,
+      "sortable": true
+    },
+    {
+      "key": "displayName",
+      "label": "표시 이름",
+      "visible": true,
+      "sortable": true
+    },
+    {
+      "key": "type",
+      "label": "타입",
+      "visible": true,
+      "sortable": true
+    },
+    {
+      "key": "defaultValue",
+      "label": "기본값",
+      "visible": true,
+      "sortable": true
+    },
+    {
+      "key": "min",
+      "label": "min",
+      "visible": true,
+      "sortable": true
+    },
+    {
+      "key": "max",
+      "label": "max",
+      "visible": true,
+      "sortable": true
+    },
+    {
+      "key": "description",
+      "label": "설명",
+      "visible": true,
+      "sortable": true
+    }
+  ],
+  "storyConfig": {
+    "nodeTypeColumn": "$type",
+    "nodeStructure": "object",
+    "storyFilePaths": [
+      "D:\\Taniar\\Documents\\Git\\Roguelike\\Resources\\Roguelike_Story\\chapters\\101.json",
+      "D:\\Taniar\\Documents\\Git\\Roguelike\\Resources\\Roguelike_Story\\chapters\\102.json",
+      "D:\\Taniar\\Documents\\Git\\Roguelike\\Resources\\Roguelike_Story\\chapters\\103.json",
+      "D:\\Taniar\\Documents\\Git\\Roguelike\\Resources\\Roguelike_Story\\chapters\\104.json",
+      "D:\\Taniar\\Documents\\Git\\Roguelike\\Resources\\Roguelike_Story\\chapters\\105.json",
+      "D:\\Taniar\\Documents\\Git\\Roguelike\\Resources\\Roguelike_Story\\chapters\\106.json"
+    ],
+    "detectedNodeStructure": "object",
+    "structure": {
+      "type": "graph",
+      "locked": true,
+      "lockedAt": "2026-01-01T22:35:14.472Z"
+    }
+  },
+  "chapterTableColumns": [
+    {
+      "key": "$type",
+      "label": "타입",
+      "visible": true,
+      "sortable": false,
+      "dataType": "auto",
+      "detectedDataType": "string"
+    },
+    {
+      "key": "ChapterId",
+      "label": "ChapterId",
+      "visible": true,
+      "sortable": false,
+      "role": "id",
+      "dataType": "auto",
+      "detectedDataType": "number"
+    },
+    {
+      "key": "DefaultTitle",
+      "label": "DefaultTitle",
+      "visible": true,
+      "sortable": false,
+      "role": "title",
+      "dataType": "auto",
+      "detectedDataType": "string"
+    },
+    {
+      "key": "EntryNodeId",
+      "label": "EntryNodeId",
+      "visible": true,
+      "sortable": false,
+      "role": "entryNodeId",
+      "dataType": "auto",
+      "detectedDataType": "number"
+    }
+  ],
+  "nodeTableColumns": [
+    {
+      "key": "$type",
+      "label": "타입",
+      "visible": true,
+      "sortable": false,
+      "role": "nodeType",
+      "dataType": "auto",
+      "detectedDataType": "string"
+    },
+    {
+      "key": "id",
+      "label": "ID",
+      "visible": true,
+      "sortable": false,
+      "role": "id",
+      "dataType": "auto",
+      "detectedDataType": "number"
+    },
+    {
+      "key": "nextId",
+      "label": "다음 노드",
+      "visible": true,
+      "sortable": false,
+      "role": "nextId",
+      "dataType": "auto",
+      "detectedDataType": "number"
+    },
+    {
+      "key": "texts",
+      "label": "대사 목록",
+      "visible": true,
+      "sortable": false,
+      "role": "text",
+      "dataType": "auto"
+    },
+    {
+      "key": "backgroundImage",
+      "label": "배경",
+      "visible": true,
+      "sortable": false,
+      "role": "backgroundImage",
+      "dataType": "auto",
+      "detectedDataType": "string"
+    },
+    {
+      "key": "title",
+      "label": "제목",
+      "visible": true,
+      "sortable": false,
+      "role": "title",
+      "dataType": "auto",
+      "detectedDataType": "string"
+    },
+    {
+      "key": "questionText",
+      "label": "질문",
+      "visible": true,
+      "sortable": false,
+      "role": "questionText",
+      "dataType": "auto",
+      "detectedDataType": "string"
+    },
+    {
+      "key": "choices",
+      "label": "선택지",
+      "visible": true,
+      "sortable": false,
+      "role": "choices",
+      "dataType": "auto"
+    },
+    {
+      "key": "varName",
+      "label": "변수명",
+      "visible": true,
+      "sortable": false,
+      "role": "varName",
+      "dataType": "auto",
+      "detectedDataType": "string"
+    },
+    {
+      "key": "op",
+      "label": "연산자",
+      "visible": true,
+      "sortable": false,
+      "role": "op",
+      "dataType": "auto",
+      "detectedDataType": "string"
+    },
+    {
+      "key": "value",
+      "label": "값",
+      "visible": true,
+      "sortable": false,
+      "role": "value",
+      "dataType": "auto",
+      "detectedDataType": "string"
+    },
+    {
+      "key": "conditions",
+      "label": "조건",
+      "visible": true,
+      "sortable": false,
+      "role": "conditions",
+      "dataType": "auto"
+    },
+    {
+      "key": "trueNextId",
+      "label": "참일 때",
+      "visible": true,
+      "sortable": false,
+      "role": "trueNextId",
+      "dataType": "auto",
+      "detectedDataType": "number"
+    },
+    {
+      "key": "falseNextId",
+      "label": "거짓일 때",
+      "visible": true,
+      "sortable": false,
+      "role": "falseNextId",
+      "dataType": "auto",
+      "detectedDataType": "number"
+    },
+    {
+      "key": "nextChapterId",
+      "label": "다음 챕터",
+      "visible": true,
+      "sortable": false,
+      "role": "nextChapterId",
+      "dataType": "auto",
+      "detectedDataType": "number"
+    },
+    {
+      "key": "endingType",
+      "label": "엔딩 타입",
+      "visible": true,
+      "sortable": false,
+      "role": "endingType",
+      "dataType": "auto",
+      "detectedDataType": "string"
+    },
+    {
+      "key": "portraitKey",
+      "label": "표정",
+      "visible": true,
+      "sortable": false,
+      "role": "portraitKey",
+      "dataType": "auto",
+      "parentKey": "texts"
+    },
+    {
+      "key": "text",
+      "label": "내용",
+      "visible": true,
+      "sortable": false,
+      "role": "text",
+      "dataType": "auto",
+      "parentKey": "texts"
+    },
+    {
+      "key": "text",
+      "label": "내용",
+      "visible": true,
+      "sortable": false,
+      "role": "text",
+      "dataType": "auto",
+      "parentKey": "choices"
+    },
+    {
+      "key": "conditions",
+      "label": "조건",
+      "visible": true,
+      "sortable": false,
+      "role": "conditions",
+      "dataType": "auto",
+      "parentKey": "choices"
+    },
+    {
+      "key": "nextId",
+      "label": "다음 노드",
+      "visible": true,
+      "sortable": false,
+      "role": "nextId",
+      "dataType": "auto",
+      "parentKey": "choices"
+    },
+    {
+      "key": "varName",
+      "label": "변수명",
+      "visible": true,
+      "sortable": false,
+      "role": "varName",
+      "dataType": "auto",
+      "parentKey": "conditions"
+    },
+    {
+      "key": "op",
+      "label": "연산자",
+      "visible": true,
+      "sortable": false,
+      "role": "op",
+      "dataType": "auto",
+      "parentKey": "conditions"
+    },
+    {
+      "key": "value",
+      "label": "값",
+      "visible": true,
+      "sortable": false,
+      "role": "value",
+      "dataType": "auto",
+      "parentKey": "conditions"
+    }
+  ]
+}

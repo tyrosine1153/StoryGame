@@ -2,7 +2,7 @@
   "$type": "StoryGraph",
   "ChapterId": 103,
   "DefaultTitle": "1분기 수요일 - 가중되는 압박",
-  "EntryNodeId": 10001,
+  "EntryNodeId": 10341,
   "Nodes": {
     "10001": {
       "$type": "DialogueNode",
@@ -2273,6 +2273,15 @@
       "$type": "EndNode",
       "id": 10340,
       "title": "수요일 끝"
+    },
+    "10341": {
+      "id": 10341,
+      "$type": "SetVariableNode",
+      "varName": "session.condition",
+      "op": "add",
+      "value": 40,
+      "nextId": 10001,
+      "title": "컨디션 +40"
     }
   }
 }

@@ -2,7 +2,7 @@
   "$type": "StoryGraph",
   "ChapterId": 104,
   "DefaultTitle": "1분기 목요일 - 예상 밖의 평화",
-  "EntryNodeId": 10001,
+  "EntryNodeId": 10176,
   "Nodes": {
     "10001": {
       "$type": "DialogueNode",
@@ -1543,6 +1543,15 @@
       "$type": "EndNode",
       "id": 10175,
       "title": "목요일 끝"
+    },
+    "10176": {
+      "id": 10176,
+      "$type": "SetVariableNode",
+      "varName": "session.condition",
+      "op": "add",
+      "value": 40,
+      "nextId": 10001,
+      "title": "컨디션 +40"
     }
   }
 }

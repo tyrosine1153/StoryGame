@@ -1,46 +1,32 @@
-{
-  "endings": [
-    {
-      "id": 50001,
-      "name": "배드엔딩 001",
-      "key": "bad_ending_001",
-      "title": "무너진 일상",
-      "description": "컨디션이 바닥을 치고, 주인공은 더 이상 버틸 수 없게 된다.",
-      "conditions": [
-        { "variable": "session.condition", "op": "lte", "value": 0 }
-      ],
-      "image": "images/endings/bad_ending_001.png"
-    },
-    {
-      "id": 50002,
-      "name": "배드엔딩 002",
-      "key": "bad_ending_002",
-      "title": "약물 과다 복용",
-      "description": "하루에 너무 많은 진통제를 복용하여 건강에 심각한 문제가 생긴다.",
-      "conditions": [
-        { "variable": "session.daily_medicine", "op": "gte", "value": 6 }
-      ],
-      "image": "images/endings/bad_ending_002.png"
-    },
-    {
-      "id": 50003,
-      "name": "노멀엔딩 001",
-      "key": "normal_ending_001",
-      "title": "그저 그런 한 주",
-      "description": "특별한 일 없이 한 주를 보낸다. 다음 주도 똑같겠지.",
-      "conditions": [],
-      "image": "images/endings/normal_ending_001.png"
-    },
-    {
-      "id": 50004,
-      "name": "시크릿엔딩 001",
-      "key": "secret_ending_001",
-      "title": "내부고발자",
-      "description": "팀장의 횡령을 목격하고, 이를 신고하여 회사에 변화를 가져온다.",
-      "conditions": [
-        { "variable": "perm.flags.witnessed_embezzlement", "op": "eq", "value": true }
-      ],
-      "image": "images/endings/secret_ending_001.png"
-    }
-  ]
-}
+[
+  {
+    "id": 50001,
+    "name": "배드엔딩 001",
+    "key": "bad_ending_001",
+    "title": "무너진 일상",
+    "description": "컨디션이 바닥을 치고, 주인공은 더 이상 버틸 수 없게 된다.",
+    "conditions": [
+      {
+        "variable": "session.condition",
+        "op": "lte",
+        "value": 0
+      }
+    ],
+    "image": "images/endings/bad_ending_001.png"
+  },
+  {
+    "id": 50002,
+    "name": "배드엔딩 002",
+    "key": "bad_ending_002",
+    "title": "약물 과다 복용",
+    "description": "하루에 너무 많은 진통제를 복용하여 건강에 심각한 문제가 생긴다.",
+    "conditions": [
+      {
+        "variable": "session.daily_medicine",
+        "op": "gte",
+        "value": 6
+      }
+    ],
+    "image": "images/endings/bad_ending_002.png"
+  }
+]

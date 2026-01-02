@@ -2,7 +2,7 @@
   "$type": "StoryGraph",
   "ChapterId": 102,
   "DefaultTitle": "1분기 화요일 - 반복되는 일상",
-  "EntryNodeId": 10001,
+  "EntryNodeId": 10201,
   "Nodes": {
     "10001": {
       "$type": "DialogueNode",
@@ -42,7 +42,7 @@
         {
           "text": "그냥 출근이나 하자..",
           "conditions": [],
-          "nextId": 10010
+          "nextId": 10011
         }
       ],
       "title": "약 복용 선택"
@@ -86,15 +86,6 @@
       ],
       "backgroundImage": "",
       "title": "약 먹고 출근 준비"
-    },
-    "10010": {
-      "$type": "SetVariableNode",
-      "id": 10010,
-      "nextId": 10011,
-      "varName": "session.condition",
-      "op": "add",
-      "value": "-3",
-      "title": "컨디션 -3 (약 안 먹음)"
     },
     "10011": {
       "$type": "DialogueNode",
@@ -1393,6 +1384,15 @@
       "$type": "EndNode",
       "id": 10200,
       "title": "화요일 끝"
+    },
+    "10201": {
+      "id": 10201,
+      "$type": "SetVariableNode",
+      "varName": "session.condition",
+      "op": "add",
+      "value": 40,
+      "nextId": 10001,
+      "title": "컨디션 +40"
     }
   }
 }

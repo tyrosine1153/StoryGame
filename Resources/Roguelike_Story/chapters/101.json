@@ -2,7 +2,7 @@
   "$type": "StoryGraph",
   "ChapterId": 101,
   "DefaultTitle": "1분기 월요일 - 한 주의 시작",
-  "EntryNodeId": 10001,
+  "EntryNodeId": 10098,
   "Nodes": {
     "10001": {
       "$type": "DialogueNode",
@@ -1697,6 +1697,15 @@
       "$type": "EndNode",
       "id": 10097,
       "title": "월요일 끝"
+    },
+    "10098": {
+      "id": 10098,
+      "$type": "SetVariableNode",
+      "varName": "session.condition",
+      "op": "add",
+      "value": 40,
+      "nextId": 10001,
+      "title": "컨티션 +40"
     }
   }
 }
