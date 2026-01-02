@@ -68,6 +68,86 @@
       "type": "boolean",
       "defaultValue": false,
       "description": "팀장의 횡령 대화를 목격했는지 여부. 시크릿 엔딩 조건."
+    },
+    {
+      "name": "session.medicine_monday",
+      "displayName": "월요일 복용 진통제",
+      "type": "number",
+      "defaultValue": 0,
+      "min": 0,
+      "description": "월요일에 복용한 진통제 수량"
+    },
+    {
+      "name": "session.medicine_tuesday",
+      "displayName": "화요일 복용 진통제",
+      "type": "number",
+      "defaultValue": 0,
+      "min": 0,
+      "description": "화요일에 복용한 진통제 수량"
+    },
+    {
+      "name": "session.medicine_wednesday",
+      "displayName": "수요일 복용 진통제",
+      "type": "number",
+      "defaultValue": 0,
+      "min": 0,
+      "description": "수요일에 복용한 진통제 수량"
+    },
+    {
+      "name": "session.medicine_thursday",
+      "displayName": "목요일 복용 진통제",
+      "type": "number",
+      "defaultValue": 0,
+      "min": 0,
+      "description": "목요일에 복용한 진통제 수량"
+    },
+    {
+      "name": "session.medicine_friday",
+      "displayName": "금요일 복용 진통제",
+      "type": "number",
+      "defaultValue": 0,
+      "min": 0,
+      "description": "금요일에 복용한 진통제 수량"
+    },
+    {
+      "name": "session.medicine_saturday",
+      "displayName": "토요일 복용 진통제",
+      "type": "number",
+      "defaultValue": 0,
+      "min": 0,
+      "description": "토요일에 복용한 진통제 수량"
+    },
+    {
+      "name": "session.medicine_sunday",
+      "displayName": "일요일 복용 진통제",
+      "type": "number",
+      "defaultValue": 0,
+      "min": 0,
+      "description": "일요일에 복용한 진통제 수량"
+    },
+    {
+      "name": "session.medicine_weekly_total",
+      "displayName": "일주일 누적 복용 진통제",
+      "type": "number",
+      "defaultValue": 0,
+      "min": 0,
+      "description": "일주일 동안 총 복용한 진통제 수량"
+    },
+    {
+      "name": "perm.flags.laxative_used",
+      "displayName": "커피에 설사약 타기",
+      "type": "boolean",
+      "defaultValue": false,
+      "description": "팀장의 커피에 설사약을 타고 말았다",
+      "tags": []
+    },
+    {
+      "name": "perm.flags.1st_officerooftopdown",
+      "displayName": "1분기 회사옥상에서 추락",
+      "type": "boolean",
+      "defaultValue": false,
+      "description": "1분기 회사 옥상에서 추락. 실수인 줄 알았는데, 사실은?",
+      "tags": []
     }
   ]
 }

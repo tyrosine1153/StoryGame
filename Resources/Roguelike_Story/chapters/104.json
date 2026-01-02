@@ -2,12 +2,21 @@
   "$type": "StoryGraph",
   "ChapterId": 104,
   "DefaultTitle": "1분기 목요일 - 예상 밖의 평화",
-  "EntryNodeId": 10176,
+  "EntryNodeId": 10001,
   "Nodes": {
     "10001": {
-      "$type": "DialogueNode",
       "id": 10001,
+      "$type": "SetVariableNode",
+      "varName": "session.condition",
+      "op": "add",
+      "value": 40,
       "nextId": 10002,
+      "title": "컨디션 +40"
+    },
+    "10002": {
+      "$type": "DialogueNode",
+      "id": 10002,
+      "nextId": 10003,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -25,28 +34,28 @@
       "backgroundImage": "office_001",
       "title": "목요일 출근"
     },
-    "10002": {
+    "10003": {
       "$type": "MultipleChoiceNode",
-      "id": 10002,
+      "id": 10003,
       "questionText": "",
       "choices": [
         {
           "text": "다가간다",
           "conditions": [],
-          "nextId": 10003
+          "nextId": 10004
         },
         {
           "text": "자리로 가서 업무를 진행한다",
           "conditions": [],
-          "nextId": 10020
+          "nextId": 10052
         }
       ],
       "title": "동료들 대화 선택"
     },
-    "10003": {
+    "10004": {
       "$type": "DialogueNode",
-      "id": 10003,
-      "nextId": 10040,
+      "id": 10004,
+      "nextId": 10005,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -104,55 +113,10 @@
       "backgroundImage": "office_001",
       "title": "팀장 결근 소식"
     },
-    "10020": {
+    "10005": {
       "$type": "DialogueNode",
-      "id": 10020,
-      "nextId": 10040,
-      "texts": [
-        {
-          "portraitKey": "narrator",
-          "text": "그냥 자리로 간다. 어제 못 끝낸 시안 마무리해야 한다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "컴퓨터를 켜고 작업 파일을 연다. 어제 밤새 만든 시안... 조금만 더 다듬으면 될 것 같다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "30분쯤 지났을까. 안태호가 다가온다."
-        },
-        {
-          "portraitKey": "ahn_taeho",
-          "text": "야, 안 들었어? 팀장 술병났대. 오늘 안 온대!"
-        },
-        {
-          "portraitKey": "player",
-          "text": "...진짜?"
-        },
-        {
-          "portraitKey": "ahn_taeho",
-          "text": "어! 어젯밤에 집에서 쓰러졌다나 뭐라나. 우리 아플 때는 기어서라도 오라더니, 지 혼자 빠지네."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "나태하도 끼어든다."
-        },
-        {
-          "portraitKey": "na_taeha",
-          "text": "위선자 새끼..."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "팀장이 없다니. 나도 모르게 어깨가 펴진다."
-        }
-      ],
-      "backgroundImage": "office_001",
-      "title": "업무 중 소식"
-    },
-    "10040": {
-      "$type": "DialogueNode",
-      "id": 10040,
-      "nextId": 10041,
+      "id": 10005,
+      "nextId": 10006,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -198,38 +162,38 @@
       "backgroundImage": "office_001",
       "title": "평화로운 오전"
     },
-    "10041": {
+    "10006": {
       "$type": "MultipleChoiceNode",
-      "id": 10041,
+      "id": 10006,
       "questionText": "",
       "choices": [
         {
           "text": "약국 가서 두통약 사야겠다",
           "conditions": [],
-          "nextId": 10042
+          "nextId": 10007
         },
         {
           "text": "구내식당 가볼까",
           "conditions": [],
-          "nextId": 10050
+          "nextId": 10048
         },
         {
           "text": "편의점 김밥이나 먹자",
           "conditions": [],
-          "nextId": 10060
+          "nextId": 10049
         },
         {
           "text": "그냥 굶어야겠다",
           "conditions": [],
-          "nextId": 10070
+          "nextId": 10050
         }
       ],
       "title": "점심 선택"
     },
-    "10042": {
+    "10007": {
       "$type": "DialogueNode",
-      "id": 10042,
-      "nextId": 10043,
+      "id": 10007,
+      "nextId": 10008,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -267,111 +231,73 @@
       "backgroundImage": "pharmacy",
       "title": "약국 방문"
     },
-    "10043": {
+    "10008": {
       "$type": "SetVariableNode",
-      "id": 10043,
-      "nextId": 10282,
+      "id": 10008,
+      "nextId": 10009,
       "varName": "session.medicine_count",
       "op": "add",
       "value": "10",
       "title": "진통제 10캡슐 획득"
     },
-    "10050": {
-      "$type": "DialogueNode",
-      "id": 10050,
-      "nextId": 10080,
-      "texts": [
+    "10009": {
+      "$type": "MultipleChoiceNode",
+      "id": 10009,
+      "questionText": "약을 받아들었다. 지금 먹을까?",
+      "choices": [
         {
-          "portraitKey": "narrator",
-          "text": "안태호, 나태하와 함께 구내식당으로 간다."
+          "text": "한 알 먹고 가자",
+          "conditions": [],
+          "nextId": 10010
         },
         {
-          "portraitKey": "narrator",
-          "text": "식판을 들고 자리에 앉는다. 오늘 메뉴는 제육볶음."
-        },
-        {
-          "portraitKey": "na_taeha",
-          "text": "야, 팀장 없으니까 밥맛이 다르다."
-        },
-        {
-          "portraitKey": "ahn_taeho",
-          "text": "그러게. 체한 것 같던 속이 풀리네."
-        },
-        {
-          "portraitKey": "na_taeha",
-          "text": "근데 진짜 술병으로 쓰러진 거 맞아? 어제 회식 때 그렇게까지 많이 마셨나?"
-        },
-        {
-          "portraitKey": "ahn_taeho",
-          "text": "글쎄... 2차 끝나고 헤어졌을 때는 멀쩡해 보였는데."
-        },
-        {
-          "portraitKey": "na_taeha",
-          "text": "에이, 알 게 뭐야. 오늘 하루 편하면 됐지."
-        },
-        {
-          "portraitKey": "ahn_taeho",
-          "text": "맞아. 내일은 또 지옥이겠지만."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "점심을 먹는다. 오랜만에 밥맛이 난다."
+          "text": "나중에 먹어야지",
+          "conditions": [],
+          "nextId": 10014
         }
       ],
-      "backgroundImage": "cafeteria",
-      "title": "구내식당"
+      "title": "약먹을까?"
     },
-    "10060": {
-      "$type": "DialogueNode",
-      "id": 10060,
-      "nextId": 10080,
-      "texts": [
-        {
-          "portraitKey": "narrator",
-          "text": "편의점에서 삼각김밥과 커피를 산다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "회사 앞 벤치에 앉아서 먹는다. 햇살이 따뜻하다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "혼자 먹어도 오늘은 덜 외롭다. 팀장이 없다는 사실만으로도."
-        }
-      ],
-      "backgroundImage": "convenience_store",
-      "title": "편의점 점심"
-    },
-    "10070": {
+    "10010": {
       "$type": "SetVariableNode",
-      "id": 10070,
-      "nextId": 10071,
+      "id": 10010,
       "varName": "session.condition",
       "op": "add",
-      "value": "-8",
-      "title": "컨디션 -8"
+      "value": "10",
+      "nextId": 10011,
+      "title": "컨디션 +10 (약 복용)"
     },
-    "10071": {
-      "$type": "DialogueNode",
-      "id": 10071,
-      "nextId": 10080,
-      "texts": [
-        {
-          "portraitKey": "narrator",
-          "text": "입맛이 없다. 그냥 자리에서 쉬어야겠다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "책상에 엎드린다. 30분만 눈 붙이자..."
-        }
-      ],
-      "backgroundImage": "office_001",
-      "title": "점심 굶음"
+    "10011": {
+      "$type": "SetVariableNode",
+      "id": 10011,
+      "varName": "session.medicine_count",
+      "op": "add",
+      "value": "-1",
+      "nextId": 10012,
+      "title": "소지한 진통제 -1"
     },
-    "10080": {
+    "10012": {
+      "id": 10012,
+      "$type": "SetVariableNode",
+      "varName": "session.medicine_thursday",
+      "op": "add",
+      "value": 1,
+      "nextId": 10013,
+      "title": "목요일 복용 진통제 +1"
+    },
+    "10013": {
+      "id": 10013,
+      "$type": "SetVariableNode",
+      "varName": "session.medicine_weekly_total",
+      "op": "add",
+      "value": 1,
+      "nextId": 10014,
+      "title": "일주일 누적 복용 진통제 +1"
+    },
+    "10014": {
       "$type": "DialogueNode",
-      "id": 10080,
-      "nextId": 10081,
+      "id": 10014,
+      "nextId": 10015,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -425,10 +351,10 @@
       "backgroundImage": "office_001",
       "title": "긴급 상황"
     },
-    "10081": {
+    "10015": {
       "$type": "DialogueNode",
-      "id": 10081,
-      "nextId": 10082,
+      "id": 10015,
+      "nextId": 10016,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -498,37 +424,37 @@
       "backgroundImage": "office_001",
       "title": "이사님 등장"
     },
-    "10082": {
+    "10016": {
       "$type": "MultipleChoiceNode",
-      "id": 10082,
+      "id": 10016,
       "questionText": "",
       "choices": [
         {
           "text": "네, 해보겠습니다",
           "conditions": [],
-          "nextId": 10083
+          "nextId": 10017
         },
         {
           "text": "저는... 좀 어려울 것 같습니다",
           "conditions": [],
-          "nextId": 10150
+          "nextId": 10042
         }
       ],
       "title": "미팅 참석 선택"
     },
-    "10083": {
+    "10017": {
       "$type": "SetVariableNode",
-      "id": 10083,
-      "nextId": 10084,
+      "id": 10017,
+      "nextId": 10018,
       "varName": "session.meeting_accepted",
       "op": "set",
       "value": "true",
       "title": "미팅 수락 플래그"
     },
-    "10084": {
+    "10018": {
       "$type": "DialogueNode",
-      "id": 10084,
-      "nextId": 10090,
+      "id": 10018,
+      "nextId": 10019,
       "texts": [
         {
           "portraitKey": "player",
@@ -570,10 +496,10 @@
       "backgroundImage": "office_001",
       "title": "미팅 수락"
     },
-    "10090": {
+    "10019": {
       "$type": "DialogueNode",
-      "id": 10090,
-      "nextId": 10091,
+      "id": 10019,
+      "nextId": 10020,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -615,10 +541,10 @@
       "backgroundImage": "meeting_room",
       "title": "미팅 시작"
     },
-    "10091": {
+    "10020": {
       "$type": "DialogueNode",
-      "id": 10091,
-      "nextId": 10100,
+      "id": 10020,
+      "nextId": 10021,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -676,10 +602,10 @@
       "backgroundImage": "meeting_room",
       "title": "미팅 성공"
     },
-    "10100": {
+    "10021": {
       "$type": "DialogueNode",
-      "id": 10100,
-      "nextId": 10101,
+      "id": 10021,
+      "nextId": 10022,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -753,28 +679,28 @@
       "backgroundImage": "cafe",
       "title": "이사님과 카페"
     },
-    "10101": {
+    "10022": {
       "$type": "MultipleChoiceNode",
-      "id": 10101,
+      "id": 10022,
       "questionText": "",
       "choices": [
         {
           "text": "감사합니다. 열심히 준비했습니다",
           "conditions": [],
-          "nextId": 10102
+          "nextId": 10023
         },
         {
           "text": "사실... 어제 것도 제가 작업했습니다",
           "conditions": [],
-          "nextId": 10110
+          "nextId": 10040
         }
       ],
       "title": "이사님 대화 선택"
     },
-    "10102": {
+    "10023": {
       "$type": "DialogueNode",
-      "id": 10102,
-      "nextId": 10130,
+      "id": 10023,
+      "nextId": 10024,
       "texts": [
         {
           "portraitKey": "player",
@@ -812,19 +738,462 @@
       "backgroundImage": "cafe",
       "title": "무난한 대답"
     },
-    "10110": {
+    "10024": {
+      "$type": "DialogueNode",
+      "id": 10024,
+      "nextId": 10025,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "평화로운 오후. 이대로 퇴근할 수 있을 것 같은 기분이 드는데..."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "핸드폰이 울린다. 화면을 보니... 팀장이다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "심장이 쿵 내려앉는다. 왜 전화를 하는 거지?"
+        }
+      ],
+      "backgroundImage": "office_001",
+      "title": "팀장 전화"
+    },
+    "10025": {
+      "$type": "MultipleChoiceNode",
+      "id": 10025,
+      "questionText": "",
+      "choices": [
+        {
+          "text": "전화를 받는다",
+          "conditions": [],
+          "nextId": 10026
+        },
+        {
+          "text": "받지 않는다",
+          "conditions": [],
+          "nextId": 10039
+        }
+      ],
+      "title": "팀장 전화 선택"
+    },
+    "10026": {
+      "$type": "DialogueNode",
+      "id": 10026,
+      "nextId": 10027,
+      "texts": [
+        {
+          "portraitKey": "player",
+          "text": "...네, 팀장님."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "야!! 너 지금 뭐 하는 거야?!!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "귀가 찢어질 것 같은 고함이 들린다."
+        },
+        {
+          "portraitKey": "player",
+          "text": "네? 무슨..."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "니가 뭐라고 그런 자리에 나서!! 미팅에 니가 왜 참석해?! 니가 감히?!!"
+        },
+        {
+          "portraitKey": "player",
+          "text": "이사님께서 부탁하셔서..."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "이사님?! 이사님이 시키면 다 해?! 니가 무슨 팀장이야?! 내 허락도 없이!!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "침이 튀는 소리가 수화기 너머로 들린다."
+        },
+        {
+          "portraitKey": "team_chief",
+          "text": "내일 출근하면 각오해!! 알았어?!!"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "뚜뚜뚜."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "전화가 끊겼다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "손이 떨린다. 평화로운 하루가 끝났다."
+        }
+      ],
+      "backgroundImage": "office_001",
+      "title": "팀장 분노 전화"
+    },
+    "10027": {
+      "$type": "DialogueNode",
+      "id": 10027,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "내일을 생각하니 머리가 아파온다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "오늘 하루만이라도 평화로웠는데... 내일은 또 지옥이겠지."
+        }
+      ],
+      "nextId": 10028,
+      "title": "내일 생각에 두통"
+    },
+    "10028": {
+      "$type": "MultipleChoiceNode",
+      "id": 10028,
+      "questionText": "약을 먹을까?",
+      "choices": [
+        {
+          "text": "약을 먹는다",
+          "conditions": [],
+          "nextId": 10029
+        },
+        {
+          "text": "참는다",
+          "conditions": [],
+          "nextId": 10033
+        }
+      ],
+      "title": "약을 먹을까?"
+    },
+    "10029": {
       "$type": "SetVariableNode",
-      "id": 10110,
-      "nextId": 10111,
+      "id": 10029,
+      "varName": "session.condition",
+      "op": "add",
+      "value": "10",
+      "nextId": 10030,
+      "title": "컨디션 +10 (약 복용)"
+    },
+    "10030": {
+      "$type": "SetVariableNode",
+      "id": 10030,
+      "varName": "session.medicine_count",
+      "op": "add",
+      "value": "-1",
+      "nextId": 10031,
+      "title": "소지한 진통제 -1"
+    },
+    "10031": {
+      "id": 10031,
+      "$type": "SetVariableNode",
+      "varName": "session.medicine_thursday",
+      "op": "add",
+      "value": 1,
+      "nextId": 10032,
+      "title": "목요일 복용 진통제 +1"
+    },
+    "10032": {
+      "id": 10032,
+      "$type": "SetVariableNode",
+      "varName": "session.medicine_weekly_total",
+      "op": "add",
+      "value": 1,
+      "nextId": 10033,
+      "title": "일주일 누적 복용 진통제 +1"
+    },
+    "10033": {
+      "$type": "DialogueNode",
+      "id": 10033,
+      "nextId": 10034,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "시계를 본다. 6시."
+        },
+        {
+          "portraitKey": "player",
+          "text": "퇴근이다..."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "믿기지 않는다. 정시에 퇴근하는 게 얼마만인지."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장이 없으니 야근 지시도 없다. 추가 업무도 없다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "자리에서 일어난다. 가방을 챙긴다."
+        },
+        {
+          "portraitKey": "player",
+          "text": "먼저 가볼게."
+        },
+        {
+          "portraitKey": "ahn_taeho",
+          "text": "어, 수고했어."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "동료들도 하나둘 퇴근 준비를 한다. 다들 표정이 밝다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "회사를 나선다. 해가 아직 떠 있다. 퇴근길에 햇빛을 보는 게 얼마만인지."
+        }
+      ],
+      "backgroundImage": "office_001",
+      "title": "정시 퇴근"
+    },
+    "10034": {
+      "$type": "DialogueNode",
+      "id": 10034,
+      "nextId": 10035,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "집으로 향하는 길."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "회사 건물 1층 약국 앞을 지나간다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "약사가 문을 닫고 있다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "눈이 마주친다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "꾸벅 인사를 건넨다."
+        },
+        {
+          "portraitKey": "player",
+          "text": "안녕히 가세요."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "그런데..."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "약사가 대답하지 않는다. 그냥 나를 빤히 쳐다보고만 있다."
+        },
+        {
+          "portraitKey": "player",
+          "text": "...?"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "뭔가 이상하다. 평소에는 항상 밝게 인사하던 사람인데."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "약사의 시선이 따갑다. 마치... 뭔가를 알고 있는 것 같은 눈빛."
+        },
+        {
+          "portraitKey": "player",
+          "text": "저, 저기..."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "말을 걸려는데 약사가 시선을 돌린다. 그리고 약국 안으로 들어가 버린다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "철컥."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "문이 잠긴다."
+        },
+        {
+          "portraitKey": "player",
+          "text": "...뭐야."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "이상한 기분이 든다. 등골이 서늘하다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "서둘러 발걸음을 옮긴다."
+        }
+      ],
+      "backgroundImage": "",
+      "title": "약국 앞"
+    },
+    "10035": {
+      "$type": "DialogueNode",
+      "id": 10035,
+      "nextId": 10036,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "집에 도착했다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "문을 열고 들어온다. 오랜만에 해가 있을 때 집에 왔다."
+        },
+        {
+          "portraitKey": "player",
+          "text": "...집 정리 좀 해야겠다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "그동안 야근에 찌들어서 집이 엉망이었다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "빨래를 돌린다. 바닥을 쓸고 닦는다. 책상도 정리한다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "몸을 움직이니 기분이 좋다."
+        }
+      ],
+      "backgroundImage": "char_room_002",
+      "title": "집 도착"
+    },
+    "10036": {
+      "$type": "DialogueNode",
+      "id": 10036,
+      "nextId": 10037,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "냉장고를 연다. 오랜만에 직접 요리를 해볼까."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "라면이라도 끓여먹자. 계란도 넣고, 파도 넣고."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "후루룩."
+        },
+        {
+          "portraitKey": "player",
+          "text": "...맛있다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "배달 음식도 아니고, 편의점 도시락도 아니고. 내가 직접 만든 따뜻한 음식."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "설거지를 하고 샤워를 한다. 뜨거운 물이 온몸의 피로를 씻어내린다."
+        }
+      ],
+      "backgroundImage": "char_room_002",
+      "title": "저녁 식사"
+    },
+    "10037": {
+      "$type": "DialogueNode",
+      "id": 10037,
+      "nextId": 10038,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "침대에 눕는다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "TV를 켠다. 별 의미 없는 예능 프로그램이 나온다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "오후에 팀장한테 받은 전화가 머릿속에 맴돈다. 내일은 또 어떤 지옥이 펼쳐질까."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "한숨이 나온다. 하지만... 내일 일은 내일 생각하자."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "오늘만큼은 쉬자."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "눈이 스르륵 감긴다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "팀장 전화 빼면... 그래도 오늘은 좋은 하루였다."
+        }
+      ],
+      "backgroundImage": "char_room_001",
+      "title": "잠들기 전"
+    },
+    "10038": {
+      "$type": "EndNode",
+      "id": 10038,
+      "title": "목요일 끝",
+      "endingType": "continue",
+      "nextChapterId": 105
+    },
+    "10039": {
+      "$type": "DialogueNode",
+      "id": 10039,
+      "nextId": 10027,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "전화를 무시한다. 지금은 받고 싶지 않다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "핸드폰이 멈췄다가... 다시 울린다. 또 팀장이다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "무시한다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "세 번째 전화. 네 번째 전화."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "결국 전화가 멈췄다. 하지만 문자가 온다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "[너, 니가 뭐 되는 줄 알아? 니가 미팅을 참석해? 니가 감히? 내일 출근하면 각오해.]"
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "문자를 읽는 손이 떨린다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "전화를 안 받아도 결국 똑같다. 어차피 내일은 지옥이다."
+        }
+      ],
+      "backgroundImage": "office_001",
+      "title": "전화 무시"
+    },
+    "10040": {
+      "$type": "SetVariableNode",
+      "id": 10040,
+      "nextId": 10041,
       "varName": "session.told_truth",
       "op": "set",
       "value": "true",
       "title": "진실 고백 플래그"
     },
-    "10111": {
+    "10041": {
       "$type": "DialogueNode",
-      "id": 10111,
-      "nextId": 10130,
+      "id": 10041,
+      "nextId": 10024,
       "texts": [
         {
           "portraitKey": "player",
@@ -918,147 +1287,10 @@
       "backgroundImage": "cafe",
       "title": "진실 고백"
     },
-    "10130": {
+    "10042": {
       "$type": "DialogueNode",
-      "id": 10130,
-      "nextId": 10131,
-      "texts": [
-        {
-          "portraitKey": "narrator",
-          "text": "평화로운 오후. 이대로 퇴근할 수 있을 것 같은 기분이 드는데..."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "핸드폰이 울린다. 화면을 보니... 팀장이다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "심장이 쿵 내려앉는다. 왜 전화를 하는 거지?"
-        }
-      ],
-      "backgroundImage": "office_001",
-      "title": "팀장 전화"
-    },
-    "10131": {
-      "$type": "MultipleChoiceNode",
-      "id": 10131,
-      "questionText": "",
-      "choices": [
-        {
-          "text": "전화를 받는다",
-          "conditions": [],
-          "nextId": 10132
-        },
-        {
-          "text": "받지 않는다",
-          "conditions": [],
-          "nextId": 10140
-        }
-      ],
-      "title": "팀장 전화 선택"
-    },
-    "10132": {
-      "$type": "DialogueNode",
-      "id": 10132,
-      "nextId": 10177,
-      "texts": [
-        {
-          "portraitKey": "player",
-          "text": "...네, 팀장님."
-        },
-        {
-          "portraitKey": "team_chief",
-          "text": "야!! 너 지금 뭐 하는 거야?!!"
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "귀가 찢어질 것 같은 고함이 들린다."
-        },
-        {
-          "portraitKey": "player",
-          "text": "네? 무슨..."
-        },
-        {
-          "portraitKey": "team_chief",
-          "text": "니가 뭐라고 그런 자리에 나서!! 미팅에 니가 왜 참석해?! 니가 감히?!!"
-        },
-        {
-          "portraitKey": "player",
-          "text": "이사님께서 부탁하셔서..."
-        },
-        {
-          "portraitKey": "team_chief",
-          "text": "이사님?! 이사님이 시키면 다 해?! 니가 무슨 팀장이야?! 내 허락도 없이!!"
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "침이 튀는 소리가 수화기 너머로 들린다."
-        },
-        {
-          "portraitKey": "team_chief",
-          "text": "내일 출근하면 각오해!! 알았어?!!"
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "뚜뚜뚜."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "전화가 끊겼다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "손이 떨린다. 평화로운 하루가 끝났다."
-        }
-      ],
-      "backgroundImage": "office_001",
-      "title": "팀장 분노 전화"
-    },
-    "10140": {
-      "$type": "DialogueNode",
-      "id": 10140,
-      "nextId": 10177,
-      "texts": [
-        {
-          "portraitKey": "narrator",
-          "text": "전화를 무시한다. 지금은 받고 싶지 않다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "핸드폰이 멈췄다가... 다시 울린다. 또 팀장이다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "무시한다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "세 번째 전화. 네 번째 전화."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "결국 전화가 멈췄다. 하지만 문자가 온다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "[너, 니가 뭐 되는 줄 알아? 니가 미팅을 참석해? 니가 감히? 내일 출근하면 각오해.]"
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "문자를 읽는 손이 떨린다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "전화를 안 받아도 결국 똑같다. 어차피 내일은 지옥이다."
-        }
-      ],
-      "backgroundImage": "office_001",
-      "title": "전화 무시"
-    },
-    "10150": {
-      "$type": "DialogueNode",
-      "id": 10150,
-      "nextId": 10151,
+      "id": 10042,
+      "nextId": 10043,
       "texts": [
         {
           "portraitKey": "player",
@@ -1128,10 +1360,10 @@
       "backgroundImage": "office_001",
       "title": "미팅 거절"
     },
-    "10151": {
+    "10043": {
       "$type": "DialogueNode",
-      "id": 10151,
-      "nextId": 10152,
+      "id": 10043,
+      "nextId": 10044,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1173,10 +1405,10 @@
       "backgroundImage": "office_001",
       "title": "평범한 오후"
     },
-    "10152": {
+    "10044": {
       "$type": "DialogueNode",
-      "id": 10152,
-      "nextId": 10153,
+      "id": 10044,
+      "nextId": 10045,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1194,28 +1426,28 @@
       "backgroundImage": "office_001",
       "title": "팀장 전화 (거절)"
     },
-    "10153": {
+    "10045": {
       "$type": "MultipleChoiceNode",
-      "id": 10153,
+      "id": 10045,
       "questionText": "",
       "choices": [
         {
           "text": "전화를 받는다",
           "conditions": [],
-          "nextId": 10160
+          "nextId": 10046
         },
         {
           "text": "받지 않는다",
           "conditions": [],
-          "nextId": 10165
+          "nextId": 10047
         }
       ],
       "title": "팀장 전화 선택 (거절)"
     },
-    "10160": {
+    "10046": {
       "$type": "DialogueNode",
-      "id": 10160,
-      "nextId": 10177,
+      "id": 10046,
+      "nextId": 10027,
       "texts": [
         {
           "portraitKey": "player",
@@ -1269,10 +1501,10 @@
       "backgroundImage": "office_001",
       "title": "팀장 비난 전화"
     },
-    "10165": {
+    "10047": {
       "$type": "DialogueNode",
-      "id": 10165,
-      "nextId": 10177,
+      "id": 10047,
+      "nextId": 10027,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1310,374 +1542,142 @@
       "backgroundImage": "office_001",
       "title": "전화 무시 (거절)"
     },
-    "10170": {
+    "10048": {
       "$type": "DialogueNode",
-      "id": 10170,
-      "nextId": 10171,
+      "id": 10048,
+      "nextId": 10014,
       "texts": [
         {
           "portraitKey": "narrator",
-          "text": "시계를 본다. 6시."
-        },
-        {
-          "portraitKey": "player",
-          "text": "퇴근이다..."
+          "text": "안태호, 나태하와 함께 구내식당으로 간다."
         },
         {
           "portraitKey": "narrator",
-          "text": "믿기지 않는다. 정시에 퇴근하는 게 얼마만인지."
+          "text": "식판을 들고 자리에 앉는다. 오늘 메뉴는 제육볶음."
         },
         {
-          "portraitKey": "narrator",
-          "text": "팀장이 없으니 야근 지시도 없다. 추가 업무도 없다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "자리에서 일어난다. 가방을 챙긴다."
-        },
-        {
-          "portraitKey": "player",
-          "text": "먼저 가볼게."
+          "portraitKey": "na_taeha",
+          "text": "야, 팀장 없으니까 밥맛이 다르다."
         },
         {
           "portraitKey": "ahn_taeho",
-          "text": "어, 수고했어."
+          "text": "그러게. 체한 것 같던 속이 풀리네."
+        },
+        {
+          "portraitKey": "na_taeha",
+          "text": "근데 진짜 술병으로 쓰러진 거 맞아? 어제 회식 때 그렇게까지 많이 마셨나?"
+        },
+        {
+          "portraitKey": "ahn_taeho",
+          "text": "글쎄... 2차 끝나고 헤어졌을 때는 멀쩡해 보였는데."
+        },
+        {
+          "portraitKey": "na_taeha",
+          "text": "에이, 알 게 뭐야. 오늘 하루 편하면 됐지."
+        },
+        {
+          "portraitKey": "ahn_taeho",
+          "text": "맞아. 내일은 또 지옥이겠지만."
         },
         {
           "portraitKey": "narrator",
-          "text": "동료들도 하나둘 퇴근 준비를 한다. 다들 표정이 밝다."
+          "text": "점심을 먹는다. 오랜만에 밥맛이 난다."
+        }
+      ],
+      "backgroundImage": "cafeteria",
+      "title": "구내식당"
+    },
+    "10049": {
+      "$type": "DialogueNode",
+      "id": 10049,
+      "nextId": 10014,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "편의점에서 삼각김밥과 커피를 산다."
         },
         {
           "portraitKey": "narrator",
-          "text": "회사를 나선다. 해가 아직 떠 있다. 퇴근길에 햇빛을 보는 게 얼마만인지."
+          "text": "회사 앞 벤치에 앉아서 먹는다. 햇살이 따뜻하다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "혼자 먹어도 오늘은 덜 외롭다. 팀장이 없다는 사실만으로도."
+        }
+      ],
+      "backgroundImage": "convenience_store",
+      "title": "편의점 점심"
+    },
+    "10050": {
+      "$type": "SetVariableNode",
+      "id": 10050,
+      "nextId": 10051,
+      "varName": "session.condition",
+      "op": "add",
+      "value": "-8",
+      "title": "컨디션 -8"
+    },
+    "10051": {
+      "$type": "DialogueNode",
+      "id": 10051,
+      "nextId": 10014,
+      "texts": [
+        {
+          "portraitKey": "narrator",
+          "text": "입맛이 없다. 그냥 자리에서 쉬어야겠다."
+        },
+        {
+          "portraitKey": "narrator",
+          "text": "책상에 엎드린다. 30분만 눈 붙이자..."
         }
       ],
       "backgroundImage": "office_001",
-      "title": "정시 퇴근"
+      "title": "점심 굶음"
     },
-    "10171": {
+    "10052": {
       "$type": "DialogueNode",
-      "id": 10171,
-      "nextId": 10172,
+      "id": 10052,
+      "nextId": 10005,
       "texts": [
         {
           "portraitKey": "narrator",
-          "text": "집으로 향하는 길."
+          "text": "그냥 자리로 간다. 어제 못 끝낸 시안 마무리해야 한다."
         },
         {
           "portraitKey": "narrator",
-          "text": "회사 건물 1층 약국 앞을 지나간다."
+          "text": "컴퓨터를 켜고 작업 파일을 연다. 어제 밤새 만든 시안... 조금만 더 다듬으면 될 것 같다."
         },
         {
           "portraitKey": "narrator",
-          "text": "약사가 문을 닫고 있다."
+          "text": "30분쯤 지났을까. 안태호가 다가온다."
         },
         {
-          "portraitKey": "narrator",
-          "text": "눈이 마주친다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "꾸벅 인사를 건넨다."
+          "portraitKey": "ahn_taeho",
+          "text": "야, 안 들었어? 팀장 술병났대. 오늘 안 온대!"
         },
         {
           "portraitKey": "player",
-          "text": "안녕히 가세요."
+          "text": "...진짜?"
+        },
+        {
+          "portraitKey": "ahn_taeho",
+          "text": "어! 어젯밤에 집에서 쓰러졌다나 뭐라나. 우리 아플 때는 기어서라도 오라더니, 지 혼자 빠지네."
         },
         {
           "portraitKey": "narrator",
-          "text": "그런데..."
+          "text": "나태하도 끼어든다."
+        },
+        {
+          "portraitKey": "na_taeha",
+          "text": "위선자 새끼..."
         },
         {
           "portraitKey": "narrator",
-          "text": "약사가 대답하지 않는다. 그냥 나를 빤히 쳐다보고만 있다."
-        },
-        {
-          "portraitKey": "player",
-          "text": "...?"
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "뭔가 이상하다. 평소에는 항상 밝게 인사하던 사람인데."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "약사의 시선이 따갑다. 마치... 뭔가를 알고 있는 것 같은 눈빛."
-        },
-        {
-          "portraitKey": "player",
-          "text": "저, 저기..."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "말을 걸려는데 약사가 시선을 돌린다. 그리고 약국 안으로 들어가 버린다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "철컥."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "문이 잠긴다."
-        },
-        {
-          "portraitKey": "player",
-          "text": "...뭐야."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "이상한 기분이 든다. 등골이 서늘하다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "서둘러 발걸음을 옮긴다."
+          "text": "팀장이 없다니. 나도 모르게 어깨가 펴진다."
         }
       ],
-      "backgroundImage": "",
-      "title": "약국 앞"
-    },
-    "10172": {
-      "$type": "DialogueNode",
-      "id": 10172,
-      "nextId": 10173,
-      "texts": [
-        {
-          "portraitKey": "narrator",
-          "text": "집에 도착했다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "문을 열고 들어온다. 오랜만에 해가 있을 때 집에 왔다."
-        },
-        {
-          "portraitKey": "player",
-          "text": "...집 정리 좀 해야겠다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "그동안 야근에 찌들어서 집이 엉망이었다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "빨래를 돌린다. 바닥을 쓸고 닦는다. 책상도 정리한다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "몸을 움직이니 기분이 좋다."
-        }
-      ],
-      "backgroundImage": "char_room_002",
-      "title": "집 도착"
-    },
-    "10173": {
-      "$type": "DialogueNode",
-      "id": 10173,
-      "nextId": 10174,
-      "texts": [
-        {
-          "portraitKey": "narrator",
-          "text": "냉장고를 연다. 오랜만에 직접 요리를 해볼까."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "라면이라도 끓여먹자. 계란도 넣고, 파도 넣고."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "후루룩."
-        },
-        {
-          "portraitKey": "player",
-          "text": "...맛있다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "배달 음식도 아니고, 편의점 도시락도 아니고. 내가 직접 만든 따뜻한 음식."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "설거지를 하고 샤워를 한다. 뜨거운 물이 온몸의 피로를 씻어내린다."
-        }
-      ],
-      "backgroundImage": "char_room_002",
-      "title": "저녁 식사"
-    },
-    "10174": {
-      "$type": "DialogueNode",
-      "id": 10174,
-      "nextId": 10175,
-      "texts": [
-        {
-          "portraitKey": "narrator",
-          "text": "침대에 눕는다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "TV를 켠다. 별 의미 없는 예능 프로그램이 나온다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "오후에 팀장한테 받은 전화가 머릿속에 맴돈다. 내일은 또 어떤 지옥이 펼쳐질까."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "한숨이 나온다. 하지만... 내일 일은 내일 생각하자."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "오늘만큼은 쉬자."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "눈이 스르륵 감긴다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "팀장 전화 빼면... 그래도 오늘은 좋은 하루였다."
-        }
-      ],
-      "backgroundImage": "char_room_001",
-      "title": "잠들기 전"
-    },
-    "10175": {
-      "$type": "EndNode",
-      "id": 10175,
-      "title": "목요일 끝",
-      "endingType": "continue",
-      "nextChapterId": 105
-    },
-    "10176": {
-      "id": 10176,
-      "$type": "SetVariableNode",
-      "varName": "session.condition",
-      "op": "add",
-      "value": 40,
-      "nextId": 10001,
-      "title": "컨디션 +40"
-    },
-    "10177": {
-      "$type": "DialogueNode",
-      "id": 10177,
-      "texts": [
-        {
-          "portraitKey": "narrator",
-          "text": "내일을 생각하니 머리가 아파온다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "오늘 하루만이라도 평화로웠는데... 내일은 또 지옥이겠지."
-        }
-      ],
-      "nextId": 10180,
-      "title": "내일 생각에 두통"
-    },
-    "10180": {
-      "$type": "MultipleChoiceNode",
-      "id": 10180,
-      "questionText": "약을 먹을까?",
-      "choices": [
-        {
-          "text": "약을 먹는다",
-          "conditions": [],
-          "nextId": 10261
-        },
-        {
-          "text": "참는다",
-          "conditions": [],
-          "nextId": 10170
-        }
-      ],
-      "title": "약을 먹을까?"
-    },
-    "10261": {
-      "$type": "SetVariableNode",
-      "id": 10261,
-      "varName": "session.condition",
-      "op": "add",
-      "value": "10",
-      "nextId": 10268,
-      "title": "컨디션 +10 (약 복용)"
-    },
-    "10268": {
-      "$type": "SetVariableNode",
-      "id": 10268,
-      "varName": "session.medicine_count",
-      "op": "add",
-      "value": "-1",
-      "nextId": 10350,
-      "title": "소지한 진통제 -1"
-    },
-    "10282": {
-      "$type": "MultipleChoiceNode",
-      "id": 10282,
-      "questionText": "약을 받아들었다. 지금 먹을까?",
-      "choices": [
-        {
-          "text": "한 알 먹고 가자",
-          "conditions": [],
-          "nextId": 10295
-        },
-        {
-          "text": "나중에 먹어야지",
-          "conditions": [],
-          "nextId": 10080
-        }
-      ],
-      "title": "약먹을까?"
-    },
-    "10295": {
-      "$type": "SetVariableNode",
-      "id": 10295,
-      "varName": "session.condition",
-      "op": "add",
-      "value": "10",
-      "nextId": 10334,
-      "title": "컨디션 +10 (약 복용)"
-    },
-    "10334": {
-      "$type": "SetVariableNode",
-      "id": 10334,
-      "varName": "session.medicine_count",
-      "op": "add",
-      "value": "-1",
-      "nextId": 10348,
-      "title": "소지한 진통제 -1"
-    },
-    "10348": {
-      "id": 10348,
-      "$type": "SetVariableNode",
-      "varName": "session.medicine_thursday",
-      "op": "add",
-      "value": 1,
-      "nextId": 10349,
-      "title": "목요일 복용 진통제 +1"
-    },
-    "10349": {
-      "id": 10349,
-      "$type": "SetVariableNode",
-      "varName": "session.medicine_weekly_total",
-      "op": "add",
-      "value": 1,
-      "nextId": 10080,
-      "title": "일주일 누적 복용 진통제 +1"
-    },
-    "10350": {
-      "id": 10350,
-      "$type": "SetVariableNode",
-      "varName": "session.medicine_thursday",
-      "op": "add",
-      "value": 1,
-      "nextId": 10351,
-      "title": "목요일 복용 진통제 +1"
-    },
-    "10351": {
-      "id": 10351,
-      "$type": "SetVariableNode",
-      "varName": "session.medicine_weekly_total",
-      "op": "add",
-      "value": 1,
-      "nextId": 10170,
-      "title": "일주일 누적 복용 진통제 +1"
+      "backgroundImage": "office_001",
+      "title": "업무 중 소식"
     }
   }
 }

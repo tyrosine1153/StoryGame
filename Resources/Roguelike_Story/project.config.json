@@ -1,8 +1,6 @@
 {
   "projectName": "Roguelike_Story",
   "projectVersion": "1.0.0",
-  "engine": "Unity",
-  "language": "ko",
   "paths": {
     "images": {
       "characters": "images/characters",
@@ -25,6 +23,7 @@
       "displayName": "배경",
       "dataFile": "backgrounds.json",
       "icon": "picture",
+      "viewMode": "card",
       "fields": [
         {
           "key": "id",
@@ -56,8 +55,7 @@
           "required": false,
           "label": "설명"
         }
-      ],
-      "viewMode": "card"
+      ]
     },
     {
       "id": "characters",
@@ -65,6 +63,7 @@
       "dataFile": "characters.json",
       "dataPath": "characters",
       "icon": "user",
+      "viewMode": "character",
       "fields": [
         {
           "key": "id",
@@ -114,8 +113,7 @@
           "required": false,
           "label": "expressions"
         }
-      ],
-      "viewMode": "character"
+      ]
     },
     {
       "id": "endings",
@@ -328,9 +326,9 @@
     {
       "id": "if",
       "displayName": "If",
-      "className": "IfNode",
       "icon": "file",
       "color": "#1890ff",
+      "className": "IfNode",
       "columns": {
         "id": true,
         "conditions": true,
@@ -358,43 +356,56 @@
       "label": "이름",
       "width": 200,
       "visible": true,
-      "sortable": true
+      "sortable": true,
+      "role": "var_name"
     },
     {
       "key": "displayName",
       "label": "표시 이름",
       "visible": true,
-      "sortable": true
+      "sortable": true,
+      "role": "var_display_name"
     },
     {
       "key": "type",
       "label": "타입",
       "visible": true,
-      "sortable": true
+      "sortable": true,
+      "role": "var_type"
     },
     {
       "key": "defaultValue",
       "label": "기본값",
       "visible": true,
-      "sortable": true
+      "sortable": true,
+      "role": "var_default_value"
     },
     {
       "key": "min",
       "label": "min",
       "visible": true,
-      "sortable": true
+      "sortable": true,
+      "role": "var_min"
     },
     {
       "key": "max",
       "label": "max",
       "visible": true,
-      "sortable": true
+      "sortable": true,
+      "role": "var_max"
     },
     {
       "key": "description",
       "label": "설명",
       "visible": true,
-      "sortable": true
+      "sortable": true,
+      "role": "var_description"
+    },
+    {
+      "key": "tag",
+      "label": "태그",
+      "visible": true,
+      "role": "var_tags"
     }
   ],
   "storyConfig": {
@@ -548,7 +559,7 @@
       "sortable": false,
       "role": "value",
       "dataType": "auto",
-      "detectedDataType": "string"
+      "detectedDataType": "mixed"
     },
     {
       "key": "conditions",
@@ -637,7 +648,8 @@
       "sortable": false,
       "role": "nextId",
       "dataType": "auto",
-      "parentKey": "choices"
+      "parentKey": "choices",
+      "detectedDataType": "number"
     },
     {
       "key": "varName",
@@ -646,7 +658,8 @@
       "sortable": false,
       "role": "varName",
       "dataType": "auto",
-      "parentKey": "conditions"
+      "parentKey": "conditions",
+      "detectedDataType": "string"
     },
     {
       "key": "op",
@@ -655,7 +668,8 @@
       "sortable": false,
       "role": "op",
       "dataType": "auto",
-      "parentKey": "conditions"
+      "parentKey": "conditions",
+      "detectedDataType": "string"
     },
     {
       "key": "value",
@@ -664,7 +678,17 @@
       "sortable": false,
       "role": "value",
       "dataType": "auto",
-      "parentKey": "conditions"
+      "parentKey": "conditions",
+      "detectedDataType": "mixed"
+    },
+    {
+      "key": "endingKey",
+      "label": "endingKey",
+      "visible": true,
+      "sortable": false,
+      "role": "endingId",
+      "dataType": "auto",
+      "detectedDataType": "string"
     }
   ]
 }
