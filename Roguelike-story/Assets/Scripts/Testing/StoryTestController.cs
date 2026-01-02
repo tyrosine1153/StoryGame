@@ -10,7 +10,7 @@ using System.Linq;
 public class StoryTestController : MonoBehaviour
 {
     [Header("Story System")]
-    [SerializeField] private StoryUI storyUI;
+    [SerializeField] private StoryUIDebug storyUI;
     
     [Header("Test Controls")]
     [SerializeField] private TMP_InputField chapterIdInput;
@@ -100,9 +100,9 @@ public class StoryTestController : MonoBehaviour
             storyUI.StartChapter(chapterId);
             
             // StoryUI의 runner와 state 참조 가져오기 (리플렉션 사용)
-            var runnerField = typeof(StoryUI).GetField("_runner", 
+            var runnerField = typeof(StoryUIDebug).GetField("_runner", 
                 System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-            var stateField = typeof(StoryUI).GetField("_state", 
+            var stateField = typeof(StoryUIDebug).GetField("_state", 
                 System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
             
             if (runnerField != null)
@@ -185,9 +185,9 @@ public class StoryTestController : MonoBehaviour
             storyUI.LoadFromSaveData(saveData);
             
             // runner와 state 참조 업데이트
-            var runnerField = typeof(StoryUI).GetField("_runner", 
+            var runnerField = typeof(StoryUIDebug).GetField("_runner", 
                 System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-            var stateField = typeof(StoryUI).GetField("_state", 
+            var stateField = typeof(StoryUIDebug).GetField("_state", 
                 System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
             
             if (runnerField != null)

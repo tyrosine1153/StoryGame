@@ -64,10 +64,10 @@ namespace RoguelikeStory.Editor
             }
 
             // 2. StoryUI 컴포넌트 확인
-            var storyUI = storyUIObj.GetComponent<StoryUI>();
+            var storyUI = storyUIObj.GetComponent<StoryUIDebug>();
             if (storyUI == null)
             {
-                storyUI = storyUIObj.AddComponent<StoryUI>();
+                storyUI = storyUIObj.AddComponent<StoryUIDebug>();
             }
 
             // 4. RectTransform 설정 (전체 화면)
@@ -569,7 +569,7 @@ namespace RoguelikeStory.Editor
         /// </summary>
         private static void AssignStoryUIReferences(GameObject storyUIObj)
         {
-            var storyUI = storyUIObj.GetComponent<StoryUI>();
+            var storyUI = storyUIObj.GetComponent<StoryUIDebug>();
             if (storyUI == null)
             {
                 Debug.LogError("StoryUI component not found!");

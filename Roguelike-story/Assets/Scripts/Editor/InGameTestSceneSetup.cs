@@ -60,7 +60,7 @@ public class InGameTestSceneSetup : Editor
             DestroyImmediate(existingController);
 
         // 기존 StoryUI 삭제 (씬에 잘못 생성된 경우)
-        var existingStoryUI = FindObjectOfType<StoryUI>();
+        var existingStoryUI = FindObjectOfType<StoryUIDebug>();
         if (existingStoryUI != null)
             DestroyImmediate(existingStoryUI.gameObject);
 
@@ -248,10 +248,10 @@ public class InGameTestSceneSetup : Editor
         return go;
     }
 
-    private static StoryUI FindOrCreateStoryUI(GameObject parent)
+    private static StoryUIDebug FindOrCreateStoryUI(GameObject parent)
     {
         // 먼저 씬에서 찾기
-        var existing = FindObjectOfType<StoryUI>();
+        var existing = FindObjectOfType<StoryUIDebug>();
         if (existing != null)
         {
             existing.transform.SetParent(parent.transform, false);
@@ -270,7 +270,7 @@ public class InGameTestSceneSetup : Editor
         var go = new GameObject("StoryUI", typeof(RectTransform));
         go.transform.SetParent(parent.transform, false);
 
-        var storyUI = go.AddComponent<StoryUI>();
+        var storyUI = go.AddComponent<StoryUIDebug>();
 
         var rect2 = go.GetComponent<RectTransform>();
         rect2.anchorMin = Vector2.zero;
@@ -283,7 +283,7 @@ public class InGameTestSceneSetup : Editor
         return storyUI;
     }
 
-    private static void ConnectTestController(GameObject controller, GameObject testPanel, StoryUI storyUI)
+    private static void ConnectTestController(GameObject controller, GameObject testPanel, StoryUIDebug storyUI)
     {
         var testController = controller.GetComponent<StoryTestController>();
         if (testController == null)
