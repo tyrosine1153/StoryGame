@@ -15,6 +15,8 @@ public class StoryUIDebug : StoryUI
     [SerializeField] private TMP_Dropdown slotDropdown;
     [SerializeField] private TMP_Text slotInfoText;
 
+    protected int _currentSaveSlot = 0; // 현재 선택된 세이브 슬롯
+    
     private void Update()
     {
         // 디버그 패널이 활성화되어 있으면 변수 표시 갱신
@@ -24,9 +26,17 @@ public class StoryUIDebug : StoryUI
         }
     }
 
-    protected override void Initialize()
+    private void Initialize()
     {
-        base.Initialize();
+        if (_runner != null) return; // 이미 초기화됨
+
+        _state = new GameState();
+        var repo = new JsonStoryRepository();
+        _evaluator = new SimpleExpressionEvaluator();
+
+        _runner = new StoryRunner(_state, repo, _evaluator);
+        _runner.OnNodeEnter += HandleNode;
+        _runner.OnEnd += HandleEnd;
         InitializeDebugUI();
     }
 

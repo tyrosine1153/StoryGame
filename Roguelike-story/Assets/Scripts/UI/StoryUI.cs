@@ -24,29 +24,25 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
     protected IExpressionEvaluator _evaluator;
     protected DialogueNode _currentDialogue;
     protected int _lineIndex = -1; // 현재 DialogueNode 내 출력한 마지막 인덱스
-    protected int _currentSaveSlot = 0; // 현재 선택된 세이브 슬롯
 
     // 리소스 캐싱 (반복 로드 방지)
     protected readonly Dictionary<string, Sprite> _backgroundCache = new();
 
-    private void Start()
-    {
-        Initialize();
-        _runner.StartChapter("CH1");
-    }
-
     /// <summary>
     /// StoryUI를 초기화합니다 (외부에서 호출 가능).
     /// </summary>
-    protected virtual void Initialize()
+    public void Initialize(StoryRunner runner, GameState state, IExpressionEvaluator evaluator)
     {
-        if (_runner != null) return; // 이미 초기화됨
+        if (_runner != null)
+        {
+            _runner.OnNodeEnter -= HandleNode;
+            _runner.OnEnd -= HandleEnd;
+        }
 
-        _state = new GameState();
-        var repo = new JsonStoryRepository();
-        _evaluator = new SimpleExpressionEvaluator();
+        _state = state;
+        _evaluator = evaluator;
 
-        _runner = new StoryRunner(_state, repo, _evaluator);
+        _runner = runner;
         _runner.OnNodeEnter += HandleNode;
         _runner.OnEnd += HandleEnd;
 
