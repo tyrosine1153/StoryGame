@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic;
 using System.Linq;
+using UI;
 using UnityEngine.EventSystems;
 
 public class StoryUI : MonoBehaviour, IPointerClickHandler
@@ -15,6 +16,8 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
     [SerializeField] protected Transform choicesRoot;
     [SerializeField] protected Button choiceButtonPrefab;
     [SerializeField] protected Button nextButton; // "다음" 버튼(전체 화면 터치와 동일 동작)
+    [SerializeField] private Transform contentsRoot; // 대화 및 선택지 전체 루트
+    [SerializeField] private MultipleChoiceLineWidget choiceLinePrefab;
 
     protected StoryRunner _runner;
     protected GameState _state;
@@ -75,9 +78,6 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
 
     protected void HandleNode(StoryNode node)
     {
-        // 리셋
-        foreach (Transform c in dialogueRoot) Destroy(c.gameObject);
-        foreach (Transform c in choicesRoot) Destroy(c.gameObject);
         _currentDialogue = null;
         _lineIndex = -1;
 
@@ -90,43 +90,32 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
                 break;
 
             case MultipleChoiceNode m:
-                // 질문문도 하나의 말풍선처럼 (변수 치환 적용)
+                var choiceLine = Instantiate(choiceLinePrefab, contentsRoot);
+
+                var questionText = string.Empty;
                 if (!string.IsNullOrEmpty(m.questionText))
                 {
-                    var interpolatedQuestion = _evaluator.Interpolate(m.questionText, _state);
-                    var q = Instantiate(linePrefab, dialogueRoot);
-                    q.Set(null, interpolatedQuestion);
+                    questionText = _evaluator.Interpolate(m.questionText, _state);
                 }
 
-                // 선택지 생성 (조건부 활성화 포함, 변수 치환 적용)
+                var choiceLineData = new List<MultipleChoiceLineWidget.MultipleChoiceLineData>();
                 for (int i = 0; i < m.choices.Count; i++)
                 {
                     var choice = m.choices[i];
-                    var btn = Instantiate(choiceButtonPrefab, choicesRoot);
-                    var btnText = btn.GetComponentInChildren<TMP_Text>();
-
-                    if (btnText != null)
-                    {
-                        // 선택지 텍스트에도 변수 치환 적용
-                        var interpolatedChoiceText = _evaluator.Interpolate(choice.text, _state);
-                        btnText.text = interpolatedChoiceText;
-                    }
-
-                    // 조건 체크하여 버튼 활성화/비활성화
+                    // 선택지 텍스트에도 변수 치환 적용
+                    var interpolatedChoiceText = _evaluator.Interpolate(choice.text, _state);
                     bool isEnabled = IsChoiceEnabled(choice);
-                    btn.interactable = isEnabled;
 
-                    // 비활성화된 선택지는 시각적으로 회색 처리
-                    if (!isEnabled)
+                    choiceLineData.Add(new MultipleChoiceLineWidget.MultipleChoiceLineData
                     {
-                        var colors = btn.colors;
-                        colors.disabledColor = new Color(0.5f, 0.5f, 0.5f, 0.5f);
-                        btn.colors = colors;
-                    }
-
-                    int index = i;
-                    btn.onClick.AddListener(() => _runner.Choose(index));
+                        ChoiceText = interpolatedChoiceText,
+                        ChoiceEnabled = isEnabled,
+                        ChoiceAction = () => _runner.Choose(i)
+                    });
                 }
+                
+                choiceLine.Set(questionText, choiceLineData);
+
                 break;
 
             case SetVariableNode:
@@ -187,7 +176,7 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
             // 캐시 미스 - 리소스 로드
             sprite = Resources.Load<Sprite>($"Backgrounds/{key}");
 
-            if (sprite != null)
+            if (sprite)
             {
                 _backgroundCache[key] = sprite;
             }

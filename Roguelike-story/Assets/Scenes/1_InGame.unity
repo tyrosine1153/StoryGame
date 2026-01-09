@@ -1955,6 +1955,7 @@ MonoBehaviour:
   choiceButtonPrefab: {fileID: 0}
   nextButton: {fileID: 0}
   contentsRoot: {fileID: 0}
+  choiceLinePrefab: {fileID: 0}
 --- !u!1 &6185100522170128517
 GameObject:
   m_ObjectHideFlags: 0
