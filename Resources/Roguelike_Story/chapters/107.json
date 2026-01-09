@@ -1,0 +1,1371 @@
+{
+  "$type": "StoryGraph",
+  "ChapterId": 107,
+  "DefaultTitle": "1분기 일요일 - 쉬는 날",
+  "EntryNodeId": 10701,
+  "Nodes": {
+    "10701": {
+      "$type": "DialogueNode",
+      "id": 10701,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "(새 챕터 시작)"
+        }
+      ],
+      "nextId": 10702,
+      "title": "챕터 시작"
+    },
+    "10702": {
+      "$type": "SetVariableNode",
+      "id": 10702,
+      "varName": "session.condition",
+      "op": "add",
+      "value": "40",
+      "nextId": 10703,
+      "title": "컨디션 +40"
+    },
+    "10703": {
+      "$type": "DialogueNode",
+      "id": 10703,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "일요일 아침, 평화로운 햇살이 창문을 통해 들어온다."
+        }
+      ],
+      "nextId": 10704,
+      "title": "일요일 아침"
+    },
+    "10704": {
+      "$type": "DialogueNode",
+      "id": 10704,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "드디어 주말이다. 어제 등산으로 피곤하지만, 오늘은 푹 쉴 수 있겠지."
+        }
+      ],
+      "nextId": 10705,
+      "title": "쉴 수 있겠지"
+    },
+    "10705": {
+      "$type": "DialogueNode",
+      "id": 10705,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "그런데 어제 밤, 팀장에게서 온 카톡이 떠올랐다."
+        }
+      ],
+      "nextId": 10706,
+      "title": "팀장의 카톡"
+    },
+    "10706": {
+      "$type": "DialogueNode",
+      "id": 10706,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[팀장: 내일 9시까지 이사님 새 집 앞으로 와. 이사 도와드리는 거야.]"
+        }
+      ],
+      "nextId": 10707,
+      "title": "이사 도와드리는 거야"
+    },
+    "10707": {
+      "$type": "DialogueNode",
+      "id": 10707,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "...강요였다. 거절할 수 있는 분위기가 아니었다."
+        }
+      ],
+      "nextId": 10708,
+      "title": "강요였다"
+    },
+    "10708": {
+      "$type": "DialogueNode",
+      "id": 10708,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "일요일에도 쉴 수 없다는 사실에 좌절감이 밀려온다."
+        }
+      ],
+      "nextId": 10709,
+      "title": "일요일에도 쉴 수 없다"
+    },
+    "10709": {
+      "$type": "MultipleChoiceNode",
+      "id": 10709,
+      "questionText": "어떻게 할까?",
+      "choices": [
+        {
+          "text": "9시까지 가야지... 어쩔 수 없다.",
+          "conditions": [],
+          "nextId": 10710
+        },
+        {
+          "text": "아프다고 거짓말이라도 할까?",
+          "conditions": [],
+          "nextId": null
+        }
+      ],
+      "title": "선택: 갈까 말까"
+    },
+    "10710": {
+      "$type": "DialogueNode",
+      "id": 10710,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "9시 정각, 이사님의 새 집 앞."
+        }
+      ],
+      "nextId": 10711,
+      "title": "9시 정각 도착"
+    },
+    "10711": {
+      "$type": "DialogueNode",
+      "id": 10711,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "이미 짐은 집안에 들어와 있는 상태였다. 이사 트럭은 이미 떠난 모양이다."
+        }
+      ],
+      "nextId": 10712,
+      "title": "이미 들어온 짐"
+    },
+    "10712": {
+      "$type": "DialogueNode",
+      "id": 10712,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "거실에서 목소리가 들려온다. 팀장이 이사와 대화 중인 것 같다."
+        }
+      ],
+      "nextId": 10713,
+      "title": "거실에서 목소리"
+    },
+    "10713": {
+      "$type": "DialogueNode",
+      "id": 10713,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[팀장] \"이사님의 새 집 이사 소식을 듣고, 저희 직원들이 자발적으로 나섰습니다! 하하!\""
+        }
+      ],
+      "nextId": 10714,
+      "title": "팀장의 거짓말"
+    },
+    "10714": {
+      "$type": "DialogueNode",
+      "id": 10714,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[이사] \"그래도 개인적인 일인데... 이렇게까지 와줌도 되는 건가...\""
+        }
+      ],
+      "nextId": 10715,
+      "title": "이사의 미안"
+    },
+    "10715": {
+      "$type": "DialogueNode",
+      "id": 10715,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "그 순간, 팀장이 나를 발견했다."
+        }
+      ],
+      "nextId": 10716,
+      "title": "팀장이 발견"
+    },
+    "10716": {
+      "$type": "DialogueNode",
+      "id": 10716,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[팀장] \"어이구! 이제서야 오나? 인사도 안 드리고 뭐 하는 거야!\""
+        }
+      ],
+      "nextId": 10717,
+      "title": "이제서야 오나"
+    },
+    "10717": {
+      "$type": "DialogueNode",
+      "id": 10717,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "나는 서둡러 이사님께 다가가 인사를 드렸다."
+        }
+      ],
+      "nextId": 10718,
+      "title": "이사님께 인사"
+    },
+    "10718": {
+      "$type": "DialogueNode",
+      "id": 10718,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[나] \"안녕하세요, 이사님. 도우러 왔습니다.\""
+        }
+      ],
+      "nextId": 10719,
+      "title": "도우러 왔습니다"
+    },
+    "10719": {
+      "$type": "DialogueNode",
+      "id": 10719,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[이사] \"하아... 그래, 와줘서 고맙네.\""
+        }
+      ],
+      "nextId": 10720,
+      "title": "와줘서 고맙네"
+    },
+    "10720": {
+      "$type": "DialogueNode",
+      "id": 10720,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "이사는 한숨을 쉬며 미안한 표정을 지었다."
+        }
+      ],
+      "nextId": 10721,
+      "title": "이사의 한숨"
+    },
+    "10721": {
+      "$type": "DialogueNode",
+      "id": 10721,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[팀장] \"당연히 해야 하는 일인걸요! 자, 빨리빨리 움직여!\""
+        }
+      ],
+      "nextId": 10722,
+      "title": "당연히 해야 하는 일"
+    },
+    "10722": {
+      "$type": "DialogueNode",
+      "id": 10722,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "팀장이 손짓하며 나를 재촉했다."
+        }
+      ],
+      "nextId": 10723,
+      "title": "팀장의 재촉"
+    },
+    "10723": {
+      "$type": "DialogueNode",
+      "id": 10723,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "가구를 옮기기 시작했다. 어제 등산의 피로가 아직 남아있는지, 몸이 무겁게 느껴진다."
+        }
+      ],
+      "nextId": 10724,
+      "title": "가구 옮기기 시작"
+    },
+    "10724": {
+      "$type": "DialogueNode",
+      "id": 10724,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "무거운 소파를 옮기다가 비틀거렸다."
+        }
+      ],
+      "nextId": 10725,
+      "title": "비틀거림"
+    },
+    "10725": {
+      "$type": "DialogueNode",
+      "id": 10725,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[동료1] \"야, 괜찮아? 어제 물이나 라면 들고 등산하고 무리한 거 아냐?\""
+        }
+      ],
+      "nextId": 10726,
+      "title": "동료의 걱정"
+    },
+    "10726": {
+      "$type": "DialogueNode",
+      "id": 10726,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[동료2] \"몸이 안 좋은 것 같은데... 너는 옮겨놓은 가구나 닦아. 그게 나을 거야.\""
+        }
+      ],
+      "nextId": 10727,
+      "title": "가구나 닦아라"
+    },
+    "10727": {
+      "$type": "MultipleChoiceNode",
+      "id": 10727,
+      "questionText": "어떻게 할까?",
+      "choices": [
+        {
+          "text": "\"괜찮아요. 그래도 같이 하겠습니다.\"",
+          "conditions": [],
+          "nextId": 10728
+        },
+        {
+          "text": "\"그럼 제가 닦을게요.\"",
+          "conditions": [],
+          "nextId": 10732
+        }
+      ],
+      "title": "선택: 옮길까 닦을까"
+    },
+    "10728": {
+      "$type": "DialogueNode",
+      "id": 10728,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[동료1] \"...알았어. 무리하지는 마.\""
+        }
+      ],
+      "nextId": 10729,
+      "title": "무리하지는 마"
+    },
+    "10729": {
+      "$type": "SetVariableNode",
+      "id": 10729,
+      "varName": "session.condition",
+      "op": "add",
+      "value": "-10",
+      "nextId": 10730,
+      "title": "컨디션 -10"
+    },
+    "10730": {
+      "$type": "DialogueNode",
+      "id": 10730,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "계속 무거운 짐을 옮기며 몸이 점점 더 힘들어진다."
+        }
+      ],
+      "nextId": 10731,
+      "title": "힘들어지는 몸"
+    },
+    "10731": {
+      "$type": "DialogueNode",
+      "id": 10731,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "등산의 피로가 누적되어 어깨와 허리가 욱신거린다."
+        }
+      ],
+      "nextId": 10735,
+      "title": "누적된 피로"
+    },
+    "10732": {
+      "$type": "DialogueNode",
+      "id": 10732,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[동료2] \"그래, 무리하지 마. 우리가 할게.\""
+        }
+      ],
+      "nextId": 10756,
+      "title": "우리가 할게"
+    },
+    "10733": {
+      "$type": "DialogueNode",
+      "id": 10733,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "나는 방으로 들어가 옮겨놓은 가구들을 닦기 시작했다."
+        }
+      ],
+      "nextId": 10734,
+      "title": "방으로 이동"
+    },
+    "10734": {
+      "$type": "DialogueNode",
+      "id": 10734,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "모두가 밖에서 무거운 짐을 옮기는 동안, 나홀로 조용히 가구를 닦고 있었다."
+        }
+      ],
+      "nextId": 10735,
+      "title": "조용히 가구 닦기"
+    },
+    "10735": {
+      "$type": "DialogueNode",
+      "id": 10735,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "시간이 흘러 12시가 되었다."
+        }
+      ],
+      "nextId": 10736,
+      "title": "12시 점심시간"
+    },
+    "10736": {
+      "$type": "DialogueNode",
+      "id": 10736,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[이사] \"수고했네들. 점심은 내가 중국집에서 배달 시켜주지. 뭐 먹고 싶은 거 있나?\""
+        }
+      ],
+      "nextId": 10737,
+      "title": "중국집 배달"
+    },
+    "10737": {
+      "$type": "DialogueNode",
+      "id": 10737,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[팀장] \"짜장면요!\""
+        }
+      ],
+      "nextId": 10738,
+      "title": "짜장면요!"
+    },
+    "10738": {
+      "$type": "DialogueNode",
+      "id": 10738,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "팀장이 즉각 외쳤다."
+        }
+      ],
+      "nextId": 10739,
+      "title": "팀장이 외침"
+    },
+    "10739": {
+      "$type": "DialogueNode",
+      "id": 10739,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[이사] \"하하, 그래. 자네들은 어떠나?\""
+        }
+      ],
+      "nextId": 10740,
+      "title": "자네들은?"
+    },
+    "10740": {
+      "$type": "MultipleChoiceNode",
+      "id": 10740,
+      "questionText": "무엇을 시킬까?",
+      "choices": [
+        {
+          "text": "\"저도 짜장면요.\"",
+          "nextId": 10741
+        },
+        {
+          "text": "\"저는 짬뽕 먹고 싶습니다.\"",
+          "nextId": 10743
+        },
+        {
+          "text": "\"탕수육 먹고 싶습니다.\"",
+          "nextId": 10755
+        }
+      ],
+      "title": "선택: 중국집 메뉴"
+    },
+    "10741": {
+      "$type": "DialogueNode",
+      "id": 10741,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[이사] \"그래, 짜장면으로 통일하겠네. 주문하지.\""
+        }
+      ],
+      "nextId": 10742,
+      "title": "짜장면 통일"
+    },
+    "10742": {
+      "$type": "DialogueNode",
+      "id": 10742,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "무난히 넘어갔다."
+        }
+      ],
+      "nextId": 10757,
+      "title": "무난히 넣어감"
+    },
+    "10743": {
+      "$type": "DialogueNode",
+      "id": 10743,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[팀장] \"잘, 즬! 메뉴가 다르면 요리하는 데 오래 걸릴거 아냐! 눈치가 있어야지!\""
+        }
+      ],
+      "nextId": 10744,
+      "title": "눈치가 있어야지!"
+    },
+    "10744": {
+      "$type": "DialogueNode",
+      "id": 10744,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "팀장이 날카롭게 화를 냈다."
+        }
+      ],
+      "nextId": 10745,
+      "title": "팀장이 화냄"
+    },
+    "10745": {
+      "$type": "DialogueNode",
+      "id": 10745,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[이사] \"아니, 괜찮네. 각자 먹고 싶은 걸 시키라고 했잖아.\""
+        }
+      ],
+      "nextId": 10746,
+      "title": "이사가 제지"
+    },
+    "10746": {
+      "$type": "DialogueNode",
+      "id": 10746,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[팀장] \"하지만 이사님...\""
+        }
+      ],
+      "nextId": 10747,
+      "title": "하지만..."
+    },
+    "10747": {
+      "$type": "DialogueNode",
+      "id": 10747,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[이사] \"자네 짬뽕이라고 했지? 주문하지.\""
+        }
+      ],
+      "nextId": 10748,
+      "title": "짬뽕 주문"
+    },
+    "10748": {
+      "$type": "DialogueNode",
+      "id": 10748,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "팀장은 불만스러운 표정으로 나를 노려보았다."
+        }
+      ],
+      "nextId": 10742,
+      "title": "팀장의 노려보기"
+    },
+    "10749": {
+      "$type": "DialogueNode",
+      "id": 10749,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "팀장이 큰 목소리로 화를 냈다."
+        }
+      ],
+      "nextId": 10750,
+      "title": "큰 목소리로 화"
+    },
+    "10750": {
+      "$type": "DialogueNode",
+      "id": 10750,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[팀장] \"이사님 돈으로 자기만 비싼 거 먹으려고? 저러니까 내가 혼내는 거라고!\""
+        }
+      ],
+      "nextId": 10751,
+      "title": "비싼 거 먹으려고?"
+    },
+    "10751": {
+      "$type": "DialogueNode",
+      "id": 10751,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[이사] \"하, 하지만 내가 사겠다고...\""
+        }
+      ],
+      "nextId": 10752,
+      "title": "이사의 당혹"
+    },
+    "10752": {
+      "$type": "DialogueNode",
+      "id": 10752,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[팀장] \"이사님, 이런 애들은 혼내줘야 합니다! 여기 자기 편하자고 온 거라고요!\""
+        }
+      ],
+      "nextId": 10753,
+      "title": "혼내줘야 합니다"
+    },
+    "10753": {
+      "$type": "DialogueNode",
+      "id": 10753,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "이사는 견딜한 표정이지만, 결국 짜장면으로 주문했다."
+        }
+      ],
+      "nextId": 10754,
+      "title": "결국 짜장면"
+    },
+    "10754": {
+      "$type": "DialogueNode",
+      "id": 10754,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "팀장은 승리한 표정으로 나를 노려보았다."
+        }
+      ],
+      "nextId": 10755,
+      "title": "승리한 표정"
+    },
+    "10755": {
+      "$type": "DialogueNode",
+      "id": 10755,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[팀장] \"뭐, 뭐! 비싼 걸 시켜먹네? 염치가 있어야지!\""
+        }
+      ],
+      "nextId": 10749,
+      "title": "염치가 있어야지!"
+    },
+    "10756": {
+      "$type": "SetVariableNode",
+      "id": 10756,
+      "varName": "session.sunday_cleaning",
+      "op": "set",
+      "value": "true",
+      "nextId": 10733,
+      "title": "닦기 플래그 설정"
+    },
+    "10757": {
+      "$type": "DialogueNode",
+      "id": 10757,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "점심을 먹고 다시 일을 시작했다."
+        }
+      ],
+      "nextId": 10758,
+      "title": "점심 후 일 시작"
+    },
+    "10758": {
+      "$type": "IfNode",
+      "id": 10758,
+      "conditions": [
+        {
+          "varName": "session.sunday_cleaning",
+          "op": "==",
+          "value": "true"
+        }
+      ],
+      "trueNextId": 10759,
+      "falseNextId": 10793,
+      "title": "닦기 여부 체크"
+    },
+    "10759": {
+      "$type": "DialogueNode",
+      "id": 10759,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "나는 방으로 돌아가 가구를 닦기 시작했다."
+        }
+      ],
+      "nextId": 10760,
+      "title": "방으로 복귀"
+    },
+    "10760": {
+      "$type": "DialogueNode",
+      "id": 10760,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "선반 위의 장식품들을 조심스럽게 닦고 있는데..."
+        }
+      ],
+      "nextId": 10761,
+      "title": "장식품 닦기"
+    },
+    "10761": {
+      "$type": "DialogueNode",
+      "id": 10761,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "문이 열리며 팀장이 들어왔다."
+        }
+      ],
+      "nextId": 10762,
+      "title": "팀장 등장"
+    },
+    "10762": {
+      "$type": "DialogueNode",
+      "id": 10762,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[팀장] \"오호, 여기서 아주 편하게 일하고 있네?하하.\""
+        }
+      ],
+      "nextId": 10763,
+      "title": "편하게 일하고 있네?"
+    },
+    "10763": {
+      "$type": "DialogueNode",
+      "id": 10763,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "팀장은 비꼬는 듯한 말투로 선반 위의 장식품들을 만지기 시작했다."
+        }
+      ],
+      "nextId": 10764,
+      "title": "장식품 만지기"
+    },
+    "10764": {
+      "$type": "DialogueNode",
+      "id": 10764,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "그러다 갑자기 \"경!\"하는 소리와 함께 장식품이 바닥에 떨어져 산산조각 났다."
+        }
+      ],
+      "nextId": 10765,
+      "title": "장식품 깨짐"
+    },
+    "10765": {
+      "$type": "DialogueNode",
+      "id": 10765,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "순간, 방 안이 얼어붙었다."
+        }
+      ],
+      "nextId": 10766,
+      "title": "얼어붙은 분위기"
+    },
+    "10766": {
+      "$type": "DialogueNode",
+      "id": 10766,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "팀장은 깜짝 놀라 나를 쳐다보다가, 다른 사원들의 발소리가 들리자..."
+        }
+      ],
+      "nextId": 10767,
+      "title": "발소리가 들림"
+    },
+    "10767": {
+      "$type": "DialogueNode",
+      "id": 10767,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[동료1] \"무슨 일이야?\"\n[동료2] \"무슨 소리야?\""
+        }
+      ],
+      "nextId": 10768,
+      "title": "동료들 등장"
+    },
+    "10768": {
+      "$type": "DialogueNode",
+      "id": 10768,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "팀장이 갑자기 큰 목소리로 외쳤다."
+        }
+      ],
+      "nextId": 10769,
+      "title": "팀장의 큰 목소리"
+    },
+    "10769": {
+      "$type": "DialogueNode",
+      "id": 10769,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[팀장] \"너! 조심하라고 했지!\""
+        }
+      ],
+      "nextId": 10770,
+      "title": "조심하라고 했지!"
+    },
+    "10770": {
+      "$type": "MultipleChoiceNode",
+      "id": 10770,
+      "questionText": "\\uc5b4\\ub5bb\\uac8c \\ub300\\uc751\\ud560\\uae4c?",
+      "choices": [
+        {
+          "text": "\"아닙니다! 제가 한 게 아닙니다!\"",
+          "conditions": [],
+          "nextId": 10771
+        },
+        {
+          "text": "\"...죄송합니다.\"",
+          "conditions": [],
+          "nextId": 10775
+        },
+        {
+          "text": "\"팀장님께서 만지시다가...\"",
+          "conditions": [],
+          "nextId": 10780
+        }
+      ],
+      "title": "선택: 대응 방법"
+    },
+    "10771": {
+      "$type": "DialogueNode",
+      "id": 10771,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[동료1] \"저, 저희는 못 봤는데요...\"\n[동료2] \"소리가 나서 와봤을 뿐이에요...\""
+        }
+      ],
+      "nextId": 10772,
+      "title": "동료들 발빼기"
+    },
+    "10772": {
+      "$type": "DialogueNode",
+      "id": 10772,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "다들 발을 빼고 있다."
+        }
+      ],
+      "nextId": 10773,
+      "title": "모두 수동적"
+    },
+    "10773": {
+      "$type": "DialogueNode",
+      "id": 10773,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[이사] \"어떻게 된 건지 모르겠지만, 일단 다치지 않게 잘 치워라. 너무 경황하지 마.\"\n\n이사가 방을 나갔다."
+        }
+      ],
+      "nextId": 10774,
+      "title": "이사의 중재"
+    },
+    "10774": {
+      "$type": "DialogueNode",
+      "id": 10774,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[팀장] \"...오늘은 넌 운이 좋았다.\"\n\n팀장도 방을 나갔다."
+        }
+      ],
+      "nextId": 10796,
+      "title": "운이 좋았다"
+    },
+    "10775": {
+      "$type": "DialogueNode",
+      "id": 10775,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[이사] \"그래... 물건은 물건이니까. 조심했어야지.\"\n\n이사가 한숨을 쉬며 방을 나갔다."
+        }
+      ],
+      "nextId": 10776,
+      "title": "이사의 한숨"
+    },
+    "10776": {
+      "$type": "DialogueNode",
+      "id": 10776,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[팀장] \"진작 노력하게 닦아라. 나중에 변상 얘기 하지.\"\n\n팀장은 만족스러운 표정으로 나갔다."
+        }
+      ],
+      "nextId": 10777,
+      "title": "변상 언급"
+    },
+    "10777": {
+      "$type": "SetVariableNode",
+      "id": 10777,
+      "varName": "session.condition",
+      "op": "add",
+      "value": "-20",
+      "nextId": 10778,
+      "title": "컨디션 -20"
+    },
+    "10778": {
+      "$type": "DialogueNode",
+      "id": 10778,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "내가 깨지도 않은 물건을 뒤집어썼다. 하지만 다른 선택지가 없었다."
+        }
+      ],
+      "nextId": 10779,
+      "title": "뒤집어쓴"
+    },
+    "10779": {
+      "$type": "DialogueNode",
+      "id": 10779,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "멘탈이 붕괴되는 것 같다."
+        }
+      ],
+      "nextId": 10796,
+      "title": "멘탈 붕괴"
+    },
+    "10780": {
+      "$type": "DialogueNode",
+      "id": 10780,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[팀장] \"묐, 뭐라고?!\""
+        }
+      ],
+      "nextId": 10781,
+      "title": "팀장의 경악"
+    },
+    "10781": {
+      "$type": "DialogueNode",
+      "id": 10781,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "팀장의 얼굴이 순간 붉게 달아올랐다."
+        }
+      ],
+      "nextId": 10782,
+      "title": "얼굴이 달아오름"
+    },
+    "10782": {
+      "$type": "DialogueNode",
+      "id": 10782,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[팀장] \"이 새끼가 나한테 뒤집어 씨우려고?!\""
+        }
+      ],
+      "nextId": 10783,
+      "title": "뒤집어 쓰우려고?!"
+    },
+    "10783": {
+      "$type": "DialogueNode",
+      "id": 10783,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "팀장이 갑자기 나를 향해 달려들어 거칠게 밀쳐버렸다."
+        }
+      ],
+      "nextId": 10784,
+      "title": "팀장이 밀침"
+    },
+    "10784": {
+      "$type": "DialogueNode",
+      "id": 10784,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "\"앙!\"\n\n균형을 잃고 뒤로 비틀거리다가..."
+        }
+      ],
+      "nextId": 10785,
+      "title": "균형을 잃음"
+    },
+    "10785": {
+      "$type": "DialogueNode",
+      "id": 10785,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "바닥의 깨진 장식품 조각 위로 넘어졌다."
+        }
+      ],
+      "nextId": 10786,
+      "title": "깨진 조각 위로"
+    },
+    "10786": {
+      "$type": "DialogueNode",
+      "id": 10786,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "\"아앙!\"\n\n날카로운 조각이 손과 팔을 그었다. 피가 흘러내렸다."
+        }
+      ],
+      "nextId": 10787,
+      "title": "유혈사태"
+    },
+    "10787": {
+      "$type": "DialogueNode",
+      "id": 10787,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[동료1] \"헉! 피가...!\"\n[동료2] \"이사님! 이사님!\""
+        }
+      ],
+      "nextId": 10788,
+      "title": "동료들의 비명"
+    },
+    "10788": {
+      "$type": "DialogueNode",
+      "id": 10788,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "사원들이 황급히 이사를 부르며 나를 돕기 위해 달려왔다."
+        }
+      ],
+      "nextId": 10789,
+      "title": "이사를 부름"
+    },
+    "10789": {
+      "$type": "DialogueNode",
+      "id": 10789,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[이사] \"무슨 일이야?! ...119 불러!\""
+        }
+      ],
+      "nextId": 10790,
+      "title": "119 호출"
+    },
+    "10790": {
+      "$type": "SetVariableNode",
+      "id": 10790,
+      "varName": "session.condition",
+      "op": "add",
+      "value": "-30",
+      "nextId": 10791,
+      "title": "컨디션 -30"
+    },
+    "10791": {
+      "$type": "DialogueNode",
+      "id": 10791,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "손과 팔에서 피가 계속 흘러나오고, 통증이 마구 밀려온다."
+        }
+      ],
+      "nextId": 10792,
+      "title": "계속되는 출혈"
+    },
+    "10792": {
+      "$type": "DialogueNode",
+      "id": 10792,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "팀장은 창백한 얼굴로 그 자리에 서 있을 뿐이다."
+        }
+      ],
+      "nextId": 10796,
+      "title": "창백한 팀장"
+    },
+    "10793": {
+      "$type": "DialogueNode",
+      "id": 10793,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "계속 무거운 짐을 옮기며 힘겹게 일했다."
+        }
+      ],
+      "nextId": 10794,
+      "title": "계속 짐 옮기기"
+    },
+    "10794": {
+      "$type": "DialogueNode",
+      "id": 10794,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "팀장은 계속 빨리 움직이라며 재촉하고, 몸은 점점 더 지쳐간다."
+        }
+      ],
+      "nextId": 10795,
+      "title": "팀장의 재촉"
+    },
+    "10795": {
+      "$type": "DialogueNode",
+      "id": 10795,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "어제 등산의 피로가 누적되어 다리가 풀릴 것 같다."
+        }
+      ],
+      "nextId": 10796,
+      "title": "누적되는 피로"
+    },
+    "10796": {
+      "$type": "DialogueNode",
+      "id": 10796,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "오후 5시, 드디어 이사가 끝났다."
+        }
+      ],
+      "nextId": 10797,
+      "title": "오후 5시 이사 종료"
+    },
+    "10797": {
+      "$type": "DialogueNode",
+      "id": 10797,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[이사] \"수고했네들. 덕분에 빨리 끝났어. 고맙다.\""
+        }
+      ],
+      "nextId": 10798,
+      "title": "이사의 감사"
+    },
+    "10798": {
+      "$type": "DialogueNode",
+      "id": 10798,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[팀장] \"이사님을 위해서라면 언제든지요! 하하!\""
+        }
+      ],
+      "nextId": 10799,
+      "title": "팀장의 아첨"
+    },
+    "10799": {
+      "$type": "DialogueNode",
+      "id": 10799,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "이사는 피곳한 표정으로 미소를 짓고는, 모두를 보냈다."
+        }
+      ],
+      "nextId": 10800,
+      "title": "모두를 보냄"
+    },
+    "10800": {
+      "$type": "DialogueNode",
+      "id": 10800,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "집으로 돌아가는 길. 몸도 마음도 지쳐있다."
+        }
+      ],
+      "nextId": 10801,
+      "title": "귀가길"
+    },
+    "10801": {
+      "$type": "DialogueNode",
+      "id": 10801,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "일요일인데도 쉴 수 없었던 하루. 좌절감이 밀려온다."
+        }
+      ],
+      "nextId": 10802,
+      "title": "좌절감"
+    },
+    "10802": {
+      "$type": "IfNode",
+      "id": 10802,
+      "conditions": [
+        {
+          "varName": "perm.flags.104_meeting_accepted",
+          "op": "==",
+          "value": "true"
+        },
+        {
+          "varName": "perm.flags.104_told_truth",
+          "op": "==",
+          "value": "true"
+        }
+      ],
+      "trueNextId": 10803,
+      "falseNextId": 10812,
+      "title": "104챕터 조건 체크"
+    },
+    "10803": {
+      "$type": "DialogueNode",
+      "id": 10803,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "집에 도착하자마자 휴대폰이 울렸다."
+        }
+      ],
+      "nextId": 10804,
+      "title": "이사의 전화"
+    },
+    "10804": {
+      "$type": "DialogueNode",
+      "id": 10804,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "화면에는 '이사님'이라고 표시되어 있다."
+        }
+      ],
+      "nextId": 10805,
+      "title": "화면에 '이사님'"
+    },
+    "10805": {
+      "$type": "DialogueNode",
+      "id": 10805,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[나] \"여보세요, 이사님.\""
+        }
+      ],
+      "nextId": 10806,
+      "title": "여보세요"
+    },
+    "10806": {
+      "$type": "DialogueNode",
+      "id": 10806,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[이사] \"오늘 수고했네. 미안한데... 집에 다시 와줄 수 있나?\""
+        }
+      ],
+      "nextId": 10807,
+      "title": "다시 와달라"
+    },
+    "10807": {
+      "$type": "DialogueNode",
+      "id": 10807,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[나] \"네? 지금요?\""
+        }
+      ],
+      "nextId": 10808,
+      "title": "지금요?"
+    },
+    "10808": {
+      "$type": "DialogueNode",
+      "id": 10808,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[이사] \"그래. 자네한테 할 이야기가 있네. 혹시 부담되다면 미안하지만...\"\n\n이사의 목소리가 진지하게 들렸다."
+        }
+      ],
+      "nextId": 10809,
+      "title": "할 이야기가 있네"
+    },
+    "10809": {
+      "$type": "DialogueNode",
+      "id": 10809,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "[나] \"아니에요, 금방 가겠습니다.\""
+        }
+      ],
+      "nextId": 10810,
+      "title": "금방 가겠습니다"
+    },
+    "10810": {
+      "$type": "DialogueNode",
+      "id": 10810,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "이사는 무엇을 이야기하려는 걸까?"
+        }
+      ],
+      "nextId": 10811,
+      "title": "무엇을 이야기할까?"
+    },
+    "10811": {
+      "$type": "DialogueNode",
+      "id": 10811,
+      "texts": [
+        {
+          "portraitKey": null,
+          "text": "혹시... 팀장에 대한 이야기를 하려는 걸까?"
+        }
+      ],
+      "nextId": 10812,
+      "title": "팀장에 대한 이야기?"
+    },
+    "10812": {
+      "$type": "EndNode",
+      "id": 10812,
+      "endingKey": "chapter",
+      "title": "챕터 종료"
+    }
+  }
+}
