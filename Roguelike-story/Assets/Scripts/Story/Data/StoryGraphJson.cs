@@ -20,8 +20,17 @@ public class StorySerializationBinder : ISerializationBinder
         "MultipleChoiceNode+Choice",
         "Condition",
         "VarValue",
+        // DialogueLine 다형성 타입들
+        "DialogueLine",
+        "TextLine",
+        "ChapterLine",
+        "BackgroundLine",
+        "ImageLine",
+        "EffectLine",
+        "DividerLine",
         "System.Collections.Generic.Dictionary`2[[System.Int32],[StoryNode]]",
         "System.Collections.Generic.List`1[[DialogueNode+TextWithPortrait]]",
+        "System.Collections.Generic.List`1[[DialogueLine]]",
         "System.Collections.Generic.List`1[[MultipleChoiceNode+Choice]]",
         "System.Collections.Generic.List`1[[Condition]]",
         "System.Collections.Generic.Dictionary`2[[System.String],[VarValue]]"
