@@ -7,7 +7,7 @@
       "defaultValue": 100,
       "min": 0,
       "max": 100,
-      "description": "주인공의 정신적/육체적 컨디션. 0이 되면 배드엔딩으로 이동한다."
+      "description": "주인공의 정신적/육체적 컨디션. 0이 되면 배드엔딩. [설정: 101~107 (매 챕터 초기화 +40 및 이벤트별 증감), items(진통제 +10)] [참조: 103(IfNode), 106(IfNode), endings(bad_ending_001: <=0)]"
     },
     {
       "name": "session.medicine_count",
@@ -16,58 +16,56 @@
       "defaultValue": 0,
       "min": 0,
       "max": 100,
-      "description": "현재 보유한 진통제 개수."
-    },
-    {
-      "name": "session.daily_medicine",
-      "displayName": "오늘 복용한 진통제",
-      "type": "number",
-      "defaultValue": 0,
-      "min": 0,
-      "max": 10,
-      "description": "오늘 복용한 진통제 개수. 6개 이상 복용하면 배드엔딩."
+      "description": "현재 보유한 진통제 개수. [설정: 101(약국 구매 +30/+10, 복용 -1), 102~106(복용 -1), items(진통제 -1)] [참조: 없음 (수량 체크 없이 직접 소비)]"
     },
     {
       "name": "session.transport_monday",
       "displayName": "월요일 교통수단",
       "type": "string",
       "defaultValue": "",
-      "description": "월요일에 선택한 출근 교통수단 (subway, bus, walk)."
+      "description": "월요일에 선택한 출근 교통수단. [설정: 101 (subway/bus/walk 중 택1)] [참조: 없음]"
     },
     {
-      "name": "session.had_breakfast",
-      "displayName": "아침 식사 여부",
+      "name": "session.met_subway_char",
+      "displayName": "지하철 캐릭터 조우",
       "type": "boolean",
       "defaultValue": false,
-      "description": "오늘 아침을 먹었는지 여부."
+      "description": "지하철 출퇴근 시 등장하는 캐릭터를 만났는지 여부. [설정: 101~103 (지하철 첫 선택 시 true)] [참조: 101~103(IfNode: 캐릭터 등장 분기)]"
+    },
+    {
+      "name": "session.met_bus_char",
+      "displayName": "버스 캐릭터 조우",
+      "type": "boolean",
+      "defaultValue": false,
+      "description": "버스 출퇴근 시 등장하는 캐릭터를 만났는지 여부. [설정: 101~103 (버스 첫 선택 시 true)] [참조: 101~103(IfNode: 캐릭터 등장 분기)]"
+    },
+    {
+      "name": "session.met_walk_char",
+      "displayName": "도보 캐릭터 조우",
+      "type": "boolean",
+      "defaultValue": false,
+      "description": "도보 출퇴근 시 등장하는 캐릭터를 만났는지 여부. [설정: 101~103 (도보 첫 선택 시 true)] [참조: 101~103(IfNode: 캐릭터 등장 분기)]"
     },
     {
       "name": "session.knows_jeon_incident",
       "displayName": "전문오 사건 인지",
       "type": "boolean",
       "defaultValue": false,
-      "description": "전문오 사건에 대해 알게 되었는지 여부."
+      "description": "전문오 사건에 대해 알게 되었는지 여부. [설정: 101 (동료 대화로 인지 시 true)] [참조: 없음]"
     },
     {
       "name": "session.extra_work",
       "displayName": "추가 업무",
       "type": "boolean",
       "defaultValue": false,
-      "description": "팀장에게 추가 업무를 받았는지 여부."
+      "description": "팀장에게 추가 업무를 받았는지 여부. [설정: 101 (팀장 이벤트에서 true)] [참조: 없음]"
     },
     {
-      "name": "session.had_nap",
-      "displayName": "낮잠 여부",
-      "type": "boolean",
-      "defaultValue": false,
-      "description": "점심시간에 수면실에서 잤는지 여부."
-    },
-    {
-      "name": "perm.flags.witnessed_embezzlement",
+      "name": "perm.flags.102_witnessed_embezzlement",
       "displayName": "횡령 목격",
       "type": "boolean",
       "defaultValue": false,
-      "description": "팀장의 횡령 대화를 목격했는지 여부. 시크릿 엔딩 조건."
+      "description": "1분기 화요일 팀장의 횡령 대화를 목격했는지 여부. 시크릿 엔딩 조건. [설정: 102 (계단에서 목격 시 true)] [참조: 없음 (향후 시크릿 엔딩 분기에서 참조 예정)]"
     },
     {
       "name": "session.medicine_monday",
@@ -75,7 +73,7 @@
       "type": "number",
       "defaultValue": 0,
       "min": 0,
-      "description": "월요일에 복용한 진통제 수량"
+      "description": "월요일에 복용한 진통제 수량. [설정: 101 (진통제 복용 시 +1)] [참조: 없음 (주간 기록용)]"
     },
     {
       "name": "session.medicine_tuesday",
@@ -83,7 +81,7 @@
       "type": "number",
       "defaultValue": 0,
       "min": 0,
-      "description": "화요일에 복용한 진통제 수량"
+      "description": "화요일에 복용한 진통제 수량. [설정: 102 (진통제 복용 시 +1)] [참조: 없음 (주간 기록용)]"
     },
     {
       "name": "session.medicine_wednesday",
@@ -91,7 +89,7 @@
       "type": "number",
       "defaultValue": 0,
       "min": 0,
-      "description": "수요일에 복용한 진통제 수량"
+      "description": "수요일에 복용한 진통제 수량. [설정: 103 (진통제 복용 시 +1)] [참조: 없음 (주간 기록용)]"
     },
     {
       "name": "session.medicine_thursday",
@@ -99,7 +97,7 @@
       "type": "number",
       "defaultValue": 0,
       "min": 0,
-      "description": "목요일에 복용한 진통제 수량"
+      "description": "목요일에 복용한 진통제 수량. [설정: 104 (진통제 복용 시 +1)] [참조: 없음 (주간 기록용)]"
     },
     {
       "name": "session.medicine_friday",
@@ -107,7 +105,7 @@
       "type": "number",
       "defaultValue": 0,
       "min": 0,
-      "description": "금요일에 복용한 진통제 수량"
+      "description": "금요일에 복용한 진통제 수량. [설정: 105 (진통제 복용 시 +1)] [참조: 없음 (주간 기록용)]"
     },
     {
       "name": "session.medicine_saturday",
@@ -115,7 +113,7 @@
       "type": "number",
       "defaultValue": 0,
       "min": 0,
-      "description": "토요일에 복용한 진통제 수량"
+      "description": "토요일에 복용한 진통제 수량. [설정: 106 (진통제 복용 시 +1)] [참조: 없음 (주간 기록용)]"
     },
     {
       "name": "session.medicine_sunday",
@@ -123,7 +121,7 @@
       "type": "number",
       "defaultValue": 0,
       "min": 0,
-      "description": "일요일에 복용한 진통제 수량"
+      "description": "일요일에 복용한 진통제 수량. [설정: 없음 (107에서 미사용)] [참조: 없음]"
     },
     {
       "name": "session.medicine_weekly_total",
@@ -131,23 +129,80 @@
       "type": "number",
       "defaultValue": 0,
       "min": 0,
-      "description": "일주일 동안 총 복용한 진통제 수량"
+      "description": "일주일 동안 총 복용한 진통제 수량. [설정: 101~106 (진통제 복용 시 +1)] [참조: 105(IfNode: 주간 누적 체크)]"
     },
     {
-      "name": "perm.flags.laxative_used",
-      "displayName": "커피에 설사약 타기",
+      "name": "perm.flags.103_laxative_used",
+      "displayName": "1분기 커피에 설사약 타기",
       "type": "boolean",
       "defaultValue": false,
-      "description": "팀장의 커피에 설사약을 타고 말았다",
+      "description": "1분기 수요일 팀장의 커피에 설사약을 탔는지 여부. [설정: 103 (설사약 선택 시 true)] [참조: 105(IfNode: 금요일 후속 이벤트 분기)]",
       "tags": []
     },
     {
-      "name": "perm.flags.1st_officerooftopdown",
+      "name": "perm.flags.103_officerooftopdown",
       "displayName": "1분기 회사옥상에서 추락",
       "type": "boolean",
       "defaultValue": false,
-      "description": "1분기 회사 옥상에서 추락. 실수인 줄 알았는데, 사실은?",
+      "description": "1분기 수요일 회사 옥상에서 추락 이벤트 발생 여부. [설정: 103 (옥상 추락 시 true)] [참조: 없음 (향후 참조 예정)]",
       "tags": []
+    },
+    {
+      "name": "perm.flags.104_meeting_accepted",
+      "displayName": "1분기 목요일 미팅 수락",
+      "type": "boolean",
+      "defaultValue": false,
+      "description": "1분기 목요일 이사의 미팅 제안을 수락했는지 여부. [설정: 104 (미팅 수락 시 true)] [참조: 105(IfNode: 금요일 분기), 107(IfNode: 일요일 분기)]"
+    },
+    {
+      "name": "perm.flags.104_told_truth",
+      "displayName": "1분기 목요일 이사에게 진실 말함",
+      "type": "boolean",
+      "defaultValue": false,
+      "description": "1분기 목요일 이사에게 팀장에 대한 진실을 말했는지 여부. [설정: 104 (진실 고백 시 true)] [참조: 107(IfNode: 일요일 이사 관련 분기)]"
+    },
+    {
+      "name": "perm.flags.103_sunday_cleaning",
+      "displayName": "1분기 일요일 이사님 이사 돕기",
+      "type": "boolean",
+      "defaultValue": false,
+      "description": "1분기 수요일 이사님 일요일 이사 돕기를 약속했는지 여부. [설정: 103 (이사 돕기 약속 시 true), 107 (일요일 실행 시 true)] [참조: 107(IfNode: 일요일 이사 이벤트 발생 여부)]"
+    },
+    {
+      "name": "perm.flags.107_decoration_blamed",
+      "displayName": "1분기 일요일 장식품 덮어씌움",
+      "type": "boolean",
+      "defaultValue": false,
+      "description": "1분기 일요일 이사님 집에서 팀장이 장식품을 깨고 주인공에게 덮어씌웠는지 여부. [설정: 107 (장식품 사건 발생 시 true)] [참조: 107(IfNode: 이사 전화 후 걱정 분기)]"
+    },
+    {
+      "name": "session.no_makgeolli",
+      "displayName": "일요일 막걸리 사왔는지",
+      "type": "boolean",
+      "defaultValue": false,
+      "description": "일요일 막걸리를 사왔는지 여부. [설정: 106 (토요일 이벤트에서 true)] [참조: 106(IfNode: 막걸리 관련 분기)]"
+    },
+    {
+      "name": "session.extra_work_friday",
+      "displayName": "금요일 추가 업무",
+      "type": "boolean",
+      "defaultValue": false,
+      "description": "금요일에 추가 업무를 받았는지 여부. [설정: 105 (팀장 추가 업무 이벤트에서 true)] [참조: 105(IfNode: 금요일 야근 분기)]"
+    },
+    {
+      "name": "session.saturday_hiking",
+      "displayName": "토요일 등산",
+      "type": "boolean",
+      "defaultValue": false,
+      "description": "토요일 등산 계획 여부. [설정: 105 (금요일 등산 약속 시 true)] [참조: 없음 (106에서 참조 예정)]"
+    },
+    {
+      "name": "session.daily_medicine",
+      "displayName": "오늘 복용 진통제",
+      "type": "number",
+      "defaultValue": 0,
+      "min": 0,
+      "description": "오늘 하루 동안 복용한 진통제 수량. [설정: items(진통제 사용 시 +1)] [참조: endings(bad_ending_002: >=6이면 약물 과다 배드엔딩)]"
     }
   ]
 }

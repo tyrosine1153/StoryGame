@@ -5,8 +5,8 @@
   "EntryNodeId": 10001,
   "Nodes": {
     "10001": {
-      "id": 10001,
       "$type": "SetVariableNode",
+      "id": 10001,
       "varName": "session.condition",
       "op": "add",
       "value": 40,
@@ -18,10 +18,11 @@
       "id": 10002,
       "texts": [
         {
-          "portraitKey": null,
+          "portraitKey": "narrator",
           "text": "토요일 새벽"
         }
       ],
+      "backgroundImage": "",
       "nextId": 10003,
       "title": "토요일 새벽"
     },
@@ -66,6 +67,7 @@
           "text": "한숨을 쉬며 씻으러 간다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10004,
       "title": "알람과 등산 준비"
     },
@@ -106,6 +108,7 @@
           "text": "그때, 핸드폰이 울린다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10005,
       "title": "마트에서 장보기"
     },
@@ -138,6 +141,7 @@
           "text": "명백한 도둑질이다. 하지만 주변에 마트 직원은 보이지 않는다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10006,
       "title": "도둑질 목격"
     },
@@ -169,7 +173,7 @@
       "id": 10007,
       "varName": "session.condition",
       "op": "add",
-      "value": "-2",
+      "value": -2,
       "nextId": 10008,
       "title": "컨디션 -2"
     },
@@ -210,6 +214,7 @@
           "text": "한숨을 쉬다. 착잡한 기분이 든다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10018,
       "title": "양심의 가책"
     },
@@ -238,6 +243,7 @@
           "text": "마트 직원 몇명이 서둔러 달려온다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10010,
       "title": "소리침"
     },
@@ -270,6 +276,7 @@
           "text": "사람들이 나를 보며 수근대고, 마트 직원이 다가와 감사하다고 말한다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10011,
       "title": "커플 도망"
     },
@@ -294,6 +301,7 @@
           "text": "카트를 밀고 계산대로 향한다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10018,
       "title": "시선의 힘 독백"
     },
@@ -326,6 +334,7 @@
           "text": "도둑질 하시면 안 되죠. 다시 놓으세요."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10013,
       "title": "가서 말림"
     },
@@ -358,6 +367,7 @@
           "text": "둘이 멱살을 잡고 다툼다. 주변 사람들의 시선이 모여든다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10014,
       "title": "멱살 잡힘"
     },
@@ -386,6 +396,7 @@
           "text": "두 사람이 서로 눈빛을 교환한다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10015,
       "title": "몸싸움 발생"
     },
@@ -394,7 +405,7 @@
       "id": 10015,
       "varName": "session.condition",
       "op": "add",
-      "value": "-4",
+      "value": -4,
       "nextId": 10016,
       "title": "컨디션 -4"
     },
@@ -419,6 +430,7 @@
           "text": "사람들이 수근대며 나를 본다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10017,
       "title": "욕설과 도망"
     },
@@ -447,6 +459,7 @@
           "text": "한숨을 쉬다. 카트를 밀고 계산대로 향한다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10018,
       "title": "날벼락 독백"
     },
@@ -499,6 +512,7 @@
           "text": "알았지? 늦으면 죽는다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10019,
       "title": "팀장 전화 - 막걸리 요구"
     },
@@ -525,7 +539,7 @@
       "id": 10020,
       "varName": "session.condition",
       "op": "add",
-      "value": "-3",
+      "value": -3,
       "nextId": 10021,
       "title": "컨디션 -3"
     },
@@ -558,6 +572,7 @@
           "text": "짐을 차에 싣는다. 트럭크가 가득 차 버렸다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10024,
       "title": "막걸리 구매"
     },
@@ -595,6 +610,7 @@
           "text": "짐을 차에 싣는다. 생수와 라면만으로도 트럭크가 거의 차 버렸다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10024,
       "title": "막걸리 거부"
     },
@@ -619,6 +635,7 @@
           "text": "지금 한 알 먹으면 좀 나아질까?"
         }
       ],
+      "backgroundImage": "",
       "nextId": 10025,
       "title": "마트 나오며 두통"
     },
@@ -645,25 +662,25 @@
       "id": 10026,
       "varName": "session.medicine_count",
       "op": "add",
-      "value": "-1",
+      "value": -1,
       "nextId": 10027,
       "title": "소지한 진통제 -1"
     },
     "10027": {
       "$type": "SetVariableNode",
       "id": 10027,
-      "varName": "session.medicine_taken",
+      "varName": "session.medicine_saturday",
       "op": "add",
-      "value": "1",
+      "value": 1,
       "nextId": 10028,
       "title": "토요일 복용 진통제 +1"
     },
     "10028": {
-      "id": 10028,
       "$type": "SetVariableNode",
+      "id": 10028,
       "varName": "session.medicine_weekly_total",
-      "op": "set",
-      "value": "",
+      "op": "add",
+      "value": 1,
       "nextId": 10029,
       "title": "일주일 누적 복용 진통제 +1"
     },
@@ -689,6 +706,7 @@
           "text": "조금 나아지는 것 같다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10033,
       "title": "진통제 복용"
     },
@@ -697,7 +715,7 @@
       "id": 10031,
       "varName": "session.condition",
       "op": "add",
-      "value": "-1",
+      "value": -1,
       "nextId": 10032
     },
     "10032": {
@@ -713,6 +731,7 @@
           "text": "약에 의존하면 나중엔 더 힘들어진다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10033,
       "title": "진통제 거부"
     },
@@ -749,6 +768,7 @@
           "text": "생수 12kg, 라면 한 상자. 무거워 죽겠다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10034,
       "title": "북한산 입구 도착"
     },
@@ -793,6 +813,7 @@
           "text": "다들 미안해하면서도 고마워한다. 그래, 이런 말이라도 들으면 낫지."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10035,
       "title": "동료들과 짐 나누기"
     },
@@ -829,6 +850,7 @@
           "text": "팀장이 돌아서려 한다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10036,
       "title": "팀장의 핀잔"
     },
@@ -895,6 +917,7 @@
           "text": "오늘 등산 끝나고 보자. 너 진짜 각오해."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10038,
       "title": "막걸리 안 샀을 때 팀장 화냄"
     },
@@ -903,7 +926,7 @@
       "id": 10038,
       "varName": "session.condition",
       "op": "add",
-      "value": "-1",
+      "value": -1,
       "nextId": 10039,
       "title": "컨디션 -1 (막걸리 없음)"
     },
@@ -952,6 +975,7 @@
           "text": "팀장이 돌아서 실장들 쪽으로 간다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10040,
       "title": "팀장과 대화"
     },
@@ -1000,6 +1024,7 @@
           "text": "짐을 멘다. 무겠다. 진짜 무겠다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10041,
       "title": "임원들 짐 챙기기"
     },
@@ -1008,7 +1033,7 @@
       "id": 10041,
       "varName": "session.condition",
       "op": "add",
-      "value": "-5",
+      "value": -5,
       "nextId": 10042,
       "title": "컨디션 -5"
     },
@@ -1045,6 +1070,7 @@
           "text": "이를 악무는다. 참아야 한다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10043,
       "title": "등산 시작"
     },
@@ -1097,6 +1123,7 @@
           "text": "무거운 가방에 외투까지. 짐꾼이 따로 없다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10044,
       "title": "팀장 수발"
     },
@@ -1133,6 +1160,7 @@
           "text": "팀장이 앞서 간다. 할아버지는 여전히 혼자 앉아 있다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10045,
       "title": "할아버지 발견"
     },
@@ -1187,6 +1215,7 @@
           "text": "할아버지가 갑자기 버럭 소리를 지른다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10047,
       "title": "할아버지에게 다가감"
     },
@@ -1223,6 +1252,7 @@
           "text": "기분이 나빠다. 하지만 한편으론 걱정도 된다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10048,
       "title": "할아버지 버럭"
     },
@@ -1263,6 +1293,7 @@
           "text": "나는 여전히 할아버지가 내려가는 방향을 바라본다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10049,
       "title": "팀장 반응"
     },
@@ -1329,6 +1360,7 @@
           "text": "그렇게 말하며 스스로를 달랜다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10051,
       "title": "팀장 욕먹음"
     },
@@ -1337,7 +1369,7 @@
       "id": 10051,
       "varName": "session.condition",
       "op": "add",
-      "value": "-3",
+      "value": -3,
       "nextId": 10052
     },
     "10052": {
@@ -1369,6 +1401,7 @@
           "text": "그렇게 3시간이 지났다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10053,
       "title": "등산 중"
     },
@@ -1377,7 +1410,7 @@
       "id": 10053,
       "varName": "session.condition",
       "op": "add",
-      "value": "-5",
+      "value": -5,
       "nextId": 10054,
       "title": "컨디션 -5"
     },
@@ -1418,6 +1451,7 @@
           "text": "나는 옆에서 가쁘게 숨을 고른다. 아무도 날 신경 쓰지 않는다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10055,
       "title": "정상 도착"
     },
@@ -1428,7 +1462,7 @@
         {
           "varName": "session.condition",
           "op": "<=",
-          "value": "10"
+          "value": 10
         }
       ],
       "trueNextId": 10056,
@@ -1438,68 +1472,20 @@
     "10056": {
       "$type": "MultipleChoiceNode",
       "id": 10056,
-      "texts": [
-        {
-          "portraitKey": "narrator",
-          "text": "그때, 나를 부른다.."
-        },
-        {
-          "portraitKey": "team_chief",
-          "text": "야!! 너 일로 와!!"
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "낮은 목소리. 날카로운 눈빛. 무거운 몸을 일으켜 다가가니 뭐가 문젠지 또 화풀이를 한다."
-        },
-        {
-          "portraitKey": "team_chief",
-          "text": "너 지금 뭐 하는 거야? 분위기 안 살펴?"
-        },
-        {
-          "portraitKey": "player",
-          "text": "...짐이 무거웠어서.."
-        },
-        {
-          "portraitKey": "team_chief",
-          "text": "짐이 무거웠어? 그러면 헬스장을 다녔야지. 체력 관리도 못 하는 놈이 무슨 직장생활을 해?"
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "머리가 핑 돈다. 피가 거꾸로 흐르는 느낌이다."
-        },
-        {
-          "portraitKey": "team_chief",
-          "text": "너 그렇게 일할 거면 그냥 그만둘래? 어?"
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "팀장이 손가락으로 내 어깨를 콕콕 찌른다."
-        },
-        {
-          "portraitKey": "team_chief",
-          "text": "왜 말을 안 해? 네 주제에 아는 게 있어?"
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "보는 눈이 없다. 다들 앞에서 경치를 보고 있다."
-        },
-        {
-          "portraitKey": "narrator",
-          "text": "정상 뒤편엔 낭떠러지가 있다."
-        }
-      ],
-      "title": "팀장의 구박",
       "questionText": "어떻게 할까?",
       "choices": [
         {
           "text": "하자!",
+          "conditions": [],
           "nextId": 10057
         },
         {
           "text": "그냥 비위나 맞추자..",
+          "conditions": [],
           "nextId": 10060
         }
-      ]
+      ],
+      "title": "팀장의 구박"
     },
     "10057": {
       "$type": "DialogueNode",
@@ -1514,6 +1500,7 @@
           "text": "나는 팀장을 향해 손을 뻗었다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10058
     },
     "10058": {
@@ -1537,6 +1524,7 @@
           "text": "내 몸이 육중한 팀장의 무게에 딸려간다.. 그래, 차라리 이게 나을지도.."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10059
     },
     "10059": {
@@ -1566,6 +1554,7 @@
           "text": "제가 사진 찍어드릴게요. 저기 경치 좋은 곳에서요."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10061
     },
     "10061": {
@@ -1585,6 +1574,7 @@
           "text": "나는 휴대폰으로 사진을 몇 장 찍어주었다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10062
     },
     "10062": {
@@ -1592,7 +1582,7 @@
       "id": 10062,
       "varName": "session.condition",
       "op": "add",
-      "value": "-5",
+      "value": -5,
       "nextId": 10063
     },
     "10063": {
@@ -1612,6 +1602,7 @@
           "text": "오늘도 하루를 무사히 마쳤다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10064
     },
     "10064": {
@@ -1650,6 +1641,7 @@
           "text": "이 정도면 버틸 만하다. 아직은."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10066,
       "title": "평화로운 정상"
     },
@@ -1685,6 +1677,7 @@
           "text": "가방에서 진통제가 만져진다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10068,
       "title": "스트레스성 두통"
     },
@@ -1711,7 +1704,7 @@
       "id": 10069,
       "varName": "session.medicine_count",
       "op": "add",
-      "value": "-1",
+      "value": -1,
       "nextId": 10070,
       "title": "소지한 진통제 -1"
     },
@@ -1720,15 +1713,15 @@
       "id": 10070,
       "varName": "session.medicine_saturday",
       "op": "add",
-      "value": "1",
+      "value": 1,
       "nextId": 10071,
       "title": "토요일 복용 진통제 +1"
     },
     "10071": {
-      "id": 10071,
       "$type": "SetVariableNode",
+      "id": 10071,
       "varName": "session.medicine_weekly_total",
-      "op": "set",
+      "op": "add",
       "value": 1,
       "nextId": 10072,
       "title": "일주일 누적 복용 진통제"
@@ -1747,7 +1740,7 @@
       "id": 10073,
       "varName": "session.condition",
       "op": "add",
-      "value": "-1",
+      "value": -1,
       "nextId": 10074
     },
     "10074": {
@@ -1763,6 +1756,7 @@
           "text": "머리가 아프지만 참을 수 있다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10075,
       "title": "진통제 거부 2"
     },
@@ -1779,6 +1773,7 @@
           "text": "조금 나아지는 것 같다. 이제 할아버지를 찾아야지."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10076,
       "title": "진통제 복용 2"
     },
@@ -1807,6 +1802,7 @@
           "text": "다시 천천히 올라가며 주변을 살펴다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10077,
       "title": "할아버지 추적"
     },
@@ -1835,6 +1831,7 @@
           "text": "급히 내려오다가 비틀거리며 길 아닌 곳으로 굴러 떨어진 듯하다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10078,
       "title": "신음소리 발견"
     },
@@ -1863,6 +1860,7 @@
           "text": "바위에 머리를 부딪혀서 피가 흐르고 있다. 정신을 잃고 신음소리만 흘린다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10079,
       "title": "119 전화, 발견"
     },
@@ -1895,6 +1893,7 @@
           "text": "그렇게 한참을 기다린다. 119 구조대가 도착한다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10080,
       "title": "응급처치"
     },
@@ -1923,6 +1922,7 @@
           "text": "가슴이 떨린다. 올바른 선택이었다는 확신이 든다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10081,
       "title": "119와 하산"
     },
@@ -1931,7 +1931,7 @@
       "id": 10081,
       "varName": "session.condition",
       "op": "add",
-      "value": "-10",
+      "value": -10,
       "nextId": 10082
     },
     "10082": {
@@ -1959,6 +1959,7 @@
           "text": "올라가는 길에 내려오는 동료들이 보인다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10083,
       "title": "팀장 부재중 전화"
     },
@@ -1983,6 +1984,7 @@
           "text": "팀장이 내게 다가오더니 내 손에 들린 구겨진 외투를 본다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10084,
       "title": "팀장과 임원진 만남"
     },
@@ -2023,6 +2025,7 @@
           "text": "팀장이 길길이 날뚴다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10085,
       "title": "팀장 폭발"
     },
@@ -2062,6 +2065,7 @@
           "text": "하지만 막걸리 4병까지 더해진 무게가 어깨를 짓누른다."
         }
       ],
+      "backgroundImage": "",
       "nextId": 10087,
       "title": "막걸리 샀을 때 팀장 만족"
     },
@@ -2070,7 +2074,7 @@
       "id": 10087,
       "varName": "session.condition",
       "op": "add",
-      "value": "-3",
+      "value": -3,
       "nextId": 10039,
       "title": "컨디션 -3 (막걸리 무게)"
     }

@@ -267,6 +267,90 @@
         "normal": "thug_normal",
         "angry": "thug_angry"
       }
+    },
+    {
+      "id": 20023,
+      "name": "사장",
+      "key": "ceo",
+      "role": "상사",
+      "lore": "회사의 대표이사. 주요 의사결정을 내리는 인물.",
+      "portrait": "",
+      "halfBody": "",
+      "expressions": {
+        "normal": "ceo_normal"
+      }
+    },
+    {
+      "id": 20024,
+      "name": "동료 A",
+      "key": "colleague_a",
+      "role": "동료",
+      "lore": "회사의 이름 있는 동료. 특정 상황에서 대화에 참여한다.",
+      "portrait": "",
+      "halfBody": "",
+      "expressions": {
+        "normal": "colleague_a_normal"
+      }
+    },
+    {
+      "id": 20025,
+      "name": "동료 B",
+      "key": "colleague_b",
+      "role": "동료",
+      "lore": "회사의 이름 있는 동료. 특정 상황에서 대화에 참여한다.",
+      "portrait": "",
+      "halfBody": "",
+      "expressions": {
+        "normal": "colleague_b_normal"
+      }
+    },
+    {
+      "id": 20026,
+      "name": "동료들",
+      "key": "colleagues",
+      "role": "엑스트라",
+      "lore": "여러 명의 동료가 함께 등장하는 장면에서 사용된다.",
+      "portrait": "",
+      "halfBody": "",
+      "expressions": {
+        "normal": "colleagues_normal"
+      }
+    },
+    {
+      "id": 20027,
+      "name": "남자 도둑",
+      "key": "male_thief",
+      "role": "엑스트라",
+      "lore": "토요일 에피소드에 등장하는 남성 도둑.",
+      "portrait": "",
+      "halfBody": "",
+      "expressions": {
+        "normal": "male_thief_normal"
+      }
+    },
+    {
+      "id": 20028,
+      "name": "여자 도둑",
+      "key": "female_thief",
+      "role": "엑스트라",
+      "lore": "토요일 에피소드에 등장하는 여성 도둑.",
+      "portrait": "",
+      "halfBody": "",
+      "expressions": {
+        "normal": "female_thief_normal"
+      }
+    },
+    {
+      "id": 20029,
+      "name": "노인",
+      "key": "old_man",
+      "role": "조연",
+      "lore": "토요일 에피소드에 등장하는 노인.",
+      "portrait": "",
+      "halfBody": "",
+      "expressions": {
+        "normal": "old_man_normal"
+      }
     }
   ]
 }

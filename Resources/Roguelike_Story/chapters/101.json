@@ -5,8 +5,8 @@
   "EntryNodeId": 10001,
   "Nodes": {
     "10001": {
-      "id": 10001,
       "$type": "SetVariableNode",
+      "id": 10001,
       "varName": "session.condition",
       "op": "add",
       "value": 40,
@@ -16,7 +16,6 @@
     "10002": {
       "$type": "DialogueNode",
       "id": 10002,
-      "nextId": 10003,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -32,12 +31,12 @@
         }
       ],
       "backgroundImage": 30019,
+      "nextId": 10003,
       "title": "월요일 아침"
     },
     "10003": {
       "$type": "DialogueNode",
       "id": 10003,
-      "nextId": 10004,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -60,7 +59,8 @@
           "text": "또 빌어먹을 아침이 왔네..."
         }
       ],
-      "backgroundImage": "char_room_003",
+      "backgroundImage": 30020,
+      "nextId": 10004,
       "title": "월요일 아침_진통제 없음"
     },
     "10004": {
@@ -79,23 +79,23 @@
     "10005": {
       "$type": "SetVariableNode",
       "id": 10005,
-      "nextId": 10006,
       "varName": "session.condition",
       "op": "add",
-      "value": "-5",
+      "value": -5,
+      "nextId": 10006,
       "title": "컨디션 -5"
     },
     "10006": {
       "$type": "DialogueNode",
       "id": 10006,
-      "nextId": 10007,
       "texts": [
         {
           "portraitKey": "narrator",
           "text": "어느새 해가 뜨고 있다. 아마 지금 좀비처럼 흐느적대며 걷고 있는 저 사람들은 다 출근하는 거겠지... 나도 별다를 바 없는 꼴일 거다."
         }
       ],
-      "backgroundImage": "apartment_front",
+      "backgroundImage": 30002,
+      "nextId": 10007,
       "title": "출근을 해야하는 현실에대한 감상"
     },
     "10007": {
@@ -124,25 +124,24 @@
     "10008": {
       "$type": "SetVariableNode",
       "id": 10008,
-      "nextId": 10009,
       "varName": "session.condition",
       "op": "add",
-      "value": "-8",
+      "value": -8,
+      "nextId": 10009,
       "title": "컨디션 -8"
     },
     "10009": {
       "$type": "SetVariableNode",
       "id": 10009,
-      "nextId": 10010,
       "varName": "session.transport_monday",
       "op": "set",
       "value": "subway",
+      "nextId": 10010,
       "title": "교통수단_지하철"
     },
     "10010": {
       "$type": "DialogueNode",
       "id": 10010,
-      "nextId": 10011,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -157,13 +156,13 @@
           "text": "지하철을 기다리는 동안 머리가 핑 돈다. 아침을 안 먹어서 그런가? 아니면 어제 약을 너무 많이 먹었나..."
         }
       ],
-      "backgroundImage": "subway_station",
+      "backgroundImage": 30003,
+      "nextId": 10105,
       "title": "지하철역 도착"
     },
     "10011": {
       "$type": "DialogueNode",
       "id": 10011,
-      "nextId": 10019,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -171,30 +170,30 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10019,
       "title": "지하철역 출구_편의점 발견"
     },
     "10012": {
       "$type": "SetVariableNode",
       "id": 10012,
-      "nextId": 10013,
       "varName": "session.condition",
       "op": "add",
-      "value": "-5",
+      "value": -5,
+      "nextId": 10013,
       "title": "컨디션 -5 (버스)"
     },
     "10013": {
       "$type": "SetVariableNode",
       "id": 10013,
-      "nextId": 10014,
       "varName": "session.transport_monday",
       "op": "set",
       "value": "bus",
+      "nextId": 10014,
       "title": "교통수단_버스"
     },
     "10014": {
       "$type": "DialogueNode",
       "id": 10014,
-      "nextId": 10015,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -209,13 +208,13 @@
           "text": "시끄러운 수다 소리가 귓가를 맴돈다. 기운이 넘쳐 보이는 것이 역시 어린게 최고다."
         }
       ],
-      "backgroundImage": "bus_stop",
+      "backgroundImage": 30004,
+      "nextId": 10106,
       "title": "버스 정류장"
     },
     "10015": {
       "$type": "DialogueNode",
       "id": 10015,
-      "nextId": 10019,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -223,21 +222,21 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10019,
       "title": "버스 하차_편의점 발견"
     },
     "10016": {
       "$type": "SetVariableNode",
       "id": 10016,
-      "nextId": 10017,
       "varName": "session.transport_monday",
       "op": "set",
       "value": "walk",
+      "nextId": 10017,
       "title": "교통수단_도보"
     },
     "10017": {
       "$type": "DialogueNode",
       "id": 10017,
-      "nextId": 10018,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -248,13 +247,13 @@
           "text": "거리엔 나처럼 터덜터덜 걷는 직장인들 뿐이다. 다들 표정이 비슷하다. 월요병이란 게 정말 있나 보다."
         }
       ],
-      "backgroundImage": "city_street",
+      "backgroundImage": 30005,
+      "nextId": 10107,
       "title": "도보 출근"
     },
     "10018": {
       "$type": "DialogueNode",
       "id": 10018,
-      "nextId": 10019,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -262,12 +261,12 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10019,
       "title": "도보 도착_편의점 발견"
     },
     "10019": {
       "$type": "DialogueNode",
       "id": 10019,
-      "nextId": 10020,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -282,7 +281,8 @@
           "text": "알바생의 기계적인 인사에 적당히 고개를 숙이는 인사를하고 이동한다. 빠르고 쉽게 먹을만한걸 골라야지."
         }
       ],
-      "backgroundImage": "convenience_store",
+      "backgroundImage": 30006,
+      "nextId": 10020,
       "title": "편의점 입장"
     },
     "10020": {
@@ -306,7 +306,6 @@
     "10021": {
       "$type": "DialogueNode",
       "id": 10021,
-      "nextId": 10022,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -322,21 +321,12 @@
         }
       ],
       "backgroundImage": "",
-      "title": "삼각김밥과 우유 구매"
-    },
-    "10022": {
-      "$type": "SetVariableNode",
-      "id": 10022,
       "nextId": 10024,
-      "varName": "session.had_breakfast",
-      "op": "set",
-      "value": "true",
-      "title": "아침 식사함"
+      "title": "삼각김밥과 우유 구매"
     },
     "10023": {
       "$type": "DialogueNode",
       "id": 10023,
-      "nextId": 10024,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -344,12 +334,12 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10024,
       "title": "아침 건너뜀"
     },
     "10024": {
       "$type": "DialogueNode",
       "id": 10024,
-      "nextId": 10025,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -364,7 +354,8 @@
           "text": "아직 안 왔나? 언제나 일찍 오더니..."
         }
       ],
-      "backgroundImage": "office_001",
+      "backgroundImage": 30007,
+      "nextId": 10025,
       "title": "사무실 도착_전문오 부재"
     },
     "10025": {
@@ -393,7 +384,6 @@
     "10026": {
       "$type": "DialogueNode",
       "id": 10026,
-      "nextId": 10027,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -409,12 +399,12 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10027,
       "title": "전문오에게 문자"
     },
     "10027": {
       "$type": "DialogueNode",
       "id": 10027,
-      "nextId": 10028,
       "texts": [
         {
           "portraitKey": "player",
@@ -438,21 +428,21 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10028,
       "title": "전문오 어머니 전화"
     },
     "10028": {
       "$type": "SetVariableNode",
       "id": 10028,
-      "nextId": 10034,
       "varName": "session.knows_jeon_incident",
       "op": "set",
       "value": "true",
+      "nextId": 10034,
       "title": "전문오 사건 인지 (문자)"
     },
     "10029": {
       "$type": "DialogueNode",
       "id": 10029,
-      "nextId": 10030,
       "texts": [
         {
           "portraitKey": "player",
@@ -468,12 +458,12 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10030,
       "title": "동료에게 물어봄"
     },
     "10030": {
       "$type": "DialogueNode",
       "id": 10030,
-      "nextId": 10031,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -489,12 +479,12 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10031,
       "title": "뉴스 기사 확인"
     },
     "10031": {
       "$type": "DialogueNode",
       "id": 10031,
-      "nextId": 10032,
       "texts": [
         {
           "portraitKey": "ahn_taeho",
@@ -514,21 +504,21 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10032,
       "title": "동료들 메신저 반응"
     },
     "10032": {
       "$type": "SetVariableNode",
       "id": 10032,
-      "nextId": 10034,
       "varName": "session.knows_jeon_incident",
       "op": "set",
       "value": "true",
+      "nextId": 10034,
       "title": "전문오 사건 인지 (동료)"
     },
     "10033": {
       "$type": "DialogueNode",
       "id": 10033,
-      "nextId": 10034,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -540,12 +530,12 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10034,
       "title": "지각으로 무시"
     },
     "10034": {
       "$type": "DialogueNode",
       "id": 10034,
-      "nextId": 10035,
       "texts": [
         {
           "portraitKey": "team_chief",
@@ -561,12 +551,12 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10035,
       "title": "팀장 등장"
     },
     "10035": {
       "$type": "DialogueNode",
       "id": 10035,
-      "nextId": 10036,
       "texts": [
         {
           "portraitKey": "team_chief",
@@ -586,12 +576,12 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10036,
       "title": "팀장의 전문오 비난"
     },
     "10036": {
       "$type": "DialogueNode",
       "id": 10036,
-      "nextId": 10037,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -603,6 +593,7 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10037,
       "title": "팀장과 눈 마주침"
     },
     "10037": {
@@ -631,16 +622,15 @@
     "10038": {
       "$type": "SetVariableNode",
       "id": 10038,
-      "nextId": 10039,
       "varName": "session.condition",
       "op": "add",
-      "value": "-5",
+      "value": -5,
+      "nextId": 10039,
       "title": "컨디션 -5 (반박)"
     },
     "10039": {
       "$type": "DialogueNode",
       "id": 10039,
-      "nextId": 10040,
       "texts": [
         {
           "portraitKey": "player",
@@ -660,12 +650,12 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10040,
       "title": "출근시간 5분 전 반박"
     },
     "10040": {
       "$type": "DialogueNode",
       "id": 10040,
-      "nextId": 10041,
       "texts": [
         {
           "portraitKey": "team_chief",
@@ -689,30 +679,30 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10041,
       "title": "팀장 고함_기획안 수정 지시"
     },
     "10041": {
       "$type": "SetVariableNode",
       "id": 10041,
-      "nextId": 10050,
       "varName": "session.extra_work",
       "op": "set",
       "value": "true",
+      "nextId": 10050,
       "title": "추가 업무 부여 (반박)"
     },
     "10042": {
       "$type": "SetVariableNode",
       "id": 10042,
-      "nextId": 10043,
       "varName": "session.condition",
       "op": "add",
-      "value": "-2",
+      "value": -2,
+      "nextId": 10043,
       "title": "컨디션 -2 (사과)"
     },
     "10043": {
       "$type": "DialogueNode",
       "id": 10043,
-      "nextId": 10044,
       "texts": [
         {
           "portraitKey": "player",
@@ -732,12 +722,12 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10044,
       "title": "사과함"
     },
     "10044": {
       "$type": "DialogueNode",
       "id": 10044,
-      "nextId": 10045,
       "texts": [
         {
           "portraitKey": "player",
@@ -749,30 +739,30 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10045,
       "title": "기획안 수정 수락"
     },
     "10045": {
       "$type": "SetVariableNode",
       "id": 10045,
-      "nextId": 10050,
       "varName": "session.extra_work",
       "op": "set",
       "value": "true",
+      "nextId": 10050,
       "title": "추가 업무 부여 (사과)"
     },
     "10046": {
       "$type": "SetVariableNode",
       "id": 10046,
-      "nextId": 10047,
       "varName": "session.condition",
       "op": "add",
-      "value": "-1",
+      "value": -1,
+      "nextId": 10047,
       "title": "컨디션 -1 (침묵)"
     },
     "10047": {
       "$type": "DialogueNode",
       "id": 10047,
-      "nextId": 10048,
       "texts": [
         {
           "portraitKey": "player",
@@ -792,12 +782,12 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10048,
       "title": "침묵으로 대응"
     },
     "10048": {
       "$type": "DialogueNode",
       "id": 10048,
-      "nextId": 10049,
       "texts": [
         {
           "portraitKey": "player",
@@ -809,21 +799,21 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10049,
       "title": "기획안 수정 수락 (침묵)"
     },
     "10049": {
       "$type": "SetVariableNode",
       "id": 10049,
-      "nextId": 10050,
       "varName": "session.extra_work",
       "op": "set",
       "value": "true",
+      "nextId": 10050,
       "title": "추가 업무 부여 (침묵)"
     },
     "10050": {
       "$type": "DialogueNode",
       "id": 10050,
-      "nextId": 10051,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -835,6 +825,7 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10051,
       "title": "오전 업무_점심시간"
     },
     "10051": {
@@ -863,7 +854,6 @@
     "10052": {
       "$type": "DialogueNode",
       "id": 10052,
-      "nextId": 10053,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -878,13 +868,13 @@
           "text": "약사가 카운터에서 미소를 지으며 맞아준다. 30대 초반쯤 되어 보이는 여자 약사다. 늘 친절하다."
         }
       ],
-      "backgroundImage": "pharmacy",
+      "backgroundImage": 30009,
+      "nextId": 10053,
       "title": "약국 방문"
     },
     "10053": {
       "$type": "DialogueNode",
       "id": 10053,
-      "nextId": 10054,
       "texts": [
         {
           "portraitKey": "player",
@@ -900,6 +890,7 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10054,
       "title": "두통약 구매"
     },
     "10054": {
@@ -923,7 +914,6 @@
     "10055": {
       "$type": "DialogueNode",
       "id": 10055,
-      "nextId": 10056,
       "texts": [
         {
           "portraitKey": "player",
@@ -943,12 +933,12 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10056,
       "title": "3통 구매_상비약"
     },
     "10056": {
       "$type": "DialogueNode",
       "id": 10056,
-      "nextId": 10057,
       "texts": [
         {
           "portraitKey": "pharmacist",
@@ -964,21 +954,21 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10057,
       "title": "약사 복용 주의사항"
     },
     "10057": {
       "$type": "SetVariableNode",
       "id": 10057,
-      "nextId": 10062,
       "varName": "session.medicine_count",
       "op": "add",
-      "value": "30",
+      "value": 30,
+      "nextId": 10062,
       "title": "약 30알 추가"
     },
     "10058": {
       "$type": "DialogueNode",
       "id": 10058,
-      "nextId": 10059,
       "texts": [
         {
           "portraitKey": "player",
@@ -994,12 +984,12 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10059,
       "title": "매일 먹는다고 대답"
     },
     "10059": {
       "$type": "DialogueNode",
       "id": 10059,
-      "nextId": 10060,
       "texts": [
         {
           "portraitKey": "player",
@@ -1019,12 +1009,12 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10060,
       "title": "약사 걱정"
     },
     "10060": {
       "$type": "DialogueNode",
       "id": 10060,
-      "nextId": 10061,
       "texts": [
         {
           "portraitKey": "pharmacist",
@@ -1040,15 +1030,16 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10061,
       "title": "약 구매_주의사항"
     },
     "10061": {
       "$type": "SetVariableNode",
       "id": 10061,
-      "nextId": 10062,
       "varName": "session.medicine_count",
       "op": "add",
-      "value": "10",
+      "value": 10,
+      "nextId": 10062,
       "title": "약 10알 추가"
     },
     "10062": {
@@ -1074,7 +1065,7 @@
       "id": 10063,
       "varName": "session.condition",
       "op": "add",
-      "value": "10",
+      "value": 10,
       "nextId": 10064,
       "title": "컨디션 +10 (약 복용)"
     },
@@ -1083,13 +1074,13 @@
       "id": 10064,
       "varName": "session.medicine_count",
       "op": "add",
-      "value": "-1",
+      "value": -1,
       "nextId": 10065,
       "title": "소지한 진통제 -1"
     },
     "10065": {
-      "id": 10065,
       "$type": "SetVariableNode",
+      "id": 10065,
       "varName": "session.medicine_monday",
       "op": "add",
       "value": 1,
@@ -1097,8 +1088,8 @@
       "title": "월요일 복용 진통제 +1"
     },
     "10066": {
-      "id": 10066,
       "$type": "SetVariableNode",
+      "id": 10066,
       "varName": "session.medicine_weekly_total",
       "op": "add",
       "value": 1,
@@ -1108,7 +1099,6 @@
     "10067": {
       "$type": "DialogueNode",
       "id": 10067,
-      "nextId": 10068,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1123,13 +1113,13 @@
           "text": "안태호와 함께 식당에 들어서니 이미 사람들로 가득 차 있다. 밥 먹는 소리, 수저 부딪히는 소리, 왁자지껄한 수다 소리가 뒤섞인다."
         }
       ],
-      "backgroundImage": "cafeteria",
+      "backgroundImage": 30008,
+      "nextId": 10068,
       "title": "구내식당 이동"
     },
     "10068": {
       "$type": "DialogueNode",
       "id": 10068,
-      "nextId": 10069,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1149,12 +1139,12 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10069,
       "title": "식당 줄서기_전문오 소문"
     },
     "10069": {
       "$type": "DialogueNode",
       "id": 10069,
-      "nextId": 10070,
       "texts": [
         {
           "portraitKey": "heo_sikyong",
@@ -1174,12 +1164,12 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10070,
       "title": "전문오 마약 루머"
     },
     "10070": {
       "$type": "DialogueNode",
       "id": 10070,
-      "nextId": 10076,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1191,21 +1181,21 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10076,
       "title": "식사 후 복귀"
     },
     "10071": {
       "$type": "SetVariableNode",
       "id": 10071,
-      "nextId": 10072,
       "varName": "session.condition",
       "op": "add",
-      "value": "5",
+      "value": 5,
+      "nextId": 10072,
       "title": "컨디션 +5 (낮잠)"
     },
     "10072": {
       "$type": "DialogueNode",
       "id": 10072,
-      "nextId": 10073,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1216,13 +1206,13 @@
           "text": "수면실 문을 열고 들어간다. 다행히 비어있다. 침대에 몸을 눕히자마자 어둠이 밀려온다."
         }
       ],
-      "backgroundImage": "sleep_room",
+      "backgroundImage": 30010,
+      "nextId": 10073,
       "title": "수면실 이동"
     },
     "10073": {
       "$type": "DialogueNode",
       "id": 10073,
-      "nextId": 10074,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1238,12 +1228,12 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10074,
       "title": "낮잠"
     },
     "10074": {
       "$type": "DialogueNode",
       "id": 10074,
-      "nextId": 10075,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1255,21 +1245,12 @@
         }
       ],
       "backgroundImage": "",
-      "title": "낮잠 후 기상"
-    },
-    "10075": {
-      "$type": "SetVariableNode",
-      "id": 10075,
       "nextId": 10076,
-      "varName": "session.had_nap",
-      "op": "set",
-      "value": "true",
-      "title": "낮잠 잠"
+      "title": "낮잠 후 기상"
     },
     "10076": {
       "$type": "DialogueNode",
       "id": 10076,
-      "nextId": 10077,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1293,6 +1274,7 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10077,
       "title": "오후_팀장 호출"
     },
     "10077": {
@@ -1316,16 +1298,15 @@
     "10078": {
       "$type": "SetVariableNode",
       "id": 10078,
-      "nextId": 10079,
       "varName": "session.condition",
       "op": "add",
-      "value": "-3",
+      "value": -3,
+      "nextId": 10079,
       "title": "컨디션 -3 (거절)"
     },
     "10079": {
       "$type": "DialogueNode",
       "id": 10079,
-      "nextId": 10081,
       "texts": [
         {
           "portraitKey": "player",
@@ -1341,21 +1322,21 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10081,
       "title": "담배 거절"
     },
     "10080": {
       "$type": "SetVariableNode",
       "id": 10080,
-      "nextId": 10081,
       "varName": "session.condition",
       "op": "add",
-      "value": "-2",
+      "value": -2,
+      "nextId": 10081,
       "title": "컨디션 -2 (수락)"
     },
     "10081": {
       "$type": "DialogueNode",
       "id": 10081,
-      "nextId": 10082,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1374,13 +1355,13 @@
           "text": "아니, 보고서는..! 화가 치밀었지만 내리눌렀다."
         }
       ],
-      "backgroundImage": "smoking_room",
+      "backgroundImage": 30011,
+      "nextId": 10082,
       "title": "흡연실 대화"
     },
     "10082": {
       "$type": "DialogueNode",
       "id": 10082,
-      "nextId": 10083,
       "texts": [
         {
           "portraitKey": "team_chief",
@@ -1400,12 +1381,12 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10083,
       "title": "팀장의 가스라이팅"
     },
     "10083": {
       "$type": "DialogueNode",
       "id": 10083,
-      "nextId": 10084,
       "texts": [
         {
           "portraitKey": "team_chief",
@@ -1421,12 +1402,12 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10084,
       "title": "커피 심부름 지시"
     },
     "10084": {
       "$type": "DialogueNode",
       "id": 10084,
-      "nextId": 10085,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1449,13 +1430,13 @@
           "text": "... 참자. 언젠간 끝날 거야."
         }
       ],
-      "backgroundImage": "pantry",
+      "backgroundImage": 30012,
+      "nextId": 10085,
       "title": "커피 타러 감"
     },
     "10085": {
       "$type": "DialogueNode",
       "id": 10085,
-      "nextId": 10086,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1483,12 +1464,12 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10086,
       "title": "커피 전달"
     },
     "10086": {
       "$type": "DialogueNode",
       "id": 10086,
-      "nextId": 10087,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1503,13 +1484,13 @@
           "text": "팀장이 내 책상 앞에 서 있다. 씨익 웃는 표정이 역겹다. 악마 같은 새끼."
         }
       ],
-      "backgroundImage": "office_001",
+      "backgroundImage": 30007,
+      "nextId": 10087,
       "title": "퇴근 시도"
     },
     "10087": {
       "$type": "DialogueNode",
       "id": 10087,
-      "nextId": 10088,
       "texts": [
         {
           "portraitKey": "player",
@@ -1525,6 +1506,7 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10088,
       "title": "추가 업무 지시"
     },
     "10088": {
@@ -1548,16 +1530,15 @@
     "10089": {
       "$type": "SetVariableNode",
       "id": 10089,
-      "nextId": 10090,
       "varName": "session.condition",
       "op": "add",
-      "value": "-3",
+      "value": -3,
+      "nextId": 10090,
       "title": "컨디션 -3 (야근 수락)"
     },
     "10090": {
       "$type": "DialogueNode",
       "id": 10090,
-      "nextId": 10095,
       "texts": [
         {
           "portraitKey": "player",
@@ -1569,21 +1550,21 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10095,
       "title": "야근 수락"
     },
     "10091": {
       "$type": "SetVariableNode",
       "id": 10091,
-      "nextId": 10092,
       "varName": "session.condition",
       "op": "add",
-      "value": "-5",
+      "value": -5,
+      "nextId": 10092,
       "title": "컨디션 -5 (퇴근 반발)"
     },
     "10092": {
       "$type": "DialogueNode",
       "id": 10092,
-      "nextId": 10093,
       "texts": [
         {
           "portraitKey": "player",
@@ -1599,12 +1580,12 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10093,
       "title": "퇴근 주장"
     },
     "10093": {
       "$type": "DialogueNode",
       "id": 10093,
-      "nextId": 10094,
       "texts": [
         {
           "portraitKey": "player",
@@ -1624,12 +1605,12 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10094,
       "title": "팀장 분노_반박"
     },
     "10094": {
       "$type": "DialogueNode",
       "id": 10094,
-      "nextId": 10095,
       "texts": [
         {
           "portraitKey": "team_chief",
@@ -1641,12 +1622,12 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10095,
       "title": "팀장 비아냥"
     },
     "10095": {
       "$type": "DialogueNode",
       "id": 10095,
-      "nextId": 10096,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1657,7 +1638,8 @@
           "text": "사무실을 나오며 가방에서 약을 꺼낸다. 머리가 깨질 것 같다. 아니, 이미 깨졌나."
         }
       ],
-      "backgroundImage": "office_empty",
+      "backgroundImage": 30016,
+      "nextId": 10096,
       "title": "야근 완료"
     },
     "10096": {
@@ -1681,33 +1663,33 @@
     "10097": {
       "$type": "SetVariableNode",
       "id": 10097,
-      "nextId": 10098,
       "varName": "session.condition",
       "op": "add",
-      "value": "10",
+      "value": 10,
+      "nextId": 10098,
       "title": "컨디션 +10 (약 복용)"
     },
     "10098": {
       "$type": "SetVariableNode",
       "id": 10098,
-      "nextId": 10099,
       "varName": "session.medicine_count",
       "op": "add",
-      "value": "-1",
+      "value": -1,
+      "nextId": 10099,
       "title": "소지한 진통제 -1"
     },
     "10099": {
       "$type": "SetVariableNode",
       "id": 10099,
-      "nextId": 10100,
       "varName": "session.medicine_monday",
       "op": "add",
-      "value": "1",
+      "value": 1,
+      "nextId": 10100,
       "title": "월요일 복용 진통제 +1"
     },
     "10100": {
-      "id": 10100,
       "$type": "SetVariableNode",
+      "id": 10100,
       "varName": "session.medicine_weekly_total",
       "op": "add",
       "value": 1,
@@ -1717,7 +1699,6 @@
     "10101": {
       "$type": "DialogueNode",
       "id": 10101,
-      "nextId": 10102,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1725,12 +1706,12 @@
         }
       ],
       "backgroundImage": "",
+      "nextId": 10102,
       "title": "약 복용"
     },
     "10102": {
       "$type": "DialogueNode",
       "id": 10102,
-      "nextId": 10103,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1741,13 +1722,13 @@
           "text": "문을 열고 들어간다. 집안은 깜깜하다. 불 켤 힘도 없다."
         }
       ],
-      "backgroundImage": "apartment_hallway",
+      "backgroundImage": 30017,
+      "nextId": 10103,
       "title": "귀가"
     },
     "10103": {
       "$type": "DialogueNode",
       "id": 10103,
-      "nextId": 10104,
       "texts": [
         {
           "portraitKey": "narrator",
@@ -1762,7 +1743,8 @@
           "text": "눈꺼풀이 무겁다. 의식이 흐려진다. 악몽이라도 꾸는 게 낫겠다. 현실보다는."
         }
       ],
-      "backgroundImage": "char_room_001",
+      "backgroundImage": 30001,
+      "nextId": 10104,
       "title": "잠들기"
     },
     "10104": {
@@ -1771,6 +1753,33 @@
       "title": "월요일 끝",
       "endingType": "continue",
       "nextChapterId": 102
+    },
+    "10105": {
+      "$type": "SetVariableNode",
+      "id": 10105,
+      "varName": "session.met_subway_char",
+      "op": "set",
+      "value": true,
+      "nextId": 10011,
+      "title": "지하철 캐릭터 조우 플래그"
+    },
+    "10106": {
+      "$type": "SetVariableNode",
+      "id": 10106,
+      "varName": "session.met_bus_char",
+      "op": "set",
+      "value": true,
+      "nextId": 10015,
+      "title": "버스 캐릭터 조우 플래그"
+    },
+    "10107": {
+      "$type": "SetVariableNode",
+      "id": 10107,
+      "varName": "session.met_walk_char",
+      "op": "set",
+      "value": true,
+      "nextId": 10018,
+      "title": "도보 캐릭터 조우 플래그"
     }
   }
 }
