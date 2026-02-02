@@ -3485,8 +3485,13 @@ MonoBehaviour:
   choicesRoot: {fileID: 0}
   choiceButtonPrefab: {fileID: 0}
   nextButton: {fileID: 0}
-  contentsRoot: {fileID: 0}
-  choiceLinePrefab: {fileID: 0}
+  debugPanel: {fileID: 0}
+  sessionVarsText: {fileID: 0}
+  persistentVarsText: {fileID: 0}
+  saveButton: {fileID: 0}
+  loadButton: {fileID: 0}
+  slotDropdown: {fileID: 0}
+  slotInfoText: {fileID: 0}
 --- !u!1 &6185100522170128517
 GameObject:
   m_ObjectHideFlags: 0
@@ -3581,7 +3586,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 5102424240780052556, guid: ce3bcbaa1884441ee8782a33d30d0449, type: 3}
+  m_Sprite: {fileID: -4604380109429115139, guid: ce3bcbaa1884441ee8782a33d30d0449, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
