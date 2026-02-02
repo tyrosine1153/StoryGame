@@ -42,7 +42,7 @@
 
 | 노드 타입 | 역할 | 주요 사용 사례 |
 |-----------|------|----------------|
-| **DialogueNode** | 캐릭터 대사 출력 | 스토리 전개, 캐릭터 대화 |
+| **DialogueNode** | 스토리 연출 순차 실행 | 대사, 배경 전환, 챕터 제목, 연출 효과 등 |
 | **MultipleChoiceNode** | 플레이어 선택 제시 | 스토리 분기, 의사 결정 |
 | **SetVariableNode** | 게임 상태 변경 | 호감도 변경, 아이템 획득 |
 | **IfNode** | 조건에 따른 분기 | 호감도 체크, 플래그 확인 |
@@ -53,7 +53,7 @@
 ## DialogueNode (대사 노드)
 
 ### 역할
-캐릭터의 대사를 화면에 표시합니다. 초상화와 함께 여러 줄의 대사를 순차적으로 출력할 수 있습니다.
+스토리 연출 이벤트를 순차적으로 실행합니다. `contents` 배열에 포함된 각 항목(DialogueLine)은 순서대로 처리되며, 대사 출력뿐만 아니라 배경 전환, 챕터 제목 표시, 화면 연출, 인라인 이미지 삽입, 구분선 등 다양한 연출을 하나의 노드 안에서 구성할 수 있습니다.
 
 ### 필드 설명
 
@@ -61,16 +61,79 @@
 |------|------|------|
 | `id` | int | 노드 고유 ID |
 | `nextId` | int | 다음으로 이동할 노드 ID |
-| `texts` | List | 대사 목록 (초상화 + 텍스트 쌍) |
-| `backgroundImage` | string | 배경 이미지 키 (선택사항) |
+| `contents` | List\<DialogueLine\> | 연출 이벤트 목록 (다형성 - 아래 타입 참고) |
 
-### texts 구조
+> **변경 이력**: 기존 `texts` (List\<TextWithPortrait\>) 필드와 `backgroundImage` 필드가 `contents` (List\<DialogueLine\>)로 통합되었습니다. 배경 이미지 설정은 `BackgroundLine`으로 대체합니다.
+
+### DialogueLine 타입 목록
+
+`contents` 배열에는 아래 6가지 타입을 혼합하여 사용할 수 있습니다. 각 항목은 `$type` 필드로 타입을 구분합니다.
+
+| 타입 | 역할 | 필드 |
+|------|------|------|
+| **TextLine** | 캐릭터 대사 출력 | `portrait`, `text` |
+| **ChapterLine** | 챕터 제목 표시 | `title` |
+| **BackgroundLine** | 배경 이미지 변경 | `imageKey` |
+| **ImageLine** | 인라인 이미지 삽입 | `imageKey` |
+| **EffectLine** | 화면 연출 효과 | `effectKey` |
+| **DividerLine** | 구분선 표시 | (필드 없음) |
+
+### DialogueLine 타입별 구조
+
+#### TextLine — 텍스트 대사
 ```json
 {
+  "$type": "TextLine",
   "portrait": "캐릭터 초상화 키",
   "text": "대사 내용"
 }
 ```
+- `portrait`: 캐릭터 식별자. `"narrator"` (내레이터/독백), `"player"` (플레이어), 또는 NPC 이름 (예: `"alice"`, `"bob"`)
+- `text`: 대사 텍스트. `{변수명}` 형태로 변수 보간을 지원합니다
+
+#### ChapterLine — 챕터 제목
+```json
+{
+  "$type": "ChapterLine",
+  "title": "06:30 - 기상"
+}
+```
+- `title`: 화면에 오버레이로 표시되는 챕터/장면 제목
+
+#### BackgroundLine — 배경 이미지
+```json
+{
+  "$type": "BackgroundLine",
+  "imageKey": "forest_day"
+}
+```
+- `imageKey`: `Resources/Backgrounds/` 하위의 이미지 리소스 키
+
+#### ImageLine — 인라인 이미지
+```json
+{
+  "$type": "ImageLine",
+  "imageKey": "photo_001"
+}
+```
+- `imageKey`: `Resources/InlineImages/` 하위의 이미지 리소스 키. 대화 흐름 중간에 이미지를 삽입할 때 사용합니다
+
+#### EffectLine — 화면 연출 효과
+```json
+{
+  "$type": "EffectLine",
+  "effectKey": "flash"
+}
+```
+- `effectKey`: 연출 효과 식별자. 지원 예정 값: `"flash"` (화면 플래시), `"shake"` (화면 흔들림), `"fade"` / `"fadein"` / `"fadeout"` (페이드)
+
+#### DividerLine — 구분선
+```json
+{
+  "$type": "DividerLine"
+}
+```
+- 필드 없음. 시각적 구분선을 대화 흐름에 삽입합니다
 
 ### 예시 1: 단순 대사
 
@@ -79,13 +142,17 @@
   "$type": "DialogueNode",
   "id": 1,
   "nextId": 2,
-  "texts": [
+  "contents": [
     {
+      "$type": "BackgroundLine",
+      "imageKey": "forest_day"
+    },
+    {
+      "$type": "TextLine",
       "portrait": "alice",
       "text": "안녕, 처음 뵙겠습니다."
     }
-  ],
-  "backgroundImage": "forest_day"
+  ]
 }
 ```
 
@@ -101,21 +168,27 @@
   "$type": "DialogueNode",
   "id": 5,
   "nextId": 6,
-  "texts": [
+  "contents": [
     {
+      "$type": "BackgroundLine",
+      "imageKey": "dark_alley"
+    },
+    {
+      "$type": "TextLine",
       "portrait": "bob",
       "text": "여기는 위험한 곳이야."
     },
     {
+      "$type": "TextLine",
       "portrait": "bob",
       "text": "혼자 다니면 안 돼."
     },
     {
+      "$type": "TextLine",
       "portrait": "alice",
       "text": "고마워요, 조심할게요."
     }
-  ],
-  "backgroundImage": "dark_alley"
+  ]
 }
 ```
 
@@ -133,12 +206,14 @@
   "$type": "DialogueNode",
   "id": 10,
   "nextId": 11,
-  "texts": [
+  "contents": [
     {
+      "$type": "TextLine",
       "portrait": "merchant",
       "text": "현재 소지금은 {session.gold} 골드입니다."
     },
     {
+      "$type": "TextLine",
       "portrait": "merchant",
       "text": "호감도는 {session.affinity.alice}입니다."
     }
@@ -147,6 +222,91 @@
 ```
 
 **동작**: `{변수명}` 형태로 변수 값을 대사에 삽입할 수 있습니다.
+
+### 예시 4: 복합 연출 (챕터 시작)
+
+하나의 DialogueNode에서 챕터 제목, 배경 전환, 대사, 연출 효과를 모두 조합하는 예시입니다.
+
+```json
+{
+  "$type": "DialogueNode",
+  "id": 100,
+  "nextId": 101,
+  "contents": [
+    {
+      "$type": "ChapterLine",
+      "title": "06:30 - 기상"
+    },
+    {
+      "$type": "BackgroundLine",
+      "imageKey": "bg_morning_room"
+    },
+    {
+      "$type": "TextLine",
+      "portrait": "narrator",
+      "text": "알람 소리가 울렸다."
+    },
+    {
+      "$type": "EffectLine",
+      "effectKey": "flash"
+    },
+    {
+      "$type": "TextLine",
+      "portrait": "player",
+      "text": "으으... 벌써 아침이라니."
+    },
+    {
+      "$type": "DividerLine"
+    },
+    {
+      "$type": "TextLine",
+      "portrait": "narrator",
+      "text": "눈을 비비며 일어났다."
+    }
+  ]
+}
+```
+
+**동작**:
+1. "06:30 - 기상" 챕터 제목 오버레이 표시
+2. 배경을 "bg_morning_room"으로 변경
+3. 내레이터 텍스트 출력: "알람 소리가 울렸다."
+4. 화면 플래시 연출 효과 재생
+5. 플레이어 대사 출력: "으으... 벌써 아침이라니."
+6. 시각적 구분선 표시
+7. 내레이터 텍스트 출력: "눈을 비비며 일어났다."
+8. 탭하면 노드 101로 이동
+
+### 예시 5: 인라인 이미지와 독백
+
+```json
+{
+  "$type": "DialogueNode",
+  "id": 200,
+  "nextId": 201,
+  "contents": [
+    {
+      "$type": "TextLine",
+      "portrait": "narrator",
+      "text": "책상 위에 오래된 사진이 놓여 있었다."
+    },
+    {
+      "$type": "ImageLine",
+      "imageKey": "old_photo_001"
+    },
+    {
+      "$type": "TextLine",
+      "portrait": "player",
+      "text": "이건... 언제 찍은 거지?"
+    }
+  ]
+}
+```
+
+**동작**:
+1. 내레이터가 상황 설명
+2. 인라인 이미지 "old_photo_001" 표시
+3. 플레이어의 독백 출력
 
 ---
 
@@ -589,17 +749,22 @@ scope.category.name
       "$type": "DialogueNode",
       "id": 1,
       "nextId": 2,
-      "texts": [
+      "contents": [
         {
+          "$type": "BackgroundLine",
+          "imageKey": "town_square"
+        },
+        {
+          "$type": "TextLine",
           "portrait": "alice",
           "text": "안녕하세요, 처음 뵙겠습니다."
         },
         {
+          "$type": "TextLine",
           "portrait": "alice",
           "text": "저는 앨리스라고 해요."
         }
-      ],
-      "backgroundImage": "town_square"
+      ]
     },
 
     "2": {
@@ -656,8 +821,9 @@ scope.category.name
       "$type": "DialogueNode",
       "id": 6,
       "nextId": 8,
-      "texts": [
+      "contents": [
         {
+          "$type": "TextLine",
           "portrait": "alice",
           "text": "좋은 분이시네요. 다음에 또 봬요!"
         }
@@ -668,8 +834,9 @@ scope.category.name
       "$type": "DialogueNode",
       "id": 7,
       "nextId": 8,
-      "texts": [
+      "contents": [
         {
+          "$type": "TextLine",
           "portrait": "alice",
           "text": "...실례하겠습니다."
         }
@@ -754,14 +921,22 @@ perm.skills.persuasion            // 스킬 보유 여부
     "$type": "DialogueNode",
     "id": 500,
     "nextId": 501,
-    "texts": [
+    "contents": [
       {
+        "$type": "TextLine",
         "portrait": "system",
         "text": "디버그: 현재 호감도 = {session.affinity.alice}"
       }
     ]
   }
   ```
+
+### 7. contents 배열 구성 팁
+- 배경 변경이 필요할 때만 `BackgroundLine`을 포함하세요. 생략하면 이전 배경이 유지됩니다
+- `ChapterLine`은 보통 노드의 첫 번째 항목으로 배치합니다
+- `DividerLine`은 장면 전환이나 시간 경과를 표현할 때 유용합니다
+- `EffectLine`은 대사 직전/직후에 배치하여 극적 효과를 연출합니다
+- 한 노드에 너무 많은 항목을 넣지 않도록 합니다 (10~15개 이내 권장)
 
 ---
 
@@ -793,7 +968,7 @@ perm.skills.persuasion            // 스킬 보유 여부
 ```
 
 ### Q2: DialogueNode에서 배경 이미지를 바꾸지 않으려면?
-**A**: `backgroundImage` 필드를 생략하거나 빈 문자열로 설정하세요.
+**A**: `contents` 배열에 `BackgroundLine`을 포함하지 않으면 이전 배경이 그대로 유지됩니다.
 
 ### Q3: 변수가 존재하지 않으면 어떻게 되나요?
 **A**: 조건 체크 시 false로 처리됩니다. 변수를 사용하기 전에 SetVariableNode로 초기화하는 것을 권장합니다.
@@ -822,5 +997,6 @@ perm.skills.persuasion            // 스킬 보유 여부
 ---
 
 **작성일**: 2025-11-14
-**버전**: 1.0
+**최종 수정**: 2026-01-30
+**버전**: 2.0 — DialogueLine 다형성 구조 적용
 **대상**: 스토리 작가, 기획자

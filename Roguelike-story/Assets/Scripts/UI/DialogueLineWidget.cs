@@ -5,19 +5,24 @@ using TMPro;
 public class DialogueLineWidget : MonoBehaviour
 {
     [SerializeField] private Image portraitImage;
-    [SerializeField] private TMP_Text textLabel;
+    [SerializeField] private TextMeshProUGUI portraitText;
+    [SerializeField] private TextMeshProUGUI[] textLabels;
 
     public void Set(string portraitKey, string text)
     {
-        if (portraitImage != null)
+        if (portraitImage)
         {
             portraitImage.sprite = string.IsNullOrEmpty(portraitKey)
                 ? null
                 : Resources.Load<Sprite>($"Portraits/{portraitKey}");
-            portraitImage.enabled = portraitImage.sprite != null;
+            portraitImage.enabled = portraitImage.sprite;
         }
 
-        if (textLabel != null)
-            textLabel.text = text;
+        if (portraitText)
+        {
+            portraitText.text = portraitKey;
+        }
+
+        
     }
 }

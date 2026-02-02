@@ -64,10 +64,10 @@ namespace RoguelikeStory.Editor
             }
 
             // 2. StoryUI 컴포넌트 확인
-            var storyUI = storyUIObj.GetComponent<StoryUI>();
+            var storyUI = storyUIObj.GetComponent<StoryUIDebug>();
             if (storyUI == null)
             {
-                storyUI = storyUIObj.AddComponent<StoryUI>();
+                storyUI = storyUIObj.AddComponent<StoryUIDebug>();
             }
 
             // 4. RectTransform 설정 (전체 화면)
@@ -311,10 +311,10 @@ namespace RoguelikeStory.Editor
             text.text = "Dialogue text goes here...";
 
             // DialogueLineWidget 컴포넌트 추가
-            var widgetComponent = widget.AddComponent<DialogueLineWidget>();
+            var widgetComponent = widget.AddComponent<DialogueLineWidget_Demo>();
 
             // Reflection을 통해 private 필드 설정
-            var widgetType = typeof(DialogueLineWidget);
+            var widgetType = typeof(DialogueLineWidget_Demo);
             var portraitField = widgetType.GetField("portraitImage", BindingFlags.NonPublic | BindingFlags.Instance);
             var textField = widgetType.GetField("textLabel", BindingFlags.NonPublic | BindingFlags.Instance);
 
@@ -509,10 +509,10 @@ namespace RoguelikeStory.Editor
             text.color = Color.white;
 
             // DialogueLineWidget 컴포넌트
-            var widgetComponent = widget.AddComponent<DialogueLineWidget>();
+            var widgetComponent = widget.AddComponent<DialogueLineWidget_Demo>();
 
             // Reflection으로 private 필드 설정
-            var widgetType = typeof(DialogueLineWidget);
+            var widgetType = typeof(DialogueLineWidget_Demo);
             var portraitField = widgetType.GetField("portraitImage", BindingFlags.NonPublic | BindingFlags.Instance);
             var textField = widgetType.GetField("textLabel", BindingFlags.NonPublic | BindingFlags.Instance);
 
@@ -569,7 +569,7 @@ namespace RoguelikeStory.Editor
         /// </summary>
         private static void AssignStoryUIReferences(GameObject storyUIObj)
         {
-            var storyUI = storyUIObj.GetComponent<StoryUI>();
+            var storyUI = storyUIObj.GetComponent<StoryUIDebug>();
             if (storyUI == null)
             {
                 Debug.LogError("StoryUI component not found!");
@@ -632,7 +632,7 @@ namespace RoguelikeStory.Editor
             var dialoguePrefab = AssetDatabase.LoadAssetAtPath<GameObject>($"{prefabsFolder}/DialogueLineWidget.prefab");
             if (dialoguePrefab != null)
             {
-                var widgetComponent = dialoguePrefab.GetComponent<DialogueLineWidget>();
+                var widgetComponent = dialoguePrefab.GetComponent<DialogueLineWidget_Demo>();
                 so.FindProperty("linePrefab").objectReferenceValue = widgetComponent;
                 Debug.Log("✓ DialogueLineWidget prefab assigned");
             }
