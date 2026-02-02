@@ -80,7 +80,7 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
         switch (node)
         {
             case DialogueNode d:
-                ApplyBackground(d.backgroundImage);
+                // ApplyBackground(d.backgroundImage);
                 _currentDialogue = d;
                 TryAdvanceLine(d); // 첫 줄 즉시 출력
                 break;
@@ -128,18 +128,22 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
 
     protected bool TryAdvanceLine(DialogueNode d)
     {
-        if (d.texts == null || d.texts.Count == 0) return false;
-        if (_lineIndex + 1 >= d.texts.Count) return false;
+        if (d.contents == null || d.contents.Count == 0) return false;
+        if (_lineIndex + 1 >= d.contents.Count) return false;
 
         _lineIndex++;
-        var t = d.texts[_lineIndex];
+        var dl = d.contents[_lineIndex];
 
         // 변수 치환 적용
-        var interpolatedText = _evaluator.Interpolate(t.text, _state);
-
-        var w = Instantiate(linePrefab, dialogueRoot);
-        w.Set(t.portrait, interpolatedText);
-        return true;
+        if (dl is TextLine t)
+        {
+            var interpolatedText = _evaluator.Interpolate(t.text, _state);
+            var w = Instantiate(linePrefab, dialogueRoot);
+            w.Set(t.portrait, interpolatedText);
+            return true;
+        }
+        
+        return false;
     }
 
     /// <summary>
