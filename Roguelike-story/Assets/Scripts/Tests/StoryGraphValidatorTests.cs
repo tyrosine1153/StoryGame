@@ -50,9 +50,9 @@ public class StoryGraphValidatorTests
                 { 1, new DialogueNode
                     {
                         id = 1,
-                        texts = new System.Collections.Generic.List<DialogueNode.TextWithPortrait>
+                        contents = new List<DialogueLine>
                         {
-                            new DialogueNode.TextWithPortrait { portrait = "narrator", text = "Test" }
+                            new TextLine { portrait = "narrator", text = "Test" }
                         },
                         nextId = 999  // Invalid reference
                     }
@@ -124,7 +124,7 @@ public class StoryGraphValidatorTests
                 { 2, new IfNode
                     {
                         id = 2,
-                        conditions = new System.Collections.Generic.List<Condition>
+                        conditions = new List<Condition>
                         {
                             new Condition { varName = "test", op = "==", value = "1" }
                         },
@@ -163,7 +163,7 @@ public class StoryGraphValidatorTests
                 { 2, new IfNode
                     {
                         id = 2,
-                        conditions = new System.Collections.Generic.List<Condition>
+                        conditions = new List<Condition>
                         {
                             new Condition { varName = "test", op = "==", value = "1" }
                         },
@@ -203,7 +203,7 @@ public class StoryGraphValidatorTests
                     {
                         id = 2,
                         questionText = "Choose:",
-                        choices = new System.Collections.Generic.List<MultipleChoiceNode.Choice>
+                        choices = new List<MultipleChoiceNode.Choice>
                         {
                             new MultipleChoiceNode.Choice
                             {
