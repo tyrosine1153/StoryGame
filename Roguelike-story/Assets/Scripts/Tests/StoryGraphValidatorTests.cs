@@ -117,10 +117,10 @@ public class StoryGraphValidatorTests
         {
             ChapterId = "TEST",
             DefaultTitle = "Test Chapter",
-            EntryNodeId = 1,
+            EntryNodeId = 2,
             Nodes = new Dictionary<int, StoryNode>
             {
-                { 1, new EndNode { id = 2 } },  // Valid target for falseNextId
+                { 1, new EndNode { id = 1 } },  // Valid target for falseNextId
                 { 2, new IfNode
                     {
                         id = 2,
