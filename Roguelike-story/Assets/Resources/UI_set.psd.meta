@@ -1,0 +1,999 @@
+fileFormatVersion: 2
+guid: b6c74e4ae3d960f46ae83f8af2edd461
+importerOverride:
+  nativeImporterType: 2089858483
+  scriptedImporterType:
+    serializedVersion: 2
+    Hash: b10b55a1aa6a1aa32521bc0cab59632e
+ScriptedImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 2
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+  script: {fileID: 11500000, guid: b2a9591990af98743ba3ff7cf1000886, type: 3}
+  textureImporterSettings:
+    alphaSource: 1
+    mipMapMode: 0
+    enableMipMap: 1
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+    convertToNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+    swizzle: 50462976
+    isReadable: 0
+    streamingMipmaps: 0
+    streamingMipmapsPriority: 0
+    vTOnly: 0
+    ignoreMipmapLimit: 0
+    nPOTScale: 1
+    sRGBTexture: 1
+    spriteMode: 2
+    spriteExtrude: 1
+    spriteMeshType: 1
+    alignment: 0
+    spritePivot: {x: 0.5, y: 0.5}
+    spritePixelsToUnits: 100
+    spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+    spriteGenerateFallbackPhysicsShape: 0
+    generateCubemap: 6
+    cubemapConvolution: 0
+    seamlessCubemap: 0
+    alphaIsTransparency: 1
+    spriteTessellationDetail: -1
+    textureType: 8
+    textureShape: 1
+    singleChannelComponent: 0
+    flipbookRows: 0
+    flipbookColumns: 0
+    ignorePngGamma: 0
+    cookieMode: 0
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 0
+    wrapV: 0
+    wrapW: 0
+    normalMap: 0
+    textureFormat: 0
+    maxTextureSize: 0
+    lightmap: 0
+    compressionQuality: 0
+    linearTexture: 0
+    grayScaleToAlpha: 0
+    rGBM: 0
+    cubemapConvolutionSteps: 0
+    cubemapConvolutionExponent: 0
+    maxTextureSizeSet: 0
+    compressionQualitySet: 0
+    textureFormatSet: 0
+    applyGammaDecoding: 0
+  singleSpriteImportData:
+  - name: 
+    originalName: 
+    pivot: {x: 0, y: 0}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    spriteID: f4f54bf70e035e845a9889499371ba1f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 0, y: 0}
+    spritePosition: {x: 0, y: 0}
+  multiSpriteImportData: []
+  layeredSpriteImportData:
+  - name: reset_text_5
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 1932
+      width: 342
+      height: 103
+    spriteID: 768a3d704963ccf44855138ef018a478
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 1932}
+    spritePosition: {x: 368, y: 989}
+  - name: reset_text_4
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1528
+      y: 929
+      width: 181
+      height: 63
+    spriteID: b7fc551eedbe654458296831854f0cd7
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1528, y: 929}
+    spritePosition: {x: 617, y: 836}
+  - name: reset_text_3
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1461
+      y: 1105
+      width: 53
+      height: 63
+    spriteID: 215bd212a8fce044bac132a43ef18d1f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1461, y: 1105}
+    spritePosition: {x: 341, y: 836}
+  - name: reset_text_2
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1360
+      y: 680
+      width: 430
+      height: 70
+    spriteID: 167a0fb9e03a8ed489c5f57b6649d6a1
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1360, y: 680}
+    spritePosition: {x: 324, y: 1176}
+  - name: GUI_button_2 copy
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1700
+      y: 512
+      width: 260
+      height: 120
+    spriteID: 4e774cf1db4bfb545b3263cf83655a13
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1700, y: 512}
+    spritePosition: {x: 578, y: 809}
+  - name: GUI_button_2
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1092
+      y: 680
+      width: 260
+      height: 120
+    spriteID: 1c2495b902dfae24c9c400ef5419a653
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1092, y: 680}
+    spritePosition: {x: 242, y: 809}
+  - name: GUI_popup_1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1092
+      y: 4
+      width: 800
+      height: 500
+    spriteID: e596154e446c7eb4cb7dba251bd5a45f
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1092, y: 4}
+    spritePosition: {x: 142, y: 777}
+  - name: Privacy_policy_text
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 354
+      y: 1932
+      width: 446
+      height: 72
+    spriteID: 93b6bcc161a59584a9d0d32792b4169c
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 354, y: 1932}
+    spritePosition: {x: 320, y: 215}
+  - name: Version_text
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1360
+      y: 875
+      width: 368
+      height: 46
+    spriteID: 0842bc95899b40d4fb525065288e5af2
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1360, y: 875}
+    spritePosition: {x: 362, y: 835}
+  - name: UID_text
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1360
+      y: 758
+      width: 472
+      height: 45
+    spriteID: 311ebd3caf9c0b04184e8c5b5420d3c3
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1360, y: 758}
+    spritePosition: {x: 308, y: 935}
+  - name: set_text
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 808
+      y: 1932
+      width: 266
+      height: 71
+    spriteID: 3f33417b2b3af234cb6c2004fbc3f9d5
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 808, y: 1932}
+    spritePosition: {x: 406, y: 1803}
+  - name: reset_text_1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1798
+      y: 680
+      width: 220
+      height: 70
+    spriteID: 7c56f65d0bec2534a9840ee6dbb285dd
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1798, y: 680}
+    spritePosition: {x: 325, y: 1145}
+  - name: GUI_icon_reset
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1900
+      y: 4
+      width: 140
+      height: 140
+    spriteID: b48cc8262d7066540b215309f3915ad1
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1900, y: 4}
+    spritePosition: {x: 572, y: 1113}
+  - name: Play_Games_text
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1360
+      y: 811
+      width: 310
+      height: 56
+    spriteID: 990f3c9b84b15f04881cf82816823de8
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1360, y: 811}
+    spritePosition: {x: 449, y: 538}
+  - name: GUI_icon_game
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1900
+      y: 152
+      width: 120
+      height: 79
+    spriteID: 4e10be665663b0745a7b9f12a9906f2a
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1900, y: 152}
+    spritePosition: {x: 278, y: 532}
+  - name: GUI_button_1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1092
+      y: 512
+      width: 600
+      height: 160
+    spriteID: 07d6c3b9c52dc9842a7d14bde42cef64
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1092, y: 512}
+    spritePosition: {x: 242, y: 491}
+  - name: GUI_icon_bgm
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1360
+      y: 1276
+      width: 85
+      height: 94
+    spriteID: 6d2977a5e76e0f74984f15745888a2a1
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1360, y: 1276}
+    spritePosition: {x: 590, y: 1505}
+  - name: GUI_toggle_coin_1 copy
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1900
+      y: 239
+      width: 96
+      height: 96
+    spriteID: c449065a075fa3a4192cacecc0907aee
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1900, y: 239}
+    spritePosition: {x: 707, y: 1505}
+  - name: GUI_toggle_1 copy
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1360
+      y: 929
+      width: 160
+      height: 80
+    spriteID: 7b60ea9fe359f9b4a94533949fa94ad5
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1360, y: 929}
+    spritePosition: {x: 715, y: 1513}
+  - name: GUI_icon_sound
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1360
+      y: 1105
+      width: 93
+      height: 95
+    spriteID: cc9e973a1730c8f469234e4321b1cc80
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1360, y: 1105}
+    spritePosition: {x: 200, y: 1505}
+  - name: GUI_toggle_coin_1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1900
+      y: 343
+      width: 96
+      height: 96
+    spriteID: 5a2c0322f2f2891489e57e22a3047ee2
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1900, y: 343}
+    spritePosition: {x: 405, y: 1505}
+  - name: GUI_toggle_on_1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1360
+      y: 1208
+      width: 140
+      height: 60
+    spriteID: 2de032b6d8f0b794681f6e568a948440
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1360, y: 1208}
+    spritePosition: {x: 343, y: 1523}
+  - name: GUI_toggle_1
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 1360
+      y: 1017
+      width: 160
+      height: 80
+    spriteID: 7160f6a19cbecad47b2302365b00a672
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 1360, y: 1017}
+    spritePosition: {x: 333, y: 1513}
+  - name: bg_sample
+    originalName: 
+    pivot: {x: 0.5, y: 0.5}
+    alignment: 0
+    border: {x: 0, y: 0, z: 0, w: 0}
+    customData: 
+    rect:
+      serializedVersion: 2
+      x: 4
+      y: 4
+      width: 1080
+      height: 1920
+    spriteID: 3e2b9ad2979e15948a4306c4f94e3a7c
+    spriteBone: []
+    spriteOutline: []
+    vertices: []
+    spritePhysicsOutline: []
+    indices: 
+    edges: []
+    tessellationDetail: 0
+    uvTransform: {x: 4, y: 4}
+    spritePosition: {x: 0, y: 0}
+  spriteImportData: []
+  rigSpriteImportData: []
+  sharedRigSpriteImportData: []
+  mosaicSpriteImportData: []
+  sharedRigCharacterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  characterData:
+    bones: []
+    parts: []
+    dimension: {x: 0, y: 0}
+    characterGroups: []
+    pivot: {x: 0, y: 0}
+    boneReadOnly: 0
+  platformSettings: []
+  mosaicLayers: 1
+  characterMode: 1
+  documentPivot: {x: 0, y: 0}
+  documentAlignment: 7
+  importHiddenLayers: 0
+  layerMappingOption: 2
+  generatePhysicsShape: 0
+  paperDollMode: 0
+  keepDupilcateSpriteName: 1
+  generateTileAssets: 0
+  tilePaletteCellLayout: 0
+  tilePaletteHexagonLayout: 0
+  tilePaletteCellSize: {x: 1, y: 1, z: 0}
+  tilePaletteCellSizing: 0
+  transparencySortMode: 0
+  transparencySortAxis: {x: 0, y: 0, z: 1}
+  tileTemplate: {instanceID: 0}
+  padding: 4
+  spriteSizeExpand: 0
+  skeletonAssetReferenceID: 
+  pipeline: {instanceID: 0}
+  pipelineVersion: 
+  spriteCategoryList:
+    categories: []
+  spritePackingTag: 
+  resliceFromLayer: 0
+  pSDLayerImportSetting: []
+  psdLayers:
+  - name: text2
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: b11bcbc34d47297479d4ba7bd5150da4
+    layerID: 1493
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: reset_text_5
+    spriteName: reset_text_5
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 768a3d704963ccf44855138ef018a478
+    layerID: 1500
+    mosaicPosition: {x: 4, y: 1932}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: reset_text_4
+    spriteName: reset_text_4
+    isGroup: 0
+    parentIndex: 0
+    spriteID: b7fc551eedbe654458296831854f0cd7
+    layerID: 1502
+    mosaicPosition: {x: 1528, y: 929}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: reset_text_3
+    spriteName: reset_text_3
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 215bd212a8fce044bac132a43ef18d1f
+    layerID: 1501
+    mosaicPosition: {x: 1461, y: 1105}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: reset_text_2
+    spriteName: reset_text_2
+    isGroup: 0
+    parentIndex: 0
+    spriteID: 167a0fb9e03a8ed489c5f57b6649d6a1
+    layerID: 1495
+    mosaicPosition: {x: 1360, y: 680}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: reset_popup
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 2d42a9bbae7c2a641884224a8481fe83
+    layerID: 1489
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: GUI_button_2 copy
+    spriteName: GUI_button_2 copy
+    isGroup: 0
+    parentIndex: 5
+    spriteID: 4e774cf1db4bfb545b3263cf83655a13
+    layerID: 1498
+    mosaicPosition: {x: 1700, y: 512}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: GUI_button_2
+    spriteName: GUI_button_2
+    isGroup: 0
+    parentIndex: 5
+    spriteID: 1c2495b902dfae24c9c400ef5419a653
+    layerID: 1497
+    mosaicPosition: {x: 1092, y: 680}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: GUI_popup_1
+    spriteName: GUI_popup_1
+    isGroup: 0
+    parentIndex: 5
+    spriteID: e596154e446c7eb4cb7dba251bd5a45f
+    layerID: 1506
+    mosaicPosition: {x: 1092, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: text1
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: bfaeab0f2b7f7c84ba4d3549d0c960f5
+    layerID: 906
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Privacy_policy_text
+    spriteName: Privacy_policy_text
+    isGroup: 0
+    parentIndex: 9
+    spriteID: 93b6bcc161a59584a9d0d32792b4169c
+    layerID: 972
+    mosaicPosition: {x: 354, y: 1932}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Version_text
+    spriteName: Version_text
+    isGroup: 0
+    parentIndex: 9
+    spriteID: 0842bc95899b40d4fb525065288e5af2
+    layerID: 971
+    mosaicPosition: {x: 1360, y: 875}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: UID_text
+    spriteName: UID_text
+    isGroup: 0
+    parentIndex: 9
+    spriteID: 311ebd3caf9c0b04184e8c5b5420d3c3
+    layerID: 970
+    mosaicPosition: {x: 1360, y: 758}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: set_text
+    spriteName: set_text
+    isGroup: 0
+    parentIndex: 9
+    spriteID: 3f33417b2b3af234cb6c2004fbc3f9d5
+    layerID: 938
+    mosaicPosition: {x: 808, y: 1932}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: reset
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 6bf1803650333434aa13d9cd6799c4ab
+    layerID: 1147
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: reset_text_1
+    spriteName: reset_text_1
+    isGroup: 0
+    parentIndex: 14
+    spriteID: 7c56f65d0bec2534a9840ee6dbb285dd
+    layerID: 968
+    mosaicPosition: {x: 1798, y: 680}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: GUI_icon_reset
+    spriteName: GUI_icon_reset
+    isGroup: 0
+    parentIndex: 14
+    spriteID: b48cc8262d7066540b215309f3915ad1
+    layerID: 1431
+    mosaicPosition: {x: 1900, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: Play_Games
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: ef46424cd86c5da4190c115e850a3bca
+    layerID: 1504
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: Play_Games_text
+    spriteName: Play_Games_text
+    isGroup: 0
+    parentIndex: 17
+    spriteID: 990f3c9b84b15f04881cf82816823de8
+    layerID: 974
+    mosaicPosition: {x: 1360, y: 811}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: GUI_icon_game
+    spriteName: GUI_icon_game
+    isGroup: 0
+    parentIndex: 17
+    spriteID: 4e10be665663b0745a7b9f12a9906f2a
+    layerID: 1432
+    mosaicPosition: {x: 1900, y: 152}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: GUI_button_1
+    spriteName: GUI_button_1
+    isGroup: 0
+    parentIndex: 17
+    spriteID: 07d6c3b9c52dc9842a7d14bde42cef64
+    layerID: 973
+    mosaicPosition: {x: 1092, y: 512}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: bgm_toggle
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 1ab2209a893f2794995fba0a7775b606
+    layerID: 962
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: GUI_icon_bgm
+    spriteName: GUI_icon_bgm
+    isGroup: 0
+    parentIndex: 21
+    spriteID: 6d2977a5e76e0f74984f15745888a2a1
+    layerID: 1434
+    mosaicPosition: {x: 1360, y: 1276}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: GUI_toggle_coin_1 copy
+    spriteName: GUI_toggle_coin_1 copy
+    isGroup: 0
+    parentIndex: 21
+    spriteID: c449065a075fa3a4192cacecc0907aee
+    layerID: 1437
+    mosaicPosition: {x: 1900, y: 239}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: GUI_toggle_1 copy
+    spriteName: GUI_toggle_1 copy
+    isGroup: 0
+    parentIndex: 21
+    spriteID: 7b60ea9fe359f9b4a94533949fa94ad5
+    layerID: 955
+    mosaicPosition: {x: 1360, y: 929}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: sound_toggle
+    spriteName: 
+    isGroup: 1
+    parentIndex: -1
+    spriteID: 1f2db242703f32147b5aa46ae38e5fda
+    layerID: 1330
+    mosaicPosition: {x: 0, y: 0}
+    flatten: 0
+    isImported: 0
+    isVisible: 1
+  - name: GUI_icon_sound
+    spriteName: GUI_icon_sound
+    isGroup: 0
+    parentIndex: 25
+    spriteID: cc9e973a1730c8f469234e4321b1cc80
+    layerID: 1433
+    mosaicPosition: {x: 1360, y: 1105}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: GUI_toggle_coin_1
+    spriteName: GUI_toggle_coin_1
+    isGroup: 0
+    parentIndex: 25
+    spriteID: 5a2c0322f2f2891489e57e22a3047ee2
+    layerID: 1436
+    mosaicPosition: {x: 1900, y: 343}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: GUI_toggle_on_1
+    spriteName: GUI_toggle_on_1
+    isGroup: 0
+    parentIndex: 25
+    spriteID: 2de032b6d8f0b794681f6e568a948440
+    layerID: 1324
+    mosaicPosition: {x: 1360, y: 1208}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: GUI_toggle_1
+    spriteName: GUI_toggle_1
+    isGroup: 0
+    parentIndex: 25
+    spriteID: 7160f6a19cbecad47b2302365b00a672
+    layerID: 1323
+    mosaicPosition: {x: 1360, y: 1017}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  - name: bg_sample
+    spriteName: bg_sample
+    isGroup: 0
+    parentIndex: -1
+    spriteID: 3e2b9ad2979e15948a4306c4f94e3a7c
+    layerID: 896
+    mosaicPosition: {x: 4, y: 4}
+    flatten: 0
+    isImported: 1
+    isVisible: 1
+  mosaicPSDLayers: []
+  rigPSDLayers: []
+  sharedRigPSDLayers: []
+  importFileNodeState: 1
+  platformSettingsDirtyTick: 0
+  spriteSizeExpandChanged: 0
+  generateGOHierarchy: 0
+  textureAssetName: 
+  prefabAssetName: 
+  spriteLibAssetName: 
+  skeletonAssetName: 
+  secondarySpriteTextures: []
