@@ -90,13 +90,6 @@ public class StoryNode
 [Serializable]
 public class DialogueNode : StoryNode
 {
-    [Serializable]
-    public class TextWithPortrait
-    {
-        public string portrait;
-        public string text;
-    }
-
     public int nextId;
     public List<DialogueLine> contents;  // texts → contents로 변경, List<DialogueLine>로 타입 변경
     // backgroundImage 삭제 (BackgroundLine으로 대체)
