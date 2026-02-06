@@ -236,6 +236,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8006445434032248376}
+  - component: {fileID: 1765404390768515637}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -263,3 +264,16 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 90}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1765404390768515637
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6378506043107025324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 739f7d43d214f43b1b201ec1867b9569, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RoguelikeStory::UI.ChapterTitleWidget
+  titleText: {fileID: 870134790039927637}

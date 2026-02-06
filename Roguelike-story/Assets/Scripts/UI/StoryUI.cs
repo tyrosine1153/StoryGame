@@ -11,11 +11,12 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
     [Header("UI Refs")]
     [SerializeField] protected Image background;
 
-    [SerializeField] private Transform contentsRoot; // 대화 및 선택지 전체 루트
+    [SerializeField] private Transform contentsRoot;
     [SerializeField] private MultipleChoiceLineWidget choiceLinePrefab;
 
-    [SerializeField] protected Transform dialogueRoot;
-    [SerializeField] protected DialogueLineWidget linePrefab;
+    [SerializeField] protected TextLineWidget narratorTextPrefab;
+    [SerializeField] protected TextLineWidget meBubbleTextPrefab;
+    [SerializeField] protected TextLineWidget otherBubbleTextPrefab;
     [SerializeField] protected ChapterTitleWidget chapterTitlePrefab;
     [SerializeField] protected DividerWidget dividerPrefab;
     [SerializeField] protected InlineImageWidget inlineImagePrefab;
@@ -26,6 +27,7 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
     protected GameState _state;
     protected IExpressionEvaluator _evaluator;
     protected DialogueNode _currentDialogue;
+
     protected int _lineIndex = -1; // 현재 DialogueNode 내 출력한 마지막 인덱스
 
     // 리소스 캐싱 (반복 로드 방지)
@@ -83,7 +85,6 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
         switch (node)
         {
             case DialogueNode d:
-
                 _currentDialogue = d;
                 TryAdvanceLine(d); // 첫 줄 즉시 출력
                 break;
@@ -142,10 +143,20 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
         switch (line)
         {
             case TextLine textLine:
+                // TODO: 같은 화자 연속 대사 처리 (텍스트 위젯 재사용)
+                // Todo: 나와 다른 화자 구분 처리 (나: _Me, 다른 화자: _Other)
                 var interpolatedText = _evaluator.Interpolate(textLine.text, _state);
-                var portrait = _sprites.LoadPortrait(textLine.portrait);
-                var lineWidget = Instantiate(linePrefab, dialogueRoot);
-                lineWidget.Set(portrait, textLine.portrait, interpolatedText);
+                if (string.IsNullOrEmpty(textLine.portrait))
+                {
+                    var lineWidget = Instantiate(narratorTextPrefab, contentsRoot);
+                    lineWidget.Set(null, null, interpolatedText);
+                }
+                else
+                {
+                    var portrait = _sprites.LoadPortrait(textLine.portrait);
+                    var lineWidget = Instantiate(otherBubbleTextPrefab, contentsRoot);
+                    lineWidget.Set(portrait, textLine.portrait, interpolatedText);
+                }
                 break;
 
             case ChapterLine chapterLine:

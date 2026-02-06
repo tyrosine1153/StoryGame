@@ -168,6 +168,7 @@ GameObject:
   - component: {fileID: 6079322534292026637}
   - component: {fileID: 8499241017579492913}
   - component: {fileID: 1551108249859261340}
+  - component: {fileID: 5345310764702563956}
   m_Layer: 0
   m_Name: SpeechGroup_Other
   m_TagString: Untagged
@@ -238,6 +239,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
   m_HorizontalFit: 0
   m_VerticalFit: 2
+--- !u!114 &5345310764702563956
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5526834609023936595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20318006bd934d6680ddf62a6a6748d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RoguelikeStory::TextLineWidget
+  portraitImage: {fileID: 6698975929959182030}
+  portraitText: {fileID: 1084771722580358241}
+  textLabels:
+  - container: {fileID: 4570783094577047091}
+    text: {fileID: 1267858365517894701}
+  - container: {fileID: 6786774686363150990}
+    text: {fileID: 8131687729963096208}
 --- !u!1 &6837375933056813084
 GameObject:
   m_ObjectHideFlags: 0
@@ -472,6 +492,22 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2175018189852521490, guid: dca7be29a3499462cb5e2a7bd68b2fbb, type: 3}
   m_PrefabInstance: {fileID: 1862259193754350910}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1267858365517894701 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 594550647569604883, guid: dca7be29a3499462cb5e2a7bd68b2fbb, type: 3}
+  m_PrefabInstance: {fileID: 1862259193754350910}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
+--- !u!1 &4570783094577047091 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2789625786067243789, guid: dca7be29a3499462cb5e2a7bd68b2fbb, type: 3}
+  m_PrefabInstance: {fileID: 1862259193754350910}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8690199340226394499
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -546,7 +582,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2175018189852521490, guid: dca7be29a3499462cb5e2a7bd68b2fbb, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -110
+      value: -229.20999
       objectReference: {fileID: 0}
     - target: {fileID: 2175018189852521490, guid: dca7be29a3499462cb5e2a7bd68b2fbb, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -597,8 +633,24 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: dca7be29a3499462cb5e2a7bd68b2fbb, type: 3}
+--- !u!1 &6786774686363150990 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2789625786067243789, guid: dca7be29a3499462cb5e2a7bd68b2fbb, type: 3}
+  m_PrefabInstance: {fileID: 8690199340226394499}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &7401382059235282321 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2175018189852521490, guid: dca7be29a3499462cb5e2a7bd68b2fbb, type: 3}
   m_PrefabInstance: {fileID: 8690199340226394499}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8131687729963096208 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 594550647569604883, guid: dca7be29a3499462cb5e2a7bd68b2fbb, type: 3}
+  m_PrefabInstance: {fileID: 8690199340226394499}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI

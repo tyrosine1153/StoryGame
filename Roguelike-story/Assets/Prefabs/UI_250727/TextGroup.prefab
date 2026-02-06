@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 378431110824296717}
   - component: {fileID: 3008705799479076108}
   - component: {fileID: 6734459954496717551}
+  - component: {fileID: 1945102384104286444}
   m_Layer: 0
   m_Name: TextGroup
   m_TagString: Untagged
@@ -79,6 +80,25 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &1945102384104286444
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2518344138809059798}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20318006bd934d6680ddf62a6a6748d2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: RoguelikeStory::TextLineWidget
+  portraitImage: {fileID: 0}
+  portraitText: {fileID: 0}
+  textLabels:
+  - container: {fileID: 8985066527955105593}
+    text: {fileID: 8019008507253021745}
+  - container: {fileID: 8820452221170517671}
+    text: {fileID: 5795212614413964343}
 --- !u!1 &8820452221170517671
 GameObject:
   m_ObjectHideFlags: 0

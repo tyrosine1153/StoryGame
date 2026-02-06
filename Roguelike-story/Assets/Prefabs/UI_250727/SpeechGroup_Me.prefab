@@ -60,6 +60,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5345310764702563956, guid: b660cae6596ec42e79b5138acb752b14, type: 3}
+      propertyPath: portraitText
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 5345310764702563956, guid: b660cae6596ec42e79b5138acb752b14, type: 3}
+      propertyPath: portraitImage
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 5526834609023936595, guid: b660cae6596ec42e79b5138acb752b14, type: 3}
       propertyPath: m_Name
       value: SpeechGroup_Me
@@ -178,7 +186,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7401382059235282321, guid: b660cae6596ec42e79b5138acb752b14, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -30
+      value: -149.20999
       objectReference: {fileID: 0}
     - target: {fileID: 8180138204640149832, guid: b660cae6596ec42e79b5138acb752b14, type: 3}
       propertyPath: m_AnchorMax.y
