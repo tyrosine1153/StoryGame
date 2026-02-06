@@ -9,15 +9,18 @@ using UnityEngine.EventSystems;
 public class StoryUI : MonoBehaviour, IPointerClickHandler
 {
     [Header("UI Refs")]
-    [SerializeField] protected TMP_Text chapterTitle;  // 원하면 repo에서 Title 꺼내 뿌려도 됨
     [SerializeField] protected Image background;
-    [SerializeField] protected Transform dialogueRoot;
-    [SerializeField] protected DialogueLineWidget linePrefab;
-    [SerializeField] protected Transform choicesRoot;
-    [SerializeField] protected Button choiceButtonPrefab;
-    [SerializeField] protected Button nextButton; // "다음" 버튼(전체 화면 터치와 동일 동작)
+
     [SerializeField] private Transform contentsRoot; // 대화 및 선택지 전체 루트
     [SerializeField] private MultipleChoiceLineWidget choiceLinePrefab;
+
+    [SerializeField] protected Transform dialogueRoot;
+    [SerializeField] protected DialogueLineWidget linePrefab;
+    [SerializeField] protected ChapterTitleWidget chapterTitlePrefab;
+    [SerializeField] protected DividerWidget dividerPrefab;
+    [SerializeField] protected InlineImageWidget inlineImagePrefab;
+
+    [SerializeField] protected Button nextButton; // "다음" 버튼(전체 화면 터치와 동일 동작)
 
     protected StoryRunner _runner;
     protected GameState _state;
@@ -26,7 +29,7 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
     protected int _lineIndex = -1; // 현재 DialogueNode 내 출력한 마지막 인덱스
 
     // 리소스 캐싱 (반복 로드 방지)
-    protected readonly Dictionary<string, Sprite> _backgroundCache = new();
+    protected readonly SpriteCache _sprites = new();
 
     /// <summary>
     /// StoryUI를 초기화합니다 (외부에서 호출 가능).
@@ -80,7 +83,7 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
         switch (node)
         {
             case DialogueNode d:
-                // ApplyBackground(d.backgroundImage);
+
                 _currentDialogue = d;
                 TryAdvanceLine(d); // 첫 줄 즉시 출력
                 break;
@@ -102,11 +105,12 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
                     var interpolatedChoiceText = _evaluator.Interpolate(choice.text, _state);
                     bool isEnabled = IsChoiceEnabled(choice);
 
+                    var i1 = i; // 클로저 캡처 문제 해결용 임시 변수
                     choiceLineData.Add(new MultipleChoiceLineWidget.MultipleChoiceLineData
                     {
                         ChoiceText = interpolatedChoiceText,
                         ChoiceEnabled = isEnabled,
-                        ChoiceAction = () => _runner.Choose(i)
+                        ChoiceAction = () => _runner.Choose(i1)
                     });
                 }
                 
@@ -132,18 +136,56 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
         if (_lineIndex + 1 >= d.contents.Count) return false;
 
         _lineIndex++;
-        var dl = d.contents[_lineIndex];
+        var line = d.contents[_lineIndex];
 
-        // 변수 치환 적용
-        if (dl is TextLine t)
+        // 다형성 패턴 매칭: 각 DialogueLine 타입별 처리
+        switch (line)
         {
-            var interpolatedText = _evaluator.Interpolate(t.text, _state);
-            var w = Instantiate(linePrefab, dialogueRoot);
-            w.Set(t.portrait, interpolatedText);
-            return true;
+            case TextLine textLine:
+                var interpolatedText = _evaluator.Interpolate(textLine.text, _state);
+                var portrait = _sprites.LoadPortrait(textLine.portrait);
+                var lineWidget = Instantiate(linePrefab, dialogueRoot);
+                lineWidget.Set(portrait, textLine.portrait, interpolatedText);
+                break;
+
+            case ChapterLine chapterLine:
+                var interpolatedTitle = _evaluator.Interpolate(chapterLine.title, _state);
+                var titleWidget = Instantiate(chapterTitlePrefab, contentsRoot);
+                titleWidget.Set(interpolatedTitle);
+                break;
+
+            case BackgroundLine backgroundLine:
+                ApplyBackground(backgroundLine.imageKey);
+                break;
+
+            case ImageLine imageLine:
+                var inlineSprite = _sprites.LoadInlineImage(imageLine.imageKey);
+                var imageWidget = Instantiate(inlineImagePrefab, contentsRoot);
+                imageWidget.Set(inlineSprite);
+                break;
+
+            case EffectLine effectLine:
+                // TODO: 화면 연출 효과 구현 (스펙 미정)
+                // 예: CameraShake, ScreenFlash, FadeIn/Out 등
+                // 실제 구현 시:
+                // if (screenEffectManager != null)
+                // {
+                //     screenEffectManager.PlayEffect(effectKey);
+                // }
+                break;
+
+            case DividerLine dividerLine:
+                // TODO: 구분선 위젯 생성 및 표시 구현 (스펙 미정)
+                var divider = Instantiate(dividerPrefab, contentsRoot);
+                // divider.SetStyle();
+                break;
+
+            default:
+                Debug.LogWarning($"Unknown DialogueLine type: {line.GetType().Name}");
+                break;
         }
-        
-        return false;
+
+        return true;
     }
 
     /// <summary>
@@ -168,26 +210,8 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
     /// <param name="key">배경 이미지 키</param>
     protected void ApplyBackground(string key)
     {
-        if (string.IsNullOrEmpty(key)) return;
-
-        // 캐시 확인
-        if (!_backgroundCache.TryGetValue(key, out var sprite))
-        {
-            // 캐시 미스 - 리소스 로드
-            sprite = Resources.Load<Sprite>($"Backgrounds/{key}");
-
-            if (sprite)
-            {
-                _backgroundCache[key] = sprite;
-            }
-            else
-            {
-                Debug.LogWarning($"Background sprite not found: Backgrounds/{key}");
-                return;
-            }
-        }
-
-        background.sprite = sprite;
+        if (!background) return;
+        background.sprite = _sprites.LoadBackground(key); 
     }
 
     protected void HandleEnd()

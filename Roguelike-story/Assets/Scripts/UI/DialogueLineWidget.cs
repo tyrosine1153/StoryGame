@@ -8,21 +8,17 @@ public class DialogueLineWidget : MonoBehaviour
     [SerializeField] private TextMeshProUGUI portraitText;
     [SerializeField] private TextMeshProUGUI[] textLabels;
 
-    public void Set(string portraitKey, string text)
+    public void Set(Sprite portrait, string speakerName, string text)
     {
         if (portraitImage)
         {
-            portraitImage.sprite = string.IsNullOrEmpty(portraitKey)
-                ? null
-                : Resources.Load<Sprite>($"Portraits/{portraitKey}");
-            portraitImage.enabled = portraitImage.sprite;
+            portraitImage.sprite = portrait;
+            portraitImage.enabled = portrait;
         }
 
         if (portraitText)
         {
-            portraitText.text = portraitKey;
+            portraitText.text = speakerName ?? string.Empty;
         }
-
-        
     }
 }
