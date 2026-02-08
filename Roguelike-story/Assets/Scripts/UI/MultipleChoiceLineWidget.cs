@@ -27,6 +27,12 @@ namespace UI
         [SerializeField] private TextMeshProUGUI questionText;
         [SerializeField] private ChoiceButton[] choiceButtons;
 
+        public void DisableAllButtons()
+        {
+            foreach (var choiceButton in choiceButtons)
+                choiceButton.button.interactable = false;
+        }
+
         public void Set(string question, List<MultipleChoiceLineData> data)
         {
             if (questionText)

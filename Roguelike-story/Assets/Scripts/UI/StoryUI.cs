@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.UI;
-using TMPro;
 using System.Collections.Generic;
 using System.Linq;
 using UI;
@@ -26,9 +25,11 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
     protected StoryRunner _runner;
     protected GameState _state;
     protected IExpressionEvaluator _evaluator;
-    protected DialogueNode _currentDialogue;
+    private DialogueNode _currentDialogue;
 
-    protected int _lineIndex = -1; // 현재 DialogueNode 내 출력한 마지막 인덱스
+    private int _lineIndex = -1; // 현재 DialogueNode 내 출력한 마지막 인덱스
+    private TextLineWidget _currentTextLine;
+    private string _lastSpeaker = null;
 
     // 리소스 캐싱 (반복 로드 방지)
     protected readonly SpriteCache _sprites = new();
@@ -52,6 +53,9 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
         _runner.OnEnd += HandleEnd;
 
         if (nextButton) nextButton.onClick.AddListener(OnNextRequested);
+
+        ClearContents();
+        if (background) background.gameObject.SetActive(false);
     }
 
     public void OnPointerClick(PointerEventData eventData)
@@ -81,6 +85,8 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
     {
         _currentDialogue = null;
         _lineIndex = -1;
+        _currentTextLine = null;
+        _lastSpeaker = null;
 
         switch (node)
         {
@@ -111,7 +117,11 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
                     {
                         ChoiceText = interpolatedChoiceText,
                         ChoiceEnabled = isEnabled,
-                        ChoiceAction = () => _runner.Choose(i1)
+                        ChoiceAction = () =>
+                        {
+                            _runner.Choose(i1);
+                            choiceLine.DisableAllButtons();
+                        }
                     });
                 }
                 
@@ -121,8 +131,7 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
 
             case SetVariableNode:
             case IfNode:
-                // 이 노드들은 UI 표시할 게 없으므로, OnNextRequested에서 runner.Next()가 처리
-                // 혹은 여기서 바로 _runner.Next() 호출해도 됨(자동 진행).
+                _runner.Next();
                 break;
 
             case EndNode:
@@ -143,20 +152,37 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
         switch (line)
         {
             case TextLine textLine:
-                // TODO: 같은 화자 연속 대사 처리 (텍스트 위젯 재사용)
-                // Todo: 나와 다른 화자 구분 처리 (나: _Me, 다른 화자: _Other)
                 var interpolatedText = _evaluator.Interpolate(textLine.text, _state);
-                if (string.IsNullOrEmpty(textLine.portrait))
+                var portraitKey = textLine.portrait;
+
+                // 같은 화자 연속 → 기존 텍스트 라인에 추가
+                if (portraitKey == _lastSpeaker && _currentTextLine)
+                {
+                    _currentTextLine.AddText(interpolatedText); // Todo : 텍스트가 넘치면 새 라인 생성
+                    break;
+                }
+
+                if (string.IsNullOrEmpty(portraitKey) || portraitKey == "narrator")
                 {
                     var lineWidget = Instantiate(narratorTextPrefab, contentsRoot);
                     lineWidget.Set(null, null, interpolatedText);
+                    _currentTextLine = lineWidget;
+                }
+                else if (portraitKey == "player")
+                {
+                    var lineWidget = Instantiate(meBubbleTextPrefab, contentsRoot);
+                    lineWidget.Set(null, null, interpolatedText);
+                    _currentTextLine = lineWidget;
                 }
                 else
                 {
-                    var portrait = _sprites.LoadPortrait(textLine.portrait);
+                    var portrait = _sprites.LoadPortrait(portraitKey);
                     var lineWidget = Instantiate(otherBubbleTextPrefab, contentsRoot);
-                    lineWidget.Set(portrait, textLine.portrait, interpolatedText);
+                    lineWidget.Set(portrait, portraitKey, interpolatedText);  // Todo : 이름도 치환 필요
+                    _currentTextLine = lineWidget;
                 }
+
+                _lastSpeaker = portraitKey;
                 break;
 
             case ChapterLine chapterLine:
@@ -166,7 +192,11 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
                 break;
 
             case BackgroundLine backgroundLine:
-                ApplyBackground(backgroundLine.imageKey);
+                if (background)
+                {
+                    background.sprite = _sprites.LoadBackground(backgroundLine.imageKey);
+                    background.gameObject.SetActive(background.sprite);
+                }
                 break;
 
             case ImageLine imageLine:
@@ -215,14 +245,10 @@ public class StoryUI : MonoBehaviour, IPointerClickHandler
         return choice.conditions.All(condition => _evaluator.Evaluate(condition, _runner.State));
     }
 
-    /// <summary>
-    /// 배경 이미지를 적용합니다 (캐싱 포함).
-    /// </summary>
-    /// <param name="key">배경 이미지 키</param>
-    protected void ApplyBackground(string key)
+    private void ClearContents()
     {
-        if (!background) return;
-        background.sprite = _sprites.LoadBackground(key); 
+        for (int i = contentsRoot.childCount - 1; i >= 0; i--)
+            Destroy(contentsRoot.GetChild(i).gameObject);
     }
 
     protected void HandleEnd()
