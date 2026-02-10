@@ -85,6 +85,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8062332718748822371}
   - component: {fileID: 8453785466452976608}
+  - component: {fileID: 4712494831972670531}
   m_Layer: 0
   m_Name: DivideLine
   m_TagString: Untagged
@@ -124,3 +125,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee837ca9d53c94399868e25706687bcb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: RoguelikeStory::UI.DividerWidget
+--- !u!114 &4712494831972670531
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 871865482867823662}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
+  m_IgnoreLayout: 0
+  m_MinWidth: -1
+  m_MinHeight: 30
+  m_PreferredWidth: -1
+  m_PreferredHeight: -1
+  m_FlexibleWidth: -1
+  m_FlexibleHeight: -1
+  m_LayoutPriority: 1
